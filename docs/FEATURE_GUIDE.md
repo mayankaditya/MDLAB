@@ -2,10 +2,12 @@
 
 [← Main page](../README.md) · [User manual](USER_MANUAL.md) · [Examples](../Examples)
 
-This guide explains all 18 features of the new MDLAB version (November 2026): what each one calculates, how to switch it on, the method behind it and how to read the result.
+This guide explains all 18 features of the new MDLAB version (December 2026): what each one calculates, how to switch it on, the method behind it and how to read the result.
 
 > [!IMPORTANT]
 > This guide describes the **new version**. The [user manual](USER_MANUAL.md) and [`Examples`](../Examples) describe the earlier program, which has ten switches. [Section 4](#4-differences-from-the-earlier-version) lists the differences.
+>
+> Ready-to-run inputs for every feature are in [`Examples/New_Version`](../Examples/New_Version).
 
 ## Contents
 
@@ -33,7 +35,7 @@ This guide explains all 18 features of the new MDLAB version (November 2026): wh
 
 ## 1. Compile and run
 
-MDLAB is one Fortran source file. It needs FFTW3 and LAPACK, and runs in parallel with MPI and OpenMP.
+MDLAB is one Fortran source file. It needs FFTW3 and LAPACK, and runs in parallel with MPI and OpenMP. If you received a ready-made executable, skip to **Run**.
 
 **Intel compiler and MKL**
 
@@ -62,7 +64,9 @@ ulimit -s unlimited
 mpirun -np 4 /path/to/MDLAB > mdlab.log 2>&1
 ```
 
-Keep MPI ranks × threads at or below the number of CPU cores. On a single multicore machine, you can also run `./MDLAB` directly.
+Keep MPI ranks × threads at or below the number of CPU cores. Use the `mpirun` that belongs to the MPI library MDLAB was built with. On one machine, `mpirun -np 1` is enough.
+
+A successful run ends with `End of Code!`. Every run also writes `DRIFT.dat`, the drift of the whole system, which MDLAB removes before the analysis.
 
 ## 2. Trajectory formats
 
@@ -200,6 +204,8 @@ Na P S                                  ! element names
 401 0.1                                 ! 3D PDF: grid points along each axis, bin size (Å)
 ```
 
+If line 2 has fewer than 18 switches, the missing ones are set to 0.
+
 **Line 6 explained**
 
 | Value | Meaning |
@@ -213,7 +219,9 @@ Na P S                                  ! element names
 To skip equilibration, raise the first frame. With 10000 saved frames, `1001 10000` drops the first 1000 and analyses 9000.
 
 > [!TIP]
-> For S(Q,E), QENS, SED and linewidths, use 2<sup>n</sup> frames: 8192, 16384, 32768, 65536 and so on. The number used is last − first + 1.
+> The number of frames used is last − first + 1. For S(Q,E), QENS, SED and linewidths, 2<sup>n</sup> frames (8192, 16384, 32768 and so on) are a good choice. Other lengths also work: MDLAB leaves out a few frames at the end if that makes the calculation faster.
+
+**Optional sixth value on line 6.** Add a number to read only every n-th frame and save memory. For example, `1 32768 0.01 16493 10 4` reads every 4th frame.
 
 ## 4. Differences from the earlier version
 
@@ -224,7 +232,8 @@ To skip equilibration, raise the first frame. With 10000 saved frames, `1001 100
 | Line 15 | Simulation temperature | 3D PDF settings |
 | Switch 7 (Van Hove) | 1 = self, 2 = distinct, 3 = both | 1 = both, at selected times; 2 = both, on a full time grid |
 | Switch 10 (linewidth) | 1 | 1 = energy domain, 2 = time domain |
-| Phonopy file for linewidths | `band.yaml` | `mesh.yaml` |
+| Density of states | Asks for the maximum energy | Does not ask |
+| Phonopy file for linewidths | `band.yaml` | `band.yaml` or `mesh.yaml` |
 | GPUMD trajectory | `movie.xyz` | `dump.xyz` |
 | Parallel computing | OpenMP | MPI and OpenMP |
 
@@ -269,6 +278,8 @@ Line 9 sets a Gaussian broadening, useful for matching an instrument's resolutio
 \mathrm{FWHM}(E)=\sqrt{\mathrm{FWHM}_1^2+(\mathrm{FWHM}_2\cdot E/100)^2}
 ```
 
+**Output:** `DOS.DAT` (partial and total), `NWDOS` (neutron-weighted), `DOSXYZ.DAT` (x, y and z), `VACF.DAT`.
+
 ![Density of states](images/features/dos.png)
 
 **Reading the figure.** Panels (a) to (c) show the Na, P and S contributions from 100 to 600 K, with curves shifted upward for clarity. Na vibrates mainly below about 30 meV, with a peak near 20 meV. The peak near 67 meV comes mostly from P, and the one near 50 meV from S. Panel (d) is the total and panel (e) the neutron-weighted total. Panel (f) is the measured spectrum. The broad low-energy band and the high-energy peak appear in both. The measured peaks are wider, partly because of instrument resolution.
@@ -296,7 +307,9 @@ Bond vectors use the nearest periodic image, where **h** is the cell matrix:
 \theta_{jik}=\arccos\!\left(\frac{\mathbf r_{ij}\cdot\mathbf r_{ik}}{|\mathbf r_{ij}|\,|\mathbf r_{ik}|}\right),\qquad r_{\min}\le|\mathbf r_{ij}|,|\mathbf r_{ik}|\le r_{\max}
 ```
 
-All angles are collected in a histogram, averaged over time and normalised to an area of 1.
+All angles are collected in a histogram and averaged over time.
+
+**Output:** `BONDANGLE.DAT` (distribution of each angle), `AVG_ANGLE.DAT` (average angles).
 
 ### Switch 3: Diffraction
 
@@ -318,6 +331,11 @@ F(\mathbf Q,t)=\sum_{j=1}^{N}w_j(Q)\,e^{i\mathbf Q\cdot\mathbf r_j(t)},\qquad I_
 ```
 
 The weight *w* is the neutron scattering length *b*, or the X-ray form factor *f(Q)*. Intensities with the same |Q| are added to form the powder pattern. H, K and L refer to the **simulation cell**.
+
+| Value | Method | Output |
+| :---: | :--- | :--- |
+| 1 | Sum over H K L, as above | `diffraction_powder.dat`, `diffraction_hkl.dat` |
+| 2 | From the pair distribution function. Much faster | `diffraction_powder_debye.dat` |
 
 <img src="images/features/diffraction.png" alt="Diffraction pattern" width="560">
 
@@ -348,6 +366,8 @@ Integrating a peak gives the coordination number:
 n_{\alpha\beta}(r)=4\pi\rho_\beta\int_0^r g_{\alpha\beta}(r')\,r'^2\,dr'
 ```
 
+**Output:** `PDF.DAT`, with every pair, the total, and the X-ray- and neutron-weighted totals.
+
 ![Pair distribution functions](images/features/pdf_pairs.png)
 
 **Reading the figure.** Each panel is one pair of elements in a Na–P–S compound from 300 to 800 K. The P–S peak near 2.05 Å is the tallest and narrowest, because it is the strong bond inside the PS₄ unit. The Na peaks are broad and almost overlap at larger distances, which shows large thermal motion of Na. All peaks become lower and wider as temperature rises.
@@ -362,12 +382,12 @@ The value of this switch selects one of six calculations.
 
 | Value | Calculation | Needs | Extra files |
 | :---: | :--- | :--- | :--- |
-| 1 | [Powder QENS](#value-1-powder-qens) | Positions | – |
+| 1 | [Powder QENS](#value-1-powder-qens) | Positions | `PPOSCAR`, `SPOSCAR` |
 | 2 | [Single-crystal S(Q,E)](#value-2-single-crystal-sqe) | Positions | `KLISTMAN`, `PPOSCAR`, `SPOSCAR` |
 | 3 | [Phonon spectral energy density](#value-3-phonon-spectral-energy-density) | Velocities | `KLISTMAN`, `PPOSCAR`, `SPOSCAR` |
 | 4 | [Powder S(\|Q\|,E)](#value-4-powder-sqe) | Positions | `PPOSCAR`, `SPOSCAR` |
 | 5 | [Transverse and longitudinal S(Q,E)](#value-5-transverse-and-longitudinal-sqe) | Both | `KLISTMAN`, `PPOSCAR`, `SPOSCAR` |
-| 6 | [The same, on a Q grid](#value-6-transverse-and-longitudinal-sqe-on-a-grid) | Both | `KGRID`, `PPOSCAR`, `SPOSCAR` |
+| 6 | [The same, on a Q grid](#value-6-transverse-and-longitudinal-sqe-on-a-grid) (earlier version only) | Both | `KGRID`, `PPOSCAR`, `SPOSCAR` |
 
 `PPOSCAR` is the primitive cell and `SPOSCAR` the supercell. `KLISTMAN` lists the Q path and `KGRID` the Q grid. Their formats are in the [user manual](USER_MANUAL.md#55-sqe-qens-and-sed).
 
@@ -415,6 +435,8 @@ Then fit Γ(Q) with the Chudley–Elliott model to get the jump length *l*, the 
 \Gamma(Q)=\frac{\hbar}{\tau}\Big[1-\frac{\sin(Ql)}{Ql}\Big],\qquad D=\frac{l^2}{6\tau}
 ```
 
+**Output:** `ISQWTOT##` (incoherent) and `CSQWTOT##` (coherent) against energy, and `IFQT##`, `CFQT##` against time. File `01` covers 0.2–0.4 Å⁻¹, `02` covers 0.4–0.6 Å⁻¹, and so on.
+
 ![Element-resolved incoherent QENS](images/features/qens_incoherent.png)
 
 **Reading the figure.** Incoherent spectra of Na, P and Se at six Q values. Only Na has significant quasi-elastic intensity, so only Na diffuses. P and Se stay near zero, which means the framework does not move on this time scale.
@@ -440,6 +462,8 @@ Calculates coherent and incoherent S(Q,E) along the path in `KLISTMAN`. Compare 
 S^{I-J}_{\mathrm{coh}}(\mathbf Q,E)=\frac{1}{2\pi}\int_{-\infty}^{\infty}\sum_{i,j}e^{i\mathbf Q\cdot\vec R_i(0)}\,e^{-i\mathbf Q\cdot\vec R_j(t)}\,e^{iEt/\hbar}\,dt
 ```
 
+**Output:** `SQETOTAL`, with total, coherent and incoherent S(Q,E) for each Q point, one after another.
+
 <img src="images/features/sqe_snte.png" alt="S(Q,E) of SnTe" width="520">
 
 **Reading the figure.** S(Q,E) of SnTe at 300 K along (H H 3). Bright bands are phonon branches. They bend down to low energy near (1 1 3), which is an allowed Bragg point.
@@ -463,6 +487,8 @@ Shows the energy in vibrations at each wavevector and energy, in total and for e
 
 Here α is the direction (x, y, z), *k* the atom in the unit cell and *n* the unit cell.
 
+**Output:** `SEDTOTAL`, with each element and the total for each Q point, one after another.
+
 ![Spectral energy density](images/features/sed.png)
 
 **Reading the figure.** Spectral energy density of Na<sub>3</sub>PSe<sub>4</sub>: top row without vacancies, bottom row with 2% Na vacancies. Columns show Na, P, Se and the total. Black lines are harmonic phonons, and energies below zero are unstable (imaginary) modes. The harmonic branch near H is unstable, but the MD spectrum has no negative energies, so thermal motion stabilises it. Na intensity is spread smoothly over energy, which means strongly damped Na vibrations. Se modes near 27 meV stay sharp.
@@ -474,11 +500,13 @@ LAMMPS 0 1 1
 0 0 0 0 4 0 0 0 0 0 0 0 0 0 0 0 0 0
 ```
 
-Averages S(Q,E) over all directions for |Q| from 0.2 to 20 Å⁻¹, in bins of 0.1 Å⁻¹. Compare it with inelastic neutron scattering from a powder.
+Averages S(Q,E) over all directions for |Q| up to 20 Å⁻¹, in bins of 0.1 Å⁻¹. Compare it with inelastic neutron scattering from a powder.
 
 ```math
 S(|Q|,E)=\frac{1}{N_{\mathbf Q}}\sum_{|\mathbf Q|\in[Q,\,Q+\Delta Q)}S(\mathbf Q,E)
 ```
+
+**Output:** `SQEMAP`, `SQEMAP_COH` and `SQEMAP_INC`. Each row is one \|Q\| bin and each column one energy.
 
 <img src="images/features/sqe_powder.png" alt="Powder S(Q,E)" width="620">
 
@@ -501,6 +529,8 @@ Separates acoustic vibrations into transverse (TA, motion perpendicular to the w
 S_{T/L}(\vec q,E)=\int_0^\infty\big\langle\vec j_{T/L}(\vec q,t)\cdot\vec j_{T/L}(-\vec q,0)\big\rangle\,e^{iEt/\hbar}\,dt
 ```
 
+**Output:** `ACOUSTIC`, with the transverse and longitudinal spectrum for each Q point, one after another.
+
 ![TA and LA projected S(Q,E)](images/features/sqe_ta_la.png)
 
 **Reading the figure.** (a) LA and (b) TA modes at 100 K. Black lines are calculated phonon branches. The slope near Q = 0 is the sound velocity, so the steeper LA branch is faster. Both bands widen quickly as Q increases. Panel (c) shows the lifetime from fits, falling from about 3 ps at low energy to below 0.5 ps at 10 meV. Short lifetimes mean strong scattering and low thermal conductivity.
@@ -511,6 +541,9 @@ S_{T/L}(\vec q,E)=\int_0^\infty\big\langle\vec j_{T/L}(\vec q,t)\cdot\vec j_{T/L
 LAMMPS 1 1 1
 0 0 0 0 6 0 0 0 0 0 0 0 0 0 0 0 0 0
 ```
+
+> [!NOTE]
+> This option is in the [earlier program](../Examples/SQE_ACOUSTIC_GRID). It is not available in the December 2026 version.
 
 The same as value 5, on a three-dimensional grid defined in `KGRID`:
 
@@ -541,7 +574,15 @@ The slope gives *D*, and repeating at several temperatures gives the activation 
 D=\lim_{\tau\to\infty}\frac{\langle u^2(\tau)\rangle}{6\tau},\qquad D=D_0\,e^{-E_a/k_BT}
 ```
 
-Only the first (frames − origins) points have full statistics. Increase the number of origins until the curve stops changing, then fit the straight part.
+| Value | Method |
+| :---: | :--- |
+| 1 | Uses the number of time origins on line 6 |
+| 2 | Uses all time origins, with a fast algorithm |
+| 3 | Low-memory version of 1 |
+
+**Output:** `MSD`, `MSDXYZ` (x, y and z), `MSD_Atoms` (values 1 and 2, each atom) and `HAVEN_RATIO.dat` (diffusion coefficients).
+
+For value 1, only the first (frames − origins) points have full statistics. Increase the number of origins until the curve stops changing, then fit the straight part.
 
 For atoms that only vibrate, the expected value from phonons of energy *E* (Eq. 1) is a useful check:
 
@@ -568,8 +609,8 @@ LAMMPS 0 1 1
 
 | Value | Output |
 | :---: | :--- |
-| 1 | Curves of G(r,t) against *r* at times 0, 1×, 2×, 3× the interval |
-| 2 | A full map of G(r,t) against distance and time |
+| 1 | Curves of G(r,t) against *r* at times 0, 1×, 2×, 3× the interval: `VANHOVE_SELF_X`, `VANHOVE_PAIR_X-Y` |
+| 2 | A full map of G(r,t) against distance and time: `VANHOVE_GRID_*.dat`. Takes much longer |
 
 The **self** part shows how far one atom has moved after time *t* (Eq. 12). The **distinct** part shows where other atoms are relative to where an atom started (Eq. 13).
 
@@ -612,7 +653,7 @@ The density gives a free-energy map and an estimate of the barrier between sites
 F(\mathbf s)=-k_BT\,\ln\frac{P(\mathbf s)}{P_{\max}},\qquad E_b\approx F_{\mathrm{saddle}}-F_{\mathrm{site}}
 ```
 
-Output files are in VESTA format, for each element and in total.
+**Output:** `PROB_X.vasp` for each element and `PROBTOTAL.vasp`, for [VESTA](https://jp-minerals.org/vesta/en/).
 
 ![Atomic probability density](images/features/probability.png)
 
@@ -625,7 +666,29 @@ LAMMPS 0 1 1
 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0
 ```
 
-**Needs:** positions, plus `TETRAINDEX` and/or `OCTAINDEX`, which list the four or six atoms of each polyhedron.
+| Value | How polyhedra are defined |
+| :---: | :--- |
+| 1 | You list the atoms in `TETRAINDEX` and/or `OCTAINDEX` |
+| 2 | General polyhedra with any number of atoms, listed in `POLYINDEXGEN` (advanced) |
+| 3 | MDLAB finds the atoms around each centre, using `INP_POLYVOLAUTO` |
+
+**Value 1.** Each line of `TETRAINDEX` has a number followed by four atom numbers, for example `1 273 262 304 351`. `OCTAINDEX` has six atom numbers. The program then asks for the number of tetrahedra and octahedra:
+
+```bash
+echo "54 0" | mpirun -np 1 /path/to/MDLAB
+```
+
+**Output:** `TETRAVOL`, `AVGTETRAVOL`, `TETRAAREA`, `OCTAVOL`, `AVGOCTAVOL`.
+
+**Value 3.** `INP_POLYVOLAUTO` has three lines:
+
+```
+P S        centre and ligand elements
+3.0        cutoff distance (Å)
+4 4        number of nearest ligands (0 = all within the cutoff), minimum number
+```
+
+**Output:** `POLYVOLAUTO_AVG`, `POLYVOLAUTO_TOTDIST`, `POLYVOLAUTO_CN`, `POLYVOLAUTO_VS_T`.
 
 Gives the distribution of tetrahedral and octahedral volumes, averaged over time and space. Volume fluctuations often open and close the path of a diffusing ion.
 
@@ -646,7 +709,20 @@ LAMMPS 1 1 1
 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0
 ```
 
-**Needs:** velocities, `INP_EV` and the phonopy file `mesh.yaml` with eigenvectors and group velocities. `INP_EV` gives the phonopy file name, number of atoms, number of q-points and temperature.
+**Needs:** velocities, `PPOSCAR`, `SPOSCAR`, `INP_EV` and a phonopy file with eigenvectors and group velocities. `INP_EV` has one value on each line:
+
+```
+4            number of q-points in the phonopy file
+16           number of atoms in the unit cell
+band.yaml    phonopy file
+0            0 for band.yaml, 1 for mesh.yaml
+300          temperature (K)
+1            first q-point
+```
+
+The q-points must fit the supercell, for example multiples of 1/3 for a 3×3×3 supercell.
+
+**Output:** `KAPPA_LIFE` (energy, width and lifetime of each mode), `EVP_####` and `FIT_####` (data and fits), `KAPPA_VS_E` and `KAPPA_VS_L`.
 
 | Value | Method |
 | :---: | :--- |
@@ -693,7 +769,18 @@ LAMMPS 0 1 1
 > [!CAUTION]
 > Experimental feature.
 
-**Needs:** positions and `INP_CORR`, with the relaxation time (ps), hop length and cutoff distance. Method: *Chem. Mater.* **38**, 287 (2026).
+**Needs:** positions and `INP_CORR`, with one value on each line:
+
+```
+1        position of the mobile element in the element list
+1.0      relaxation time (ps)
+2.0      hop length (Å)
+5.0      cutoff distance (Å)
+```
+
+**Output:** `NUMBER_OF_CORRELATEDIONS`, `JUMPLENGTH`, `DCORR_vs_TIME`, `GRAPH`.
+
+ Method: *Chem. Mater.* **38**, 287 (2026).
 
 Finds groups of ions that hop together, using graph theory. An ion counts as hopping if it moves at least *d*<sub>hop</sub> within the relaxation time τ<sub>r</sub>:
 
@@ -718,7 +805,13 @@ LAMMPS 0 1 1
 
 **Needs:** positions.
 
-Writes one chosen frame as a VASP `POSCAR`. Use it to view a structure, or as the starting point of a DFT calculation. The cell comes from the LAMMPS box, including its tilts, and atoms are wrapped back into the cell:
+Writes one or two chosen frames as VASP `POSCAR` files. The program waits for two frame numbers, with `0` for none:
+
+```bash
+echo "1 500" | mpirun -np 1 /path/to/MDLAB
+```
+
+**Output:** `P00001.vasp`, `P00500.vasp`. Use it to view a structure, or as the starting point of a DFT calculation. The cell comes from the LAMMPS box, including its tilts, and atoms are wrapped back into the cell:
 
 ```math
 \mathbf h=\begin{pmatrix}l_x&0&0\\xy&l_y&0\\xz&yz&l_z\end{pmatrix},\qquad \mathbf s_i=\mathbf h^{-T}(\mathbf r_i-\mathbf r_{\mathrm{lo}})
@@ -734,9 +827,14 @@ LAMMPS 0 1 1
 > [!CAUTION]
 > Experimental feature.
 
-**Needs:** positions.
+**Needs:** positions and velocities, plus `INP_DIFFUSIVE`, one line with the mobile elements, such as `Na`.
 
-Removes fast vibrations with a rolling average over 2w+1 frames, so that slow hops and rotations are easier to see:
+Removes fast vibrations so that slow hops and rotations are easier to see. Combine it with another switch, such as the MSD, which then uses the smoothed trajectory.
+
+- **Mobile elements** are smoothed with a rolling average over 200 frames.
+- **All other atoms** keep only motion below 2 meV.
+
+The rolling average is
 
 ```math
 \bar{\mathbf r}_i(t)=\frac{1}{2w+1}\sum_{k=-w}^{w}\mathbf r_i(t+k\,\Delta t)
@@ -754,7 +852,16 @@ LAMMPS 0 1 1
 > [!CAUTION]
 > Experimental feature.
 
-**Needs:** positions and `INP_JUMP`, with the relaxation time, cutoff radius and some optional settings.
+**Needs:** positions, `INP_JUMP` and `CENTRE`. `INP_JUMP` needs two lines, and more optional settings can follow:
+
+```
+2.0 162 Na     site cutoff (Å), number of reference sites, mobile element
+1.0            residence time (ps)
+```
+
+`CENTRE` lists the reference sites, one on each line, in fractional coordinates of the simulation cell.
+
+**Output:** `Li-Cummulative-Hops-Sum-Li`, `Li-Simultaneous-Jump-Statistics`, `Li-Waiting-Time-Histogram` and others. The names start with `Li` for every mobile element.
 
 Counts jumps between reference sites. Each ion is assigned to its nearest site within the cutoff. A change of site counts as a jump only if the ion stays at the new site for at least τ<sub>r</sub>, which removes back-and-forth rattling.
 
@@ -785,7 +892,9 @@ Gives the anisotropic displacement parameters (ADPs), the size and shape of each
 U_i^{kl}=\langle u_i^k\,u_i^l\rangle_t,\qquad U_{\mathrm{iso}}=\tfrac13\mathrm{Tr}\,\mathbf U,\qquad B=8\pi^2U_{\mathrm{iso}}
 ```
 
-The term in brackets removes any drift of the whole system. The tensor can also be given in the crystal axes used by refinement programs. ADPs are meaningful only for atoms that stay at their sites, not for diffusing ions.
+The term in brackets removes any drift of the whole system. The tensor can also be given in the crystal axes used by refinement programs. **Output:** `ADP_MATRIX`, one tensor (Å²) for each element.
+
+ADPs are meaningful only for atoms that stay at their sites, not for diffusing ions.
 
 ### Switch 16: 3D pair distribution function
 
@@ -802,6 +911,8 @@ Extends the pair distribution function to three dimensions. It keeps the directi
 g_{\alpha\beta}(\mathbf r)=\frac{V}{N_\alpha N_\beta\,\Delta^3}\Big\langle\sum_{i\in\alpha}\sum_{j\in\beta}\mathbf 1\big[\mathbf r_{ij}(t)\in\mathrm{voxel}(\mathbf r)\big]\Big\rangle_t
 ```
 
+**Output:** `GR3D_X-Y.txt` for each pair and `GR3D_TOTAL.txt`.
+
 It is related to single-crystal diffuse scattering by a Fourier transform:
 
 ```math
@@ -815,7 +926,20 @@ LAMMPS 0 1 1
 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0
 ```
 
-**Needs:** positions and `HKLPLANE`, with the two directions that define the plane and the range along each.
+| Value | Calculation | Output |
+| :---: | :--- | :--- |
+| 1 | Diffuse scattering | `Neutron_Pairs.txt`, `X_Ray_Pairs.txt`, `Unweighted_Pairs.txt` |
+| 2 | S(Q,E) at every point of the plane | `SQE_TOTAL_grid.dat`, `SQE_grid_energy_axis.dat` and others |
+
+**Needs:** positions, `PPOSCAR`, `SPOSCAR` and `HKLPLANE`:
+
+```
+1 1 0  0 0 1  0 0 0      first direction, second direction, offset
+-3 3 0.3333333333        minimum, maximum, step along the first direction
+-4 4 0.3333333333        minimum, maximum, step along the second direction
+```
+
+The step must fit the supercell: 1/3 for a 3×3×3 supercell.
 
 Calculates scattering between the Bragg peaks in a plane of reciprocal space, with neutron and X-ray weights, in total and for each pair of elements. It reveals short-range order and correlated motion. Diffuse scattering is the total minus the Bragg part:
 
@@ -837,6 +961,8 @@ I_{\alpha\beta}(\mathbf Q)=\mathrm{Re}\,\big\langle\delta F_\alpha^*(\mathbf Q,t
 LAMMPS 0 1 1
 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1
 ```
+
+**Needs:** positions and `INP_TRIPLETS`. The first line is the number of triplets, followed by three atom numbers on each line. **Output:** `TRIPLET_AREA`.
 
 Calculates the distribution of the area of the triangle formed by three atoms. In ionic conductors, this triangle is often the bottleneck that an ion passes through, so a larger or more strongly fluctuating area makes hopping easier.
 

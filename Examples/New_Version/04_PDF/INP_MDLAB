@@ -1,0 +1,15 @@
+LAMMPS 1 1 1                         ! MD code, velocity file (1/0), NMOL, neutron weighting (1/0)
+0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0  ! 18 switches, see the feature guide
+3                                    ! Number of elements
+Na P S                               ! Element names
+162 54 216                           ! Number of atoms of each element
+1 1000 0.02 500 5                    ! First frame, last frame, frame spacing (ps), time origins, stride
+1.0 3.0 2 S P S S Na S               ! Min and max bond length, number of angles, atom triplets
+10 10 10                             ! Maximum H K L for diffraction
+1.0 0                                ! Broadening: fixed (meV) and % of energy
+200 200                              ! Van Hove: origins, interval
+3 0 0                                ! Supercell matrix, row 1
+0 3 0                                ! Supercell matrix, row 2
+0 0 3                                ! Supercell matrix, row 3
+300                                  ! Simulation temperature (K)
+41 0.2                               ! 3D PDF: grid points along each axis, bin size (Angstrom)

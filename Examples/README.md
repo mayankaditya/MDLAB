@@ -2,6 +2,8 @@
 
 Each folder has an `INP_MDLAB` and a README. New to MDLAB? Start with [`DOS`](DOS).
 
+**Using the new version?** Go to [`New_Version`](New_Version), which has an example for every feature.
+
 ## Ready to run
 
 These use a small Na<sub>3</sub>PS<sub>4</sub> trajectory included in the repository.

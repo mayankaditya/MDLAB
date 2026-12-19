@@ -109,7 +109,7 @@ File layouts are shown in the [trajectory format guide](docs/FEATURE_GUIDE.md#2-
 | | [Acoustic modes, grid](Examples/SQE_ACOUSTIC_GRID) | [Bond angles](Examples/Bond-Angle) |
 | | | [Polyhedral volumes](Examples/POLYVOL) (template) |
 
-Every folder has an input file and a short guide. The [examples overview](Examples) shows which ones run directly and which ones show results from large simulations.
+Every folder has an input file and a short guide. For the new version, use [`Examples/New_Version`](Examples/New_Version), with one example for each feature. The [examples overview](Examples) shows which ones run directly and which ones show results from large simulations.
 
 Also included are LAMMPS files and neural-network potentials for [Li<sub>0.29</sub>La<sub>0.57</sub>TiO<sub>3</sub>](Examples/LLTO) ([paper](https://www.nature.com/articles/s43246-026-01164-3)) and [Na antiperovskites](Examples/APs).
 
