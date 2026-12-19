@@ -1,23 +1,15 @@
-LAMMPS 1 1 !SOFTWARE-NAME VELOCITY-FILE-AVAILABLE  NMOL
- 0 0 0 0 0 0 0 0 0 1 !DOS,ANGLE,DIFFRACTION,PDF,SQE,MSD,VAN-Hove, PROBABILITY,DIFFUSE,3D-PDF
- 4           !TYPE OF ATOM
- Li  O   Al  Si
-12000 48000 12000 12000
- 1 32784   0.01  40000 100 !NSTART,NEND,DT(pico-sec),NORIGIN, NINTERVAL-FOR  DIFFRACTION/PDF
-1.0 2.0 3 Al O Si O Si O O Al O ! Bond length limits (Min and Max) for Angle-Calculation NUMBER OF ANGLES, ANGLE-TYPE formed by type1, type2, type2
- 10 10 10       ! (MAX)H K L for Diffraction calculation
- 1.0   0     ! Broadening used for DOS CAlCULATION( Fix and % of Energy)
- 2000 2000 ! NSTEPIV,NSTEPINT  FOR Van-Hove
- 20 0 0 !Supercell DIMENSION FOR PROBABILITY
- 0 20 0
- 0 0  10
-300
- 205 0.1         !GRID SIZE (400X400X400) and RESOLITION IN ANGSTROM--> MAXIMUM RANGE IN OUTPUT FILE=400X0.1 =40 Angstrom
- #SQE TAG:
- #1:QENS  !Powder Averaged from 0.2 to 4 Angstrom-1 with 0.2 step size
- #2:S(Q,E)! Single Crystal Coherent and Incoherent ! Need KLISTMAN
- #3:SED   !Single crystal along high-symmetry Direction in BZ !Need KLISTMAN
- #4:S(Q,E)!Powder Averaged from 0.2 to 0.4 Ansgtrom-1 with 0.2 step size
- #5:S(Q,E)!Single Crystal Transverse and Acoustic Projection in various high Symmetry Direction in BZ !Need KLISTMAN
- #6:S(Q,E)!Single Crystal Transverse and Acoustic Projection on a grid in BZ !Need KGRID
-
+LAMMPS 1 1                       ! MD code, velocity file available (1/0), NMOL
+0 0 0 0 0 0 0 0 0 1              ! DOS,ANGLE,DIFFRACTION,PDF,SQE,MSD,VAN-Hove,PROBABILITY,POLYVOL,LINEWIDTH
+4                                ! Number of elements
+Li O Al Si                       ! Element names
+12000 48000 12000 12000          ! Number of atoms of each element
+1 32784 0.01 40000 100           ! First frame, last frame, frame spacing (ps), time origins, interval for diffraction/PDF
+1.0 2.0 3 Al O Si O Si O O Al O  ! Min and max bond length, number of angles, atom triplets
+10 10 10                         ! Maximum H K L for diffraction
+1.0 0                            ! DOS broadening: fixed (meV) and % of energy
+2000 2000                        ! Van Hove: origins, interval
+20 0 0                           ! Supercell matrix, row 1
+0 20 0                           ! Supercell matrix, row 2
+0 0 10                           ! Supercell matrix, row 3
+205 0.1                          ! Grid size, resolution (Angstrom)
+300                              ! Simulation temperature (K)

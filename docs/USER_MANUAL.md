@@ -138,7 +138,7 @@ Na P S                  ! Element names
 | 15 | Simulation temperature in K | Thermal properties |
 
 > [!NOTE]
-> Some older files in `Examples` and `test` have no temperature on line 15, or have lines 14 and 15 in a different order. For new work, start from the file above.
+> Older files in `test`, named `INP_DEVEL` or `INP_MD2024`, use a shorter layout. For new work, start from a file in [`Examples`](../Examples).
 
 **The ten switches on line 2.** Use `0` for off. Switch on one calculation at a time while you are learning.
 
@@ -174,7 +174,7 @@ echo 100 | /path/to/MDLAB
 | `DOSXYZ.DAT` | Density of states resolved along x, y and z |
 | `VACF.DAT` | Velocity auto-correlation function |
 
-The diffusion coefficients from the VACF, in cm²/s, are printed on the screen. Example and plotting scripts: [`test/example01`](../test/example01).
+The diffusion coefficients from the VACF, in cm²/s, are printed on the screen. Example: [`Examples/DOS`](../Examples/DOS).
 
 ### 5.2 Bond angles
 
@@ -187,6 +187,8 @@ Line 7 defines the angles. `1.0 3.0 2 S P S S Na S` means: consider bonds of 1.0
 | `BONDANGLE.DAT` | Angle (degrees), then one distribution column for each angle type |
 | `AVG_ANGLE.DAT` | Average angle for each atom triplet |
 
+Example: [`Examples/Bond-Angle`](../Examples/Bond-Angle).
+
 ### 5.3 Diffraction
 
 **Line 2:** `0 0 1 0 0 0 0 0 0 0`
@@ -198,6 +200,8 @@ H, K and L on line 8 refer to the **simulation cell**, not the unit cell. For a 
 | `DIFFRACTION.DAT` | \|Q\| (Å⁻¹), H, K, L and the intensity of each reflection |
 | `POWDER_DIFFRACTION.DAT` | Powder pattern: \|Q\| (Å⁻¹) and intensity |
 
+Example: [`Examples/DIFFRACTION`](../Examples/DIFFRACTION).
+
 ### 5.4 Pair distribution
 
 **Line 2:** `0 0 0 1 0 0 0 0 0 0`
@@ -207,6 +211,8 @@ The last number on line 6 sets the frame interval: `5` uses every fifth frame.
 | Output | Content |
 | :--- | :--- |
 | `PDF.DAT` | r (Å), one column for each pair of elements, total |
+
+Example: [`Examples/PDF`](../Examples/PDF).
 
 ### 5.5 S(Q,E), QENS and SED
 
@@ -218,10 +224,12 @@ The fifth switch selects the type of calculation:
 | 2 | Single-crystal S(Q,E), coherent and incoherent | `KLISTMAN` | `SQETOTAL` |
 | 3 | Spectral energy density (SED) | `KLISTMAN` | `SEDTOTAL` |
 | 4 | Powder-averaged S(Q,E) | None beyond the structure files | `SQEMAP` |
-| 5 | S(Q,E) with transverse and acoustic projection along symmetry directions | `KLISTMAN` | `ACOUSTIC` |
+| 5 | S(Q,E) with transverse and longitudinal projection along a path | `KLISTMAN` | `ACOUSTIC` |
 | 6 | The same on a grid in the Brillouin zone | `KGRID` | `ACOUSTIC####` |
 
-Modes 5 and 6 are advanced and have no example yet. Please [contact the author](mailto:mayankaditya@gmail.com) for their input setup.
+Modes 5 and 6 also need switch 6 (MSD) set to `1`. Without it, the run stops with an error or writes only zeros. For mode 6, `KGRID` holds the largest index along each axis: `2 2 2` gives 27 Q points.
+
+Examples: [`QENS`](../Examples/QENS), [`SQE`](../Examples/SQE), [`SED`](../Examples/SED), [`SQE_POWDER`](../Examples/SQE_POWDER), [`SQE_ACOUSTIC`](../Examples/SQE_ACOUSTIC) and [`SQE_ACOUSTIC_GRID`](../Examples/SQE_ACOUSTIC_GRID).
 
 **Structure files.** Provide two files in VASP POSCAR format:
 - `PPOSCAR`: the primitive or unit cell.
@@ -289,6 +297,8 @@ $$D = \frac{1}{6}\,\frac{d\,\langle |\mathbf{r}(t)-\mathbf{r}(0)|^2 \rangle}{dt}
 
 A slope of 1 Å²/ps corresponds to *D* = 1.67 × 10⁻⁵ cm²/s.
 
+Example: [`Examples/MSD`](../Examples/MSD).
+
 ### 5.7 Van Hove functions
 
 **Line 2:** `0 0 0 0 0 0 3 0 0 0`
@@ -305,6 +315,8 @@ The second number on line 10 sets the spacing of the output times. With `200 200
 | :--- | :--- |
 | `VANHOVE_SELF_X` | r (Å), then the self part for element X at each time |
 | `VANHOVE_PAIR_X-Y` | r (Å), then the distinct part for the pair X–Y at each time |
+
+Example: [`Examples/VANHOVE`](../Examples/VANHOVE).
 
 ### 5.8 Probability maps
 
@@ -327,7 +339,7 @@ Example: [`Examples/PROBABILITY_MAP`](../Examples/PROBABILITY_MAP).
 
 **Line 2:** `0 0 0 0 0 0 0 0 1 0`
 
-This follows the volume of tetrahedra and octahedra over time. MDLAB asks for further values on the screen. There is no example yet, so please contact the author before using it.
+This follows the volume of tetrahedra and octahedra over time. MDLAB asks for further values on the screen. It also needs `TETRAINDEX` or `OCTAINDEX`, which list the atoms of each polyhedron. Please contact the author for their format. Template: [`Examples/POLYVOL`](../Examples/POLYVOL).
 
 ### 5.10 Phonon linewidths
 
@@ -388,7 +400,9 @@ The trajectory sets the energy resolution and range of every spectrum. For *N* f
 | `rm: cannot remove ...` | Harmless. MDLAB is clearing old results that do not exist. |
 | `end-of-file during read ... PPOSCAR` | `PPOSCAR` or `SPOSCAR` is missing. MDLAB creates an empty file when it cannot find one. |
 | `SIGSEGV` or `segmentation fault` | Run `ulimit -s unlimited` and `export OMP_STACKSIZE=1G`, then try again. |
-| `*****` in `BONDANGLE.DAT` | The values are too large for the column. Use fewer frames. |
+| `*****` or very large numbers in `BONDANGLE.DAT` | A known problem in some builds. Do not use these values; contact the author for an updated build. |
+| `insufficient virtual memory` | The trajectory does not fit in memory. Use fewer frames on line 6, or a machine with more memory. |
+| `ACOUSTIC` contains only zeros | Set switch 6 (MSD) to `1` together with switch 5. |
 | Spectrum is noisy | Use a longer trajectory or a larger broadening on line 9. |
 | S(Q,E) looks wrong or featureless | Check that `SPOSCAR` has the same atom order as the trajectory, and that the Q points fit the supercell. |
 
@@ -402,7 +416,7 @@ Still stuck? Write to [mayankaditya@gmail.com](mailto:mayankaditya@gmail.com) wi
 | `BONDANGLE.DAT`, `AVG_ANGLE.DAT` | Bond angles | [5.2](#52-bond-angles) |
 | `DIFFRACTION.DAT`, `POWDER_DIFFRACTION.DAT` | Diffraction | [5.3](#53-diffraction) |
 | `PDF.DAT` | Pair distribution | [5.4](#54-pair-distribution) |
-| `SQETOTAL`, `SEDTOTAL`, `SQEMAP`, `CSQWTOT##`, `ISQWTOT##` | S(Q,E), SED and QENS | [5.5](#55-sqe-qens-and-sed) |
+| `SQETOTAL`, `SEDTOTAL`, `SQEMAP`, `CSQWTOT##`, `ISQWTOT##`, `ACOUSTIC` | S(Q,E), SED and QENS | [5.5](#55-sqe-qens-and-sed) |
 | `KVALUES`, `KFRAC_KCART` | Q points used, in simulation-cell and Cartesian units | [5.5](#55-sqe-qens-and-sed) |
 | `MSD`, `MSDXYZ` | Mean squared displacement | [5.6](#56-mean-squared-displacement) |
 | `VANHOVE_SELF_*`, `VANHOVE_PAIR_*` | Van Hove functions | [5.7](#57-van-hove-functions) |

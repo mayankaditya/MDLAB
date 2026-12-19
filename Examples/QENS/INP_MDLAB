@@ -1,0 +1,15 @@
+LAMMPS 1 1              ! MD code, velocity file available (1/0), NMOL
+0 0 0 0 1 0 0 0 0 0     ! DOS,ANGLE,DIFFRACTION,PDF,SQE,MSD,VAN-Hove,PROBABILITY,POLYVOL,LINEWIDTH
+3                       ! Number of elements
+Na P S                  ! Element names
+162 54 216              ! Number of atoms of each element
+1 1000 0.02 500 5       ! First frame, last frame, frame spacing (ps), time origins, interval for diffraction/PDF
+1.0 3.0 2 S P S S Na S  ! Min and max bond length, number of angles, atom triplets
+10 10 10                ! Maximum H K L for diffraction
+1.0 0                   ! DOS broadening: fixed (meV) and % of energy
+200 200                 ! Van Hove: origins, interval
+3 0 0                   ! Supercell matrix, row 1
+0 3 0                   ! Supercell matrix, row 2
+0 0 3                   ! Supercell matrix, row 3
+205 0.1                 ! Grid size, resolution (Angstrom)
+300                     ! Simulation temperature (K)

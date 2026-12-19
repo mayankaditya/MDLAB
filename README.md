@@ -95,18 +95,18 @@ Your plot should match the density of states shown above. To use your own data, 
 
 ## Examples
 
-| Example | What it shows |
-| :--- | :--- |
-| [Density of states](test/example01) | Complete run with trajectory. **Start here.** |
-| [Mean squared displacement](Examples/MSD) | Diffusion in SnTe |
-| [S(Q,E)](Examples/SQE) | Coherent and incoherent S(Q,E) of SnTe along (HH3) |
-| [Spectral energy density](Examples/SED) | Element-resolved phonon spectrum of LiAlSiO<sub>4</sub> |
-| [Probability map](Examples/PROBABILITY_MAP) | Atomic density maps to open in VESTA |
-| [Phonon linewidth](Examples/Linewidth/Frequency) | Linewidths and lifetimes of LiAlSiO<sub>4</sub> |
-| [LLTO](Examples/LLTO) | LAMMPS input and neural-network potential for Li<sub>0.29</sub>La<sub>0.57</sub>TiO<sub>3</sub> ([paper](https://www.nature.com/articles/s43246-026-01164-3)) |
-| [Antiperovskites](Examples/APs) | Neural-network potentials for Na antiperovskites |
+| Scattering | Phonons | Diffusion and structure |
+| :--- | :--- | :--- |
+| [Single-crystal S(Q,E)](Examples/SQE) | [Density of states](Examples/DOS) | [Mean squared displacement](Examples/MSD) |
+| [Powder S(Q,E)](Examples/SQE_POWDER) | [Spectral energy density](Examples/SED) | [Van Hove functions](Examples/VANHOVE) |
+| [QENS](Examples/QENS) | [Phonon linewidths](Examples/Linewidth/Frequency) | [Probability maps](Examples/PROBABILITY_MAP) |
+| [Diffraction](Examples/DIFFRACTION) | [Acoustic modes, path](Examples/SQE_ACOUSTIC) | [Pair distribution](Examples/PDF) |
+| | [Acoustic modes, grid](Examples/SQE_ACOUSTIC_GRID) | [Bond angles](Examples/Bond-Angle) |
+| | | [Polyhedral volumes](Examples/POLYVOL) (template) |
 
-Large trajectories are shortened, so some folders show the inputs and final results rather than a complete run. More reference results are in [`test`](test).
+Every folder has an input file and a short guide. The [examples overview](Examples) shows which ones run directly and which ones show results from large simulations.
+
+Also included are LAMMPS files and neural-network potentials for [Li<sub>0.29</sub>La<sub>0.57</sub>TiO<sub>3</sub>](Examples/LLTO) ([paper](https://www.nature.com/articles/s43246-026-01164-3)) and [Na antiperovskites](Examples/APs).
 
 ## Citation
 
