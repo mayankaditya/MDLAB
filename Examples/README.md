@@ -3,7 +3,7 @@
 One folder for each feature of the new version (December 2026), all using the Na<sub>3</sub>PS<sub>4</sub> trajectory in this repository. Every folder has an input file, any extra input files and a README.
 
 > [!IMPORTANT]
-> These inputs are for the new 18-switch version, called `TMDLAB` here. They do not work with the earlier program. For that one, use [`Old_Version`](Old_Version). To get the new version, write to [mayankaditya@gmail.com](mailto:mayankaditya@gmail.com).
+> These inputs are for the new version of MDLAB, with 18 switches on line 2 of `INP_MDLAB`. They do not work with the earlier version, which has ten. For that one, use [`Old_Version`](Old_Version). To get the new version, write to [mayankaditya@gmail.com](mailto:mayankaditya@gmail.com).
 
 Start with [`01_DOS`](01_DOS) or [`06_MSD`](06_MSD).
 

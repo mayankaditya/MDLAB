@@ -17,7 +17,7 @@
 export OMP_NUM_THREADS=4
 export OMP_STACKSIZE=512M
 ulimit -s unlimited
-mpirun -np 1 /path/to/TMDLAB
+mpirun -np 1 /path/to/MDLAB
 ```
 
 ## Output

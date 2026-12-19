@@ -16,7 +16,7 @@ Volumes of the 54 PS<sub>4</sub> tetrahedra. Na<sub>3</sub>PS<sub>4</sub>, 432 a
 export OMP_NUM_THREADS=4
 export OMP_STACKSIZE=512M
 ulimit -s unlimited
-echo "54 0" | mpirun -np 1 /path/to/TMDLAB
+echo "54 0" | mpirun -np 1 /path/to/MDLAB
 ```
 
 ## Output

@@ -18,7 +18,7 @@ Na<sub>3</sub>PS<sub>4</sub>, 432 atoms, 1000 frames. The phonon file was made w
 export OMP_NUM_THREADS=4
 export OMP_STACKSIZE=512M
 ulimit -s unlimited
-mpirun -np 1 /path/to/TMDLAB
+mpirun -np 1 /path/to/MDLAB
 ```
 
 ## Output

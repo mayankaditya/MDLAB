@@ -17,7 +17,7 @@ Energy-resolved S(Q,E) on a grid of Q points in the (H H L) plane. Na<sub>3</sub
 export OMP_NUM_THREADS=4
 export OMP_STACKSIZE=512M
 ulimit -s unlimited
-mpirun -np 1 /path/to/TMDLAB
+mpirun -np 1 /path/to/MDLAB
 ```
 
 ## Output

@@ -16,7 +16,7 @@ Finds the S atoms around each P atom automatically. Na<sub>3</sub>PS<sub>4</sub>
 export OMP_NUM_THREADS=4
 export OMP_STACKSIZE=512M
 ulimit -s unlimited
-mpirun -np 1 /path/to/TMDLAB
+mpirun -np 1 /path/to/MDLAB
 ```
 
 ## Output
