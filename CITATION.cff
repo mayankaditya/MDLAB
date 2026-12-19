@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use MDLAB in your research, please cite the paper below."
+title: MDLAB
+type: software
+authors:
+  - family-names: Gupta
+    given-names: "M. K."
+repository-code: "https://github.com/mayankaditya/MDLAB"
+license: GPL-3.0-only
+preferred-citation:
+  type: article
+  title: "A molecular dynamics postprocessing tool for analyzing the structure and dynamics of materials"
+  authors:
+    - family-names: Gupta
+      given-names: "M. K."
+  journal: "Computer Physics Communications"
+  volume: 320
+  start: 109982
+  year: 2026
+  doi: 10.1016/j.cpc.2025.109982
