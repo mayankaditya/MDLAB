@@ -40,7 +40,7 @@ MDLAB computes what a scattering experiment measures, directly from a molecular 
 | Diffusion coefficients | Atomic probability density maps |
 | Van Hove functions, self and distinct | Anisotropic displacement patterns |
 
-The new version adds diffuse scattering maps, 3D pair distribution functions, atomic displacement tensors and time-domain linewidths, and experimental tools for correlated diffusion and jump analysis. The [feature guide](docs/FEATURE_GUIDE.md) explains all 18 features with equations and figures.
+The new version adds diffuse scattering maps, 3D pair distribution functions, atomic displacement tensors and time-domain linewidths, and experimental tools for correlated diffusion and jump analysis. The [feature guide](docs/FEATURE_GUIDE.md) explains all 18 features with equations and input formats.
 
 ## Results from the included examples
 

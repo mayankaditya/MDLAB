@@ -2,7 +2,7 @@
 
 [← Main page](../README.md) · [User manual](USER_MANUAL.md) · [Examples](../Examples)
 
-This guide explains all 18 features of the new MDLAB version (December 2026): what each one calculates, how to switch it on, the method behind it and how to read the result.
+This guide explains all 18 features of the new MDLAB version (December 2026): what each one calculates, how to switch it on, the method behind it and what it writes.
 
 > [!IMPORTANT]
 > This guide describes the **new version**. The [user manual](USER_MANUAL.md) and [`Examples`](../Examples) describe the earlier program, which has ten switches. [Section 4](#4-differences-from-the-earlier-version) lists the differences.
@@ -280,10 +280,6 @@ Line 9 sets a Gaussian broadening, useful for matching an instrument's resolutio
 
 **Output:** `DOS.DAT` (partial and total), `NWDOS` (neutron-weighted), `DOSXYZ.DAT` (x, y and z), `VACF.DAT`.
 
-![Density of states](images/features/dos.png)
-
-**Reading the figure.** Panels (a) to (c) show the Na, P and S contributions from 100 to 600 K, with curves shifted upward for clarity. Na vibrates mainly below about 30 meV, with a peak near 20 meV. The peak near 67 meV comes mostly from P, and the one near 50 meV from S. Panel (d) is the total and panel (e) the neutron-weighted total. Panel (f) is the measured spectrum. The broad low-energy band and the high-energy peak appear in both. The measured peaks are wider, partly because of instrument resolution.
-
 ### Switch 2: Bond-angle distribution
 
 ```
@@ -337,10 +333,6 @@ The weight *w* is the neutron scattering length *b*, or the X-ray form factor *f
 | 1 | Sum over H K L, as above | `diffraction_powder.dat`, `diffraction_hkl.dat` |
 | 2 | From the pair distribution function. Much faster | `diffraction_powder_debye.dat` |
 
-<img src="images/features/diffraction.png" alt="Diffraction pattern" width="560">
-
-**Reading the figure.** Each sharp peak is a family of crystal planes, at Q = 2π/d. The peak at 2 Å⁻¹, for example, corresponds to a spacing of about 3.1 Å. Sharp peaks show that the structure keeps its long-range order. The slowly rising background is due to thermal motion and disorder.
-
 ### Switch 4: Pair distribution function
 
 ```
@@ -367,14 +359,6 @@ n_{\alpha\beta}(r)=4\pi\rho_\beta\int_0^r g_{\alpha\beta}(r')\,r'^2\,dr'
 ```
 
 **Output:** `PDF.DAT`, with every pair, the total, and the X-ray- and neutron-weighted totals.
-
-![Pair distribution functions](images/features/pdf_pairs.png)
-
-**Reading the figure.** Each panel is one pair of elements in a Na–P–S compound from 300 to 800 K. The P–S peak near 2.05 Å is the tallest and narrowest, because it is the strong bond inside the PS₄ unit. The Na peaks are broad and almost overlap at larger distances, which shows large thermal motion of Na. All peaks become lower and wider as temperature rises.
-
-![X-ray weighted pair distribution functions](images/features/pdf_xray.png)
-
-**Reading the figure.** X-ray-weighted g(r) from 200 to 600 K: (a) experiment, (b) machine-learned MD, (c) a harmonic phonon model. The bars at the bottom mark the ideal Na–Na, Se–Se and Na–Se distances. MD reproduces the two separate peaks near 3.7 and 4 Å seen in the experiment. The harmonic model merges them into one broad feature, so anharmonic motion matters here.
 
 ### Switch 5: S(Q,E), QENS and SED
 
@@ -437,18 +421,6 @@ Then fit Γ(Q) with the Chudley–Elliott model to get the jump length *l*, the 
 
 **Output:** `ISQWTOT##` (incoherent) and `CSQWTOT##` (coherent) against energy, and `IFQT##`, `CFQT##` against time. File `01` covers 0.2–0.4 Å⁻¹, `02` covers 0.4–0.6 Å⁻¹, and so on.
 
-![Element-resolved incoherent QENS](images/features/qens_incoherent.png)
-
-**Reading the figure.** Incoherent spectra of Na, P and Se at six Q values. Only Na has significant quasi-elastic intensity, so only Na diffuses. P and Se stay near zero, which means the framework does not move on this time scale.
-
-![Coherent and incoherent QENS](images/features/qens_coherent.png)
-
-**Reading the figure.** Na incoherent signal (blue) and Na–Na coherent signal (orange), with fitted curves. The incoherent part dominates at every Q, so the measured signal mainly follows individual Na atoms. The curve becomes lower and wider as Q increases, as expected for diffusion.
-
-![QENS experiment and simulation](images/features/qens_experiment.png)
-
-**Reading the figure.** (a) Measured spectra at Q = 1.4 Å⁻¹. The wings rise with temperature, which is the sign of faster diffusion. (b) Measured half-widths Γ(Q) at 500 K with a Chudley–Elliott (CE) fit. (c) The same from simulation. The diffusion coefficients agree well: 3.1 × 10⁻⁶ cm²/s measured and 2.7 × 10⁻⁶ cm²/s simulated.
-
 #### Value 2: Single-crystal S(Q,E)
 
 ```
@@ -463,14 +435,6 @@ S^{I-J}_{\mathrm{coh}}(\mathbf Q,E)=\frac{1}{2\pi}\int_{-\infty}^{\infty}\sum_{i
 ```
 
 **Output:** `SQETOTAL`, with total, coherent and incoherent S(Q,E) for each Q point, one after another.
-
-<img src="images/features/sqe_snte.png" alt="S(Q,E) of SnTe" width="520">
-
-**Reading the figure.** S(Q,E) of SnTe at 300 K along (H H 3). Bright bands are phonon branches. They bend down to low energy near (1 1 3), which is an allowed Bragg point.
-
-![Measured and simulated S(Q,E)](images/features/sqe_ctax.png)
-
-**Reading the figure.** Low-energy S(Q,E) at 300 K along (4 K 0): (e) measured on the CTAX neutron spectrometer, (f) from machine-learned MD. Both show an acoustic phonon rising from zero energy. The simulation follows the measured slope and extends beyond the measured range.
 
 #### Value 3: Phonon spectral energy density
 
@@ -489,10 +453,6 @@ Here α is the direction (x, y, z), *k* the atom in the unit cell and *n* the un
 
 **Output:** `SEDTOTAL`, with each element and the total for each Q point, one after another.
 
-![Spectral energy density](images/features/sed.png)
-
-**Reading the figure.** Spectral energy density of Na<sub>3</sub>PSe<sub>4</sub>: top row without vacancies, bottom row with 2% Na vacancies. Columns show Na, P, Se and the total. Black lines are harmonic phonons, and energies below zero are unstable (imaginary) modes. The harmonic branch near H is unstable, but the MD spectrum has no negative energies, so thermal motion stabilises it. Na intensity is spread smoothly over energy, which means strongly damped Na vibrations. Se modes near 27 meV stay sharp.
-
 #### Value 4: Powder S(|Q|,E)
 
 ```
@@ -507,10 +467,6 @@ S(|Q|,E)=\frac{1}{N_{\mathbf Q}}\sum_{|\mathbf Q|\in[Q,\,Q+\Delta Q)}S(\mathbf Q
 ```
 
 **Output:** `SQEMAP`, `SQEMAP_COH` and `SQEMAP_INC`. Each row is one \|Q\| bin and each column one energy.
-
-<img src="images/features/sqe_powder.png" alt="Powder S(Q,E)" width="620">
-
-**Reading the figure.** The arch at low Q, reaching about 12 meV near 1 Å⁻¹, comes from acoustic phonons around the origin. Between 2 and 10 Å⁻¹, similar arches start from each Bragg peak and overlap. Intensity grows with Q, as expected for phonon scattering.
 
 #### Value 5: Transverse and longitudinal S(Q,E)
 
@@ -530,10 +486,6 @@ S_{T/L}(\vec q,E)=\int_0^\infty\big\langle\vec j_{T/L}(\vec q,t)\cdot\vec j_{T/L
 ```
 
 **Output:** `ACOUSTIC`, with the transverse and longitudinal spectrum for each Q point, one after another.
-
-![TA and LA projected S(Q,E)](images/features/sqe_ta_la.png)
-
-**Reading the figure.** (a) LA and (b) TA modes at 100 K. Black lines are calculated phonon branches. The slope near Q = 0 is the sound velocity, so the steeper LA branch is faster. Both bands widen quickly as Q increases. Panel (c) shows the lifetime from fits, falling from about 3 ps at low energy to below 0.5 ps at 10 meV. Short lifetimes mean strong scattering and low thermal conductivity.
 
 #### Value 6: Transverse and longitudinal S(Q,E) on a grid
 
@@ -590,14 +542,6 @@ For atoms that only vibrate, the expected value from phonons of energy *E* (Eq. 
 \langle u_k^2(T,E)\rangle=\Big(n+\frac12\Big)\frac{\hbar^2}{m_kE}\,g_k(E),\qquad n=\Big[\exp\Big(\frac{E}{k_BT}\Big)-1\Big]^{-1}
 ```
 
-![MSD and activation energy](images/features/msd_origins.png)
-
-**Reading the figure.** Left: more time origins give a smoother curve. Middle: the slope rises with temperature, so diffusion is faster. Right: ln(D) against 1000/T is a straight line, and its slope gives the activation energy.
-
-![MSD of Li along each axis](images/features/msd_li.png)
-
-**Reading the figure.** Left: Li moves almost only along the c-axis, so diffusion is one-dimensional. Middle: with only 100 origins, single jumps appear as steps. Right: the MSD of individual Li atoms. Several atoms jump at the same moment, near 5 and 12 ps, which suggests correlated motion.
-
 ### Switch 7: Van Hove functions
 
 ```
@@ -624,14 +568,6 @@ G_d^{IJ}(r,t)=\frac1N\sum_{i\ne j}\delta\big(r-|\vec r^{\,I}_i(0)-\vec r^{\,J}_j
 
 Simple diffusion gives a Gaussian self part. Extra peaks show hopping between sites.
 
-<img src="images/features/vanhove_curves.png" alt="Self Van Hove function" width="460">
-
-**Reading the figure.** Self part at 1800 K with vacancies. At 10 ps, most atoms are still near their starting site, with a peak near 0.6 Å. By 20 to 30 ps, a second peak grows at about 3.2 Å, which is the jump distance to the next site. By 40 ps, a third feature appears beyond 5 Å from atoms that jumped more than once.
-
-![Distinct Van Hove maps](images/features/vanhove_grid.png)
-
-**Reading the figure.** Distinct part for six pairs, with distance across and time upward. The P–Se band near 2.2 Å stays sharp and constant, so this bond does not break. The Cu–Cu map is nearly uniform apart from a short time near zero, so Cu atoms lose memory of their positions quickly, as in a liquid. This is the signature of fast Cu diffusion through a solid framework.
-
 ### Switch 8: Atomic probability density
 
 ```
@@ -654,10 +590,6 @@ F(\mathbf s)=-k_BT\,\ln\frac{P(\mathbf s)}{P_{\max}},\qquad E_b\approx F_{\mathr
 ```
 
 **Output:** `PROB_X.vasp` for each element and `PROBTOTAL.vasp`, for [VESTA](https://jp-minerals.org/vesta/en/).
-
-![Atomic probability density](images/features/probability.png)
-
-**Reading the figure.** Blue is low density and red is high. (a) At 100 K, atoms stay at separate sites and the spots are not connected. (b) At 500 K, the density joins into a continuous network, so atoms can diffuse through the crystal. (c) At 500 K with the host framework frozen, the atoms move only within local cages and the connections between cages disappear. Motion of the host framework is therefore needed for long-range diffusion.
 
 ### Switch 9: Polyhedral volumes
 
@@ -766,10 +698,6 @@ The thermal conductivity adds up all modes, with heat capacity *C*, group veloci
 ```math
 \kappa_L^{\alpha\beta}=\frac{1}{N_qV}\sum_{\vec q\nu}C_{\vec q\nu}\,v^\alpha_{\vec q\nu}\,v^\beta_{\vec q\nu}\,\tau_{\vec q\nu}
 ```
-
-<img src="images/features/linewidth.png" alt="Phonon linewidths" width="400">
-
-**Reading the figure.** Each point is one phonon mode. Panel (a) compares MD (orange, labelled Green–Kubo) with a three-phonon calculation (blue). The MD linewidths are larger for many modes because MD includes all orders of anharmonicity. Panel (d) shows Sn<sub>0.9</sub>Te. Its linewidths are larger still, because vacancies scatter phonons strongly and so reduce thermal conductivity.
 
 ### Switch 11: Correlated diffusion (experimental)
 
