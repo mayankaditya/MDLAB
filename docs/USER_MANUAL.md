@@ -140,7 +140,7 @@ Na P S                  ! Element names
 | 15 | Simulation temperature in K | Thermal properties |
 
 > [!NOTE]
-> Older files in `test`, named `INP_DEVEL` or `INP_MD2024`, use a shorter layout. For new work, start from a file in [`Examples`](../Examples).
+> Older files in `test`, named `INP_DEVEL` or `INP_MD2024`, use a shorter layout. For new work, start from a file in [`Examples/Old_Version`](../Examples/Old_Version).
 
 **The ten switches on line 2.** Use `0` for off. Switch on one calculation at a time while you are learning.
 
@@ -176,7 +176,7 @@ echo 100 | /path/to/MDLAB
 | `DOSXYZ.DAT` | Density of states resolved along x, y and z |
 | `VACF.DAT` | Velocity auto-correlation function |
 
-The diffusion coefficients from the VACF, in cm²/s, are printed on the screen. Example: [`Examples/DOS`](../Examples/DOS).
+The diffusion coefficients from the VACF, in cm²/s, are printed on the screen. Example: [`Examples/Old_Version/DOS`](../Examples/Old_Version/DOS).
 
 ### 5.2 Bond angles
 
@@ -189,7 +189,7 @@ Line 7 defines the angles. `1.0 3.0 2 S P S S Na S` means: consider bonds of 1.0
 | `BONDANGLE.DAT` | Angle (degrees), then one distribution column for each angle type |
 | `AVG_ANGLE.DAT` | Average angle for each atom triplet |
 
-Example: [`Examples/Bond-Angle`](../Examples/Bond-Angle).
+Example: [`Examples/Old_Version/Bond-Angle`](../Examples/Old_Version/Bond-Angle).
 
 ### 5.3 Diffraction
 
@@ -202,7 +202,7 @@ H, K and L on line 8 refer to the **simulation cell**, not the unit cell. For a 
 | `DIFFRACTION.DAT` | \|Q\| (Å⁻¹), H, K, L and the intensity of each reflection |
 | `POWDER_DIFFRACTION.DAT` | Powder pattern: \|Q\| (Å⁻¹) and intensity |
 
-Example: [`Examples/DIFFRACTION`](../Examples/DIFFRACTION).
+Example: [`Examples/Old_Version/DIFFRACTION`](../Examples/Old_Version/DIFFRACTION).
 
 ### 5.4 Pair distribution
 
@@ -214,7 +214,7 @@ The last number on line 6 sets the frame interval: `5` uses every fifth frame.
 | :--- | :--- |
 | `PDF.DAT` | r (Å), one column for each pair of elements, total |
 
-Example: [`Examples/PDF`](../Examples/PDF).
+Example: [`Examples/Old_Version/PDF`](../Examples/Old_Version/PDF).
 
 ### 5.5 S(Q,E), QENS and SED
 
@@ -231,13 +231,13 @@ The fifth switch selects the type of calculation:
 
 Modes 5 and 6 also need switch 6 (MSD) set to `1`. Without it, the run stops with an error or writes only zeros. For mode 6, `KGRID` holds the largest index along each axis: `2 2 2` gives 27 Q points.
 
-Examples: [`QENS`](../Examples/QENS), [`SQE`](../Examples/SQE), [`SED`](../Examples/SED), [`SQE_POWDER`](../Examples/SQE_POWDER), [`SQE_ACOUSTIC`](../Examples/SQE_ACOUSTIC) and [`SQE_ACOUSTIC_GRID`](../Examples/SQE_ACOUSTIC_GRID).
+Examples: [`QENS`](../Examples/Old_Version/QENS), [`SQE`](../Examples/Old_Version/SQE), [`SED`](../Examples/Old_Version/SED), [`SQE_POWDER`](../Examples/Old_Version/SQE_POWDER), [`SQE_ACOUSTIC`](../Examples/Old_Version/SQE_ACOUSTIC) and [`SQE_ACOUSTIC_GRID`](../Examples/Old_Version/SQE_ACOUSTIC_GRID).
 
 **Structure files.** Provide two files in VASP POSCAR format:
 - `PPOSCAR`: the primitive or unit cell.
 - `SPOSCAR`: the ideal supercell used in the simulation, with atoms in the **same order as the trajectory**.
 
-Lines 11–13 of `INP_MDLAB` must describe the same supercell. For example, use `20 0 0 / 0 20 0 / 0 0 10` for a 20×20×10 supercell. For a cubic supercell built from a primitive face-centred cell, see [`Examples/SQE`](../Examples/SQE).
+Lines 11–13 of `INP_MDLAB` must describe the same supercell. For example, use `20 0 0 / 0 20 0 / 0 0 10` for a 20×20×10 supercell. For a cubic supercell built from a primitive face-centred cell, see [`Examples/Old_Version/SQE`](../Examples/Old_Version/SQE).
 
 **The path file, `KLISTMAN`.** The first line gives the number of segments. Each following line gives a start point, an end point and the number of intervals:
 
@@ -299,7 +299,7 @@ $$D = \frac{1}{6}\,\frac{d\,\langle |\mathbf{r}(t)-\mathbf{r}(0)|^2 \rangle}{dt}
 
 A slope of 1 Å²/ps corresponds to *D* = 1.67 × 10⁻⁵ cm²/s.
 
-Example: [`Examples/MSD`](../Examples/MSD).
+Example: [`Examples/Old_Version/MSD`](../Examples/Old_Version/MSD).
 
 ### 5.7 Van Hove functions
 
@@ -321,7 +321,7 @@ The second number on line 10 sets the spacing of the output times. With `200 200
 > [!WARNING]
 > The self part (`VANHOVE_SELF_X`) is unreliable in this program version and can change from run to run. The distinct part is not affected.
 
-Example: [`Examples/VANHOVE`](../Examples/VANHOVE).
+Example: [`Examples/Old_Version/VANHOVE`](../Examples/Old_Version/VANHOVE).
 
 ### 5.8 Probability maps
 
@@ -338,13 +338,13 @@ This folds the whole trajectory into one unit cell to show where atoms spend the
 | `PROB_X.vasp` | Probability density of element X |
 | `PROBTOTAL.vasp` | Probability density of all atoms |
 
-Example: [`Examples/PROBABILITY_MAP`](../Examples/PROBABILITY_MAP).
+Example: [`Examples/Old_Version/PROBABILITY_MAP`](../Examples/Old_Version/PROBABILITY_MAP).
 
 ### 5.9 Polyhedral volumes
 
 **Line 2:** `0 0 0 0 0 0 0 0 1 0`
 
-This follows the volume of tetrahedra and octahedra over time. MDLAB asks for further values on the screen. It also needs `TETRAINDEX` or `OCTAINDEX`, which list the atoms of each polyhedron. Please contact the author for their format. Template: [`Examples/POLYVOL`](../Examples/POLYVOL).
+This follows the volume of tetrahedra and octahedra over time. MDLAB asks for further values on the screen. It also needs `TETRAINDEX` or `OCTAINDEX`, which list the atoms of each polyhedron. Please contact the author for their format. Template: [`Examples/Old_Version/POLYVOL`](../Examples/Old_Version/POLYVOL).
 
 ### 5.10 Phonon linewidths
 
@@ -379,7 +379,7 @@ band.yaml    phonopy file
 > [!WARNING]
 > This program version gives lifetimes and thermal conductivities that are **twice too large**. It uses the decay time of the vibration amplitude instead of its energy. Divide `TAU`, `LAMBDA` and all `KAPPA` values by 2. Energies and linewidths are correct. The December 2026 version is corrected.
 
-Example: [`Examples/Linewidth/Frequency`](../Examples/Linewidth/Frequency).
+Example: [`Examples/Old_Version/Linewidth/Frequency`](../Examples/Old_Version/Linewidth/Frequency).
 
 ## 6. Choosing the simulation length and time step
 

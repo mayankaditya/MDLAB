@@ -7,7 +7,7 @@ This guide explains all 18 features of the new MDLAB version (December 2026): wh
 > [!IMPORTANT]
 > This guide describes the **new version**. The [user manual](USER_MANUAL.md) and [`Examples`](../Examples) describe the earlier program, which has ten switches. [Section 4](#4-differences-from-the-earlier-version) lists the differences.
 >
-> Ready-to-run inputs for every feature are in [`Examples/New_Version`](../Examples/New_Version).
+> Ready-to-run inputs for every feature are in [`Examples`](../Examples).
 
 ## Contents
 
@@ -495,7 +495,7 @@ LAMMPS 1 1 1
 ```
 
 > [!NOTE]
-> This option is in the [earlier program](../Examples/SQE_ACOUSTIC_GRID). It is not available in the December 2026 version.
+> This option is in the [earlier program](../Examples/Old_Version/SQE_ACOUSTIC_GRID). It is not available in the December 2026 version.
 
 The same as value 5, on a three-dimensional grid defined in `KGRID`:
 

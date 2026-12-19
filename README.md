@@ -50,6 +50,9 @@ The new version adds diffuse scattering maps, 3D pair distribution functions, at
 
 This calculates the phonon density of states of Na<sub>3</sub>PS<sub>4</sub> from a trajectory included in this repository. It takes a few seconds.
 
+> [!NOTE]
+> These steps are for the earlier program, with ten switches. For the new version, start with [`Examples/01_DOS`](Examples/01_DOS).
+
 **1. Get MDLAB.** Fill in the [download form](https://docs.google.com/forms/d/e/1FAIpQLSdQ9PEDaxh9RVDJntfDnVJAgQlXTHk-4S4v3yLeuI0wZV8YVg/viewform?usp=dialog), then make the program executable:
 
 ```bash
@@ -102,14 +105,14 @@ File layouts are shown in the [trajectory format guide](docs/FEATURE_GUIDE.md#2-
 
 | Scattering | Phonons | Diffusion and structure |
 | :--- | :--- | :--- |
-| [Single-crystal S(Q,E)](Examples/SQE) | [Density of states](Examples/DOS) | [Mean squared displacement](Examples/MSD) |
-| [Powder S(Q,E)](Examples/SQE_POWDER) | [Spectral energy density](Examples/SED) | [Van Hove functions](Examples/VANHOVE) |
-| [QENS](Examples/QENS) | [Phonon linewidths](Examples/Linewidth/Frequency) | [Probability maps](Examples/PROBABILITY_MAP) |
-| [Diffraction](Examples/DIFFRACTION) | [Acoustic modes, path](Examples/SQE_ACOUSTIC) | [Pair distribution](Examples/PDF) |
-| | [Acoustic modes, grid](Examples/SQE_ACOUSTIC_GRID) | [Bond angles](Examples/Bond-Angle) |
-| | | [Polyhedral volumes](Examples/POLYVOL) (template) |
+| [QENS](Examples/05_1_QENS) | [Density of states](Examples/01_DOS) | [Mean squared displacement](Examples/06_MSD) |
+| [Single-crystal S(Q,E)](Examples/05_2_SQE) | [Spectral energy density](Examples/05_3_SED) | [Van Hove functions](Examples/07_Van_Hove) |
+| [Powder S(Q,E)](Examples/05_4_SQE_Powder) | [TA/LA modes](Examples/05_5_TA_LA) | [Probability density](Examples/08_Probability) |
+| [S(Q,E) on a plane](Examples/17_2_SQE_Plane) | [Linewidths, energy domain](Examples/10_1_Linewidth) | [Pair distribution](Examples/04_PDF), [in 3D](Examples/16_3D_PDF) |
+| [Diffraction](Examples/03_Diffraction) | [Linewidths, time domain](Examples/10_2_Linewidth) | [Bond angles](Examples/02_Bond_Angle) |
+| [Diffuse scattering](Examples/17_1_Diffuse) | [Atomic displacement tensor](Examples/15_ADP) | [Polyhedral volumes](Examples/09_3_Polyhedra_Auto) |
 
-Every folder has an input file and a short guide. For the new version, use [`Examples/New_Version`](Examples/New_Version), with one example for each feature. The [examples overview](Examples) shows which ones run directly and which ones show results from large simulations.
+These examples are for the **new version** (December 2026). The [examples overview](Examples) lists all of them. Inputs for the earlier program are in [`Examples/Old_Version`](Examples/Old_Version).
 
 Also included are LAMMPS files and neural-network potentials for [Li<sub>0.29</sub>La<sub>0.57</sub>TiO<sub>3</sub>](Examples/LLTO) ([paper](https://www.nature.com/articles/s43246-026-01164-3)) and [Na antiperovskites](Examples/APs).
 
