@@ -963,10 +963,6 @@ I_{\mathrm{diff}}(\mathbf Q)=\langle|F(\mathbf Q,t)|^2\rangle_t-|\langle F(\math
 I_{\alpha\beta}(\mathbf Q)=\mathrm{Re}\,\big\langle\delta F_\alpha^*(\mathbf Q,t)\,\delta F_\beta(\mathbf Q,t)\big\rangle_t,\qquad\sum_{\alpha\beta}I_{\alpha\beta}=I_{\mathrm{diff}}
 ```
 
-![Diffuse scattering](images/features/diffuse.png)
-
-**Reading the figure.** Pair-resolved scattering in the (H H L) plane. The small yellow points are Bragg peaks. Only the Cu–Cu map has a broad ring of intensity between them, so the disorder is in the Cu atoms. The P–P and S–S maps are dark between the Bragg peaks, which means the framework is well ordered.
-
 ### Switch 18: Triplet area
 
 ```
