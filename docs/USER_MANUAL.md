@@ -376,6 +376,9 @@ band.yaml    phonopy file
 | `EVP_####` | Mode-resolved spectrum at each Q point: energy, then one column per mode |
 | `FIT_####` | The fitted spectra, in the same layout |
 
+> [!WARNING]
+> This program version gives lifetimes and thermal conductivities that are **twice too large**. It uses the decay time of the vibration amplitude instead of its energy. Divide `TAU`, `LAMBDA` and all `KAPPA` values by 2. Energies and linewidths are correct. The December 2026 version is corrected.
+
 Example: [`Examples/Linewidth/Frequency`](../Examples/Linewidth/Frequency).
 
 ## 6. Choosing the simulation length and time step

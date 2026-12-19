@@ -722,6 +722,10 @@ band.yaml    phonopy file
 
 The q-points must fit the supercell, for example multiples of 1/3 for a 3×3×3 supercell.
 
+> [!TIP]
+> - Keep the broadening on line 9 small, such as `0.05 0`. It also widens the phonon lines, which makes the lifetimes and thermal conductivity too small.
+> - All q-points count equally in the average. If you use `mesh.yaml`, make it with `MESH_SYMMETRY = .FALSE.` in phonopy, so that it holds the full mesh.
+
 **Output:** `KAPPA_LIFE` (energy, width and lifetime of each mode), `EVP_####` and `FIT_####` (data and fits), `KAPPA_VS_E` and `KAPPA_VS_L`.
 
 | Value | Method |
@@ -748,6 +752,14 @@ The velocities are projected onto each mode with eigenvector *e* (Eq. 19):
 ```math
 \varphi_\nu(\vec q,t)=\frac{\langle\xi(\vec q,\nu,t)\,\xi^*(\vec q,\nu,0)\rangle}{\langle\xi(\vec q,\nu,0)\,\xi^*(\vec q,\nu,0)\rangle}\approx e^{-\Gamma t}\cos(\omega_0t)
 ```
+
+The lifetime of a mode is the decay time of its **energy**. It follows from the full width at half maximum (FWHM) in energy:
+
+```math
+\tau=\frac{\hbar}{\mathrm{FWHM}}=\frac{0.658\ \mathrm{meV\,ps}}{\mathrm{FWHM}}
+```
+
+In the time-domain fit above, the **amplitude** decays at the rate Γ and the energy at 2Γ, so τ = 1/(2Γ).
 
 The thermal conductivity adds up all modes, with heat capacity *C*, group velocity *v* and lifetime τ:
 

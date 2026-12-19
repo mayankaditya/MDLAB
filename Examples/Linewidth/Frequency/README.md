@@ -31,4 +31,7 @@ With your own trajectory:
 
 The files in this folder are the results of the full calculation.
 
+> [!WARNING]
+> This program version gives lifetimes and thermal conductivities that are **twice too large**. It uses the decay time of the vibration amplitude instead of its energy. Divide `TAU`, `LAMBDA` and all `KAPPA` values by 2. Energies and linewidths are correct. The December 2026 version is corrected. This also applies to the results in this folder.
+
 Details: [user manual, section 5.10](../../../docs/USER_MANUAL.md#510-phonon-linewidths).

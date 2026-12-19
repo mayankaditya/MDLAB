@@ -31,6 +31,8 @@ mpirun -np 1 /path/to/TMDLAB
 
 This 20 ps trajectory is too short for reliable linewidths. Use it to check your setup.
 
+Line 9 of `INP_MDLAB` sets a small broadening of 0.05 meV. A larger value also widens the phonon lines and makes the lifetimes and thermal conductivity too small.
+
 The `reference` folder holds the expected result.
 
 Method: [feature guide](../../../docs/FEATURE_GUIDE.md#switch-10-phonon-linewidth-and-thermal-conductivity).
