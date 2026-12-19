@@ -11,6 +11,7 @@
 
 <p align="center">
   <a href="docs/USER_MANUAL.md"><b>User manual</b></a> &nbsp;·&nbsp;
+  <a href="docs/FEATURE_GUIDE.md"><b>Feature guide</b></a> &nbsp;·&nbsp;
   <a href="#quick-start"><b>Quick start</b></a> &nbsp;·&nbsp;
   <a href="#examples"><b>Examples</b></a> &nbsp;·&nbsp;
   <a href="https://docs.google.com/forms/d/e/1FAIpQLSdQ9PEDaxh9RVDJntfDnVJAgQlXTHk-4S4v3yLeuI0wZV8YVg/viewform?usp=dialog"><b>Download</b></a> &nbsp;·&nbsp;
@@ -38,6 +39,8 @@ MDLAB computes what a scattering experiment measures, directly from a molecular 
 | Velocity auto-correlation function | Bond-angle distributions |
 | Diffusion coefficients | Atomic probability density maps |
 | Van Hove functions, self and distinct | Anisotropic displacement patterns |
+
+The new version adds diffuse scattering maps, 3D pair distribution functions, atomic displacement tensors and time-domain linewidths, and experimental tools for correlated diffusion and jump analysis. The [feature guide](docs/FEATURE_GUIDE.md) explains all 18 features with equations and figures.
 
 ## Results from the included examples
 
@@ -86,12 +89,14 @@ Your plot should match the density of states shown above. To use your own data, 
 
 ## Supported MD codes
 
+File layouts are shown in the [trajectory format guide](docs/FEATURE_GUIDE.md#2-trajectory-formats).
+
 | MD code | Trajectory file | First word in `INP_MDLAB` |
 | :--- | :--- | :--- |
 | LAMMPS | `trajectory.lammpstrj`, `velocity.lammpstrj` | `LAMMPS` |
 | VASP | `XDATCAR` | `VASP` |
 | DL-POLY | `HISTORY` | `DLPOLY` |
-| GPUMD | `movie.xyz`, `velocity.out` | `GPUMD` |
+| GPUMD | `movie.xyz` (new version: `dump.xyz`) | `GPUMD` |
 
 ## Examples
 

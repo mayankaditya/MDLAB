@@ -1,6 +1,8 @@
 # MDLAB User Manual
 
-[← Back to the main page](../README.md)
+[← Back to the main page](../README.md) · [Feature guide for the new version](FEATURE_GUIDE.md)
+
+> This manual is for the program with ten switches. For the new version with 18 features, read the [feature guide](FEATURE_GUIDE.md).
 
 ## Contents
 
@@ -99,12 +101,12 @@ Use a separate directory for each calculation, because MDLAB overwrites earlier 
 MDLAB reads this file line by line, so keep every line and its order. Text after `!` is a comment.
 
 > [!IMPORTANT]
-> Keep the `!` comment at the end of line 1. Without it, MDLAB reads the following lines incorrectly.
+> Line 1 needs all four values. If one is missing, MDLAB prints `Error in Line 1` and can read the following lines incorrectly.
 
  This is the [working example for Na<sub>3</sub>PS<sub>4</sub>](../test/example01/INP_MDLAB):
 
 ```
-LAMMPS 1 1              ! MD code, velocity file available (1/0), NMOL
+LAMMPS 1 1 1            ! MD code, velocity file available (1/0), NMOL, neutron weighting (1/0)
 1 0 0 0 0 0 0 0 0 0     ! DOS,ANGLE,DIFFRACTION,PDF,SQE,MSD,VAN-Hove,PROBABILITY,POLYVOL,LINEWIDTH
 3                       ! Number of elements
 Na P S                  ! Element names
@@ -123,7 +125,7 @@ Na P S                  ! Element names
 
 | Line | Meaning | Used by |
 | :---: | :--- | :--- |
-| 1 | MD code; velocity file available (1 = yes, 0 = no); NMOL (1 in all examples) | All |
+| 1 | MD code; velocity file available (1 = yes, 0 = no); NMOL (1 in all examples); neutron weighting (1 = yes, 0 = no) | All |
 | 2 | Ten calculation switches | All |
 | 3 | Number of elements | All |
 | 4 | Element names | All |
@@ -316,6 +318,9 @@ The second number on line 10 sets the spacing of the output times. With `200 200
 | `VANHOVE_SELF_X` | r (Å), then the self part for element X at each time |
 | `VANHOVE_PAIR_X-Y` | r (Å), then the distinct part for the pair X–Y at each time |
 
+> [!WARNING]
+> The self part (`VANHOVE_SELF_X`) is unreliable in this program version and can change from run to run. The distinct part is not affected.
+
 Example: [`Examples/VANHOVE`](../Examples/VANHOVE).
 
 ### 5.8 Probability maps
@@ -395,8 +400,7 @@ The trajectory sets the energy resolution and range of every spectrum. For *N* f
 | `Permission denied` | Run `chmod +x MDLAB`. |
 | MDLAB seems to stop at `NDOS in meV` | It is waiting for the maximum energy. Type a number such as `100`. |
 | `DOS.DAT` contains only a header | The maximum energy was below 1 meV. Enter a whole number such as `100`. |
-| `Error in Line N` | Line N of `INP_MDLAB` is missing or has the wrong number of values. Compare it with [section 4](#4-the-input-file-inp_mdlab). `Error in Line 1` on its own appears in normal runs and can be ignored. |
-| Several `Error in Line` messages together | Check that line 1 still ends with a `!` comment. |
+| `Error in Line N` | Line N of `INP_MDLAB` is missing or has the wrong number of values. Compare it with [section 4](#4-the-input-file-inp_mdlab). `Error in Line 1` means that one of its four values is missing. |
 | `rm: cannot remove ...` | Harmless. MDLAB is clearing old results that do not exist. |
 | `end-of-file during read ... PPOSCAR` | `PPOSCAR` or `SPOSCAR` is missing. MDLAB creates an empty file when it cannot find one. |
 | `SIGSEGV` or `segmentation fault` | Run `ulimit -s unlimited` and `export OMP_STACKSIZE=1G`, then try again. |
