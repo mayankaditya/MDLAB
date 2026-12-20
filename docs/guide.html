@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MDLAB feature guide: equations, inputs and outputs for all 18 features</title>
+<meta name="description" content="How MDLAB calculates S(Q,E), QENS, phonon density of states, linewidths, diffusion, PDF and diffuse scattering from LAMMPS, VASP and GPUMD trajectories.">
+<link rel="canonical" href="https://mayankaditya.github.io/MDLAB/guide.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MDLAB feature guide: equations, inputs and outputs for all 18 features">
+<meta property="og:description" content="How MDLAB calculates S(Q,E), QENS, phonon density of states, linewidths, diffusion, PDF and diffuse scattering from LAMMPS, VASP and GPUMD trajectories.">
+<meta property="og:url" content="https://mayankaditya.github.io/MDLAB/guide.html">
+<meta property="og:image" content="https://mayankaditya.github.io/MDLAB/images/banner.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top"><nav class="wrap" aria-label="Main">
+<a class="name" href="./">MDLAB</a>
+<a href="guide.html">Feature guide</a>
+<a href="manual.html">User manual</a>
+<a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples">Examples</a>
+<a href="https://github.com/mayankaditya/MDLAB">GitHub</a>
+</nav></header>
+<main class="wrap doc">
+<h1 id="mdlab-feature-guide">MDLAB Feature Guide</h1>
+<p>This guide explains all 18 features of the new MDLAB version (December 2026): what each one calculates, how to switch it on, the method behind it and what it writes.</p>
+<div class="note">
+<strong class="kind">Important</strong>
+
+<p>This guide describes the <strong>new version</strong>. The <a href="manual.html">user manual</a> and <a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/Old_Version"><code>Examples/Old_Version</code></a> describe the earlier program, which has ten switches. <a href="#4-differences-from-the-earlier-version">Section 4</a> lists the differences.</p>
+<p>Ready-to-run inputs for every feature are in <a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples"><code>Examples</code></a>.</p>
+</div>
+
+<h2 id="contents">Contents</h2>
+<ol type="1">
+<li><a href="#1-compile-and-run">Compile and run</a></li>
+<li><a href="#2-trajectory-formats">Trajectory formats</a>: <a href="#21-lammps">LAMMPS</a> · <a href="#22-vasp">VASP</a> · <a href="#23-gpumd">GPUMD</a></li>
+<li><a href="#3-the-input-file">The input file</a></li>
+<li><a href="#4-differences-from-the-earlier-version">Differences from the earlier version</a></li>
+<li><a href="#5-features">Features</a></li>
+</ol>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Switch</th>
+<th style="text-align: left;">Feature</th>
+<th style="text-align: center;">Switch</th>
+<th style="text-align: left;">Feature</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><a href="#switch-1-phonon-density-of-states">Phonon density of states</a></td>
+<td style="text-align: center;">10</td>
+<td style="text-align: left;"><a href="#switch-10-phonon-linewidth-and-thermal-conductivity">Phonon linewidth and thermal conductivity</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: left;"><a href="#switch-2-bond-angle-distribution">Bond-angle distribution</a></td>
+<td style="text-align: center;">11</td>
+<td style="text-align: left;"><a href="#switch-11-correlated-diffusion-experimental">Correlated diffusion</a> 🧪</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: left;"><a href="#switch-3-diffraction">Diffraction</a></td>
+<td style="text-align: center;">12</td>
+<td style="text-align: left;"><a href="#switch-12-snapshot-in-vasp-format">Snapshot in VASP format</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: left;"><a href="#switch-4-pair-distribution-function">Pair distribution function</a></td>
+<td style="text-align: center;">13</td>
+<td style="text-align: left;"><a href="#switch-13-trajectory-smoothing-experimental">Trajectory smoothing</a> 🧪</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: left;"><a href="#switch-5-sqe-qens-and-sed">S(Q,E), QENS and SED</a></td>
+<td style="text-align: center;">14</td>
+<td style="text-align: left;"><a href="#switch-14-jump-analysis-experimental">Jump analysis</a> 🧪</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">6</td>
+<td style="text-align: left;"><a href="#switch-6-mean-squared-displacement">Mean squared displacement</a></td>
+<td style="text-align: center;">15</td>
+<td style="text-align: left;"><a href="#switch-15-atomic-displacement-tensor">Atomic displacement tensor</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">7</td>
+<td style="text-align: left;"><a href="#switch-7-van-hove-functions">Van Hove functions</a></td>
+<td style="text-align: center;">16</td>
+<td style="text-align: left;"><a href="#switch-16-3d-pair-distribution-function">3D pair distribution function</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">8</td>
+<td style="text-align: left;"><a href="#switch-8-atomic-probability-density">Atomic probability density</a></td>
+<td style="text-align: center;">17</td>
+<td style="text-align: left;"><a href="#switch-17-diffuse-scattering">Diffuse scattering</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">9</td>
+<td style="text-align: left;"><a href="#switch-9-polyhedral-volumes">Polyhedral volumes</a></td>
+<td style="text-align: center;">18</td>
+<td style="text-align: left;"><a href="#switch-18-triplet-area">Triplet area</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>🧪 = <strong>experimental</strong>. These features are still being developed. Check their results independently before using them in a publication.</p>
+<hr />
+<h2 id="1-compile-and-run">1. Compile and run</h2>
+<p>MDLAB is one Fortran source file. It needs FFTW3 and LAPACK, and runs in parallel with MPI and OpenMP. If you received a ready-made executable, skip to <strong>Run</strong>.</p>
+<p><strong>Intel compiler and MKL</strong></p>
+<pre class="bash"><code>source /opt/intel/oneapi/setvars.sh
+mpiifx -O3 -qopenmp -I${MKLROOT}/include/fftw MDLAB_Dec2026.F90 -o MDLAB -qmkl</code></pre>
+<p>MKL supplies both FFTW3 and LAPACK. With an older Intel MPI, use <code>mpiifort</code> and the same options.</p>
+<p><strong>GNU compiler</strong></p>
+<pre class="bash"><code>sudo apt install gfortran openmpi-bin libopenmpi-dev libfftw3-dev liblapack-dev libblas-dev
+mpif90 -O3 -fopenmp -ffree-line-length-none -fallow-argument-mismatch \
+       MDLAB_Dec2026.F90 -o MDLAB -lfftw3 -llapack -lblas</code></pre>
+<p><strong>Run</strong></p>
+<pre class="bash"><code>cd my_run/                                      # contains INP_MDLAB and the trajectory
+export OMP_NUM_THREADS=8                        # OpenMP threads for each MPI rank
+export OMP_STACKSIZE=512M
+ulimit -s unlimited
+mpirun -np 4 /path/to/MDLAB &gt; mdlab.log 2&gt;&amp;1</code></pre>
+<p>Keep MPI ranks × threads at or below the number of CPU cores. Use the <code>mpirun</code> that belongs to the MPI library MDLAB was built with. On one machine, <code>mpirun -np 1</code> is enough.</p>
+<p>A successful run ends with <code>End of Code!</code>. Every run also writes <code>DRIFT.dat</code>, the drift of the whole system, which MDLAB removes before the analysis.</p>
+<h2 id="2-trajectory-formats">2. Trajectory formats</h2>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">MD code</th>
+<th style="text-align: left;">Trajectory file</th>
+<th style="text-align: left;">Velocities</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">LAMMPS</td>
+<td style="text-align: left;"><code>trajectory.lammpstrj</code></td>
+<td style="text-align: left;">Separate file, <code>velocity.lammpstrj</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">VASP</td>
+<td style="text-align: left;"><code>XDATCAR</code></td>
+<td style="text-align: left;">Calculated by MDLAB</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">GPUMD</td>
+<td style="text-align: left;"><code>dump.xyz</code></td>
+<td style="text-align: left;">Same file, in the <code>vel</code> columns</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">DL-POLY</td>
+<td style="text-align: left;"><code>HISTORY</code></td>
+<td style="text-align: left;">–</td>
+</tr>
+</tbody>
+</table></div>
+<p>For every format:</p>
+<ul>
+<li><strong>Velocities:</strong> if they are not available, MDLAB calculates them from the positions by finite differences.</li>
+<li><strong>Unwrapping:</strong> atoms that cross a cell boundary must be followed continuously for the MSD and many other results. MDLAB unwraps wrapped trajectories, but saving unwrapped positions during the simulation is safer.</li>
+<li><strong>Order of atoms:</strong> must be the same in every frame, and must follow the element order in <code>INP_MDLAB</code>.</li>
+</ul>
+<h3 id="21-lammps">2.1 LAMMPS</h3>
+<p>MDLAB reads positions and velocities from two files. Choose one of these four column layouts.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Layout</th>
+<th style="text-align: left;"><code>trajectory.lammpstrj</code></th>
+<th style="text-align: left;"><code>velocity.lammpstrj</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">ID and type</td>
+<td style="text-align: left;"><code>id type xu yu zu</code></td>
+<td style="text-align: left;"><code>id type vx vy vz</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Type only</td>
+<td style="text-align: left;"><code>type xu yu zu</code></td>
+<td style="text-align: left;"><code>type vx vy vz</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Coordinates only</td>
+<td style="text-align: left;"><code>xu yu zu</code></td>
+<td style="text-align: left;"><code>vx vy vz</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Element name</td>
+<td style="text-align: left;"><code>element xu yu zu</code></td>
+<td style="text-align: left;"><code>element vx vy vz</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>LAMMPS commands for the first layout, writing every 10 steps:</p>
+<pre><code>dump         1 all custom 10 trajectory.lammpstrj id type xu yu zu
+dump         2 all custom 10 velocity.lammpstrj   id type vx vy vz
+dump_modify  1 sort id
+dump_modify  2 sort id</code></pre>
+<p>For the element layout, give the names as well:</p>
+<pre><code>dump_modify  1 element Na Cl O sort id
+dump_modify  2 element Na Cl O sort id</code></pre>
+<div class="note">
+<strong class="kind">Warning</strong>
+
+<p><code>sort id</code> is required. Without it, LAMMPS can change the order of atoms between frames, and the results will be wrong.</p>
+</div>
+
+<p><strong>Structure of one frame</strong> (from <a href="https://github.com/mayankaditya/MDLAB/tree/main/test/example01"><code>test/example01</code></a>):</p>
+<pre><code>ITEM: TIMESTEP
+0
+ITEM: NUMBER OF ATOMS
+432
+ITEM: BOX BOUNDS xy xz yz pp pp pp
+0.0 20.9895 0.0
+0.0 20.9895 0.0
+0.0 20.9895 0.0
+ITEM: ATOMS id type xu yu zu
+1 1 0 0 3.49825
+2 1 6.9965 0 3.49825
+...</code></pre>
+<p><code>xu yu zu</code> are unwrapped coordinates. If your files have other names, link them:</p>
+<pre class="bash"><code>ln -s my_positions.lammpstrj  trajectory.lammpstrj
+ln -s my_velocities.lammpstrj velocity.lammpstrj</code></pre>
+<h3 id="22-vasp">2.2 VASP</h3>
+<p>MDLAB reads <code>XDATCAR</code> from a constant-volume run (<code>ISIF = 2</code>), where the cell is written once at the top.</p>
+<pre><code>Test                                          comment
+     1                                        scale factor
+   9.220000   0.000000   0.000000             cell vector a (Å)
+   0.000000   9.220000   0.000000             cell vector b
+   0.000000   0.000000   9.220000             cell vector c
+  Li  O                                       element names
+  64  32                                      number of atoms of each element
+Direct configuration=     1                   start of frame 1
+  0.12500000  0.12500000  0.12500000          fractional coordinates, one atom per line
+  0.62500000  0.12500000  0.12500000
+  ...
+Direct configuration=     2                   start of frame 2
+  0.12360010  0.12487537  0.12421034
+  ...</code></pre>
+<p>The text on the right is explanation and is not part of the file. <code>XDATCAR</code> has no velocities, so set the velocity flag to <code>0</code>. MDLAB unwraps the coordinates and calculates the velocities.</p>
+<h3 id="23-gpumd">2.3 GPUMD</h3>
+<p>MDLAB reads the extended XYZ format:</p>
+<pre><code>112000
+Time=100010.00 pbc=&quot;T T T&quot; Lattice=&quot;ax ay az bx by bz cx cy cz&quot; Properties=species:S:1:pos:R:3:vel:R:3
+Br -2.37972542 5.75746905 3.01265663 0.00239428 -0.00207453 -0.00096608
+Br -1.64887181 6.28938680 12.68657843 0.00169390 0.00055509 -0.00141669
+...</code></pre>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Part</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">First line</td>
+<td style="text-align: left;">Number of atoms</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>Lattice</code></td>
+<td style="text-align: left;">Nine numbers: the three cell vectors, one after another</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>species:S:1</code></td>
+<td style="text-align: left;">One text column, the element</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>pos:R:3</code></td>
+<td style="text-align: left;">Three number columns, the position</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>vel:R:3</code></td>
+<td style="text-align: left;">Three number columns, the velocity (if saved)</td>
+</tr>
+</tbody>
+</table></div>
+<p>This block repeats for every frame.</p>
+<h2 id="3-the-input-file">3. The input file</h2>
+<p>One text file, <code>INP_MDLAB</code>, controls everything. Lines are read in order, and text after <code>!</code> is a comment.</p>
+<pre><code>LAMMPS 1 1 1                            ! MD code, velocity file (1/0), NMOL, neutron weighting (1/0)
+1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0     ! 18 switches
+3                                       ! number of elements
+Na P S                                  ! element names
+162 54 216                              ! number of atoms of each element
+1 32768 0.01 16493 10                   ! first frame, last frame, time step (ps), time origins, stride
+1.0 3.0 2 S P S S Na S                  ! bond length min and max, number of angles, atom triplets
+10 10 10                                ! maximum H K L for diffraction
+1.0 0                                   ! DOS broadening: fixed (meV), % of energy
+2000 2000                               ! Van Hove: time origins, interval
+4 0 0                                   ! supercell matrix, row 1
+0 4 0                                   ! supercell matrix, row 2
+0 0 2                                   ! supercell matrix, row 3
+300                                     ! simulation temperature (K)
+401 0.1                                 ! 3D PDF: grid points along each axis, bin size (Å)</code></pre>
+<p>If line 2 has fewer than 18 switches, the missing ones are set to 0.</p>
+<p><strong>Line 6 explained</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Value</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>1</code></td>
+<td style="text-align: left;">First frame to use</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>32768</code></td>
+<td style="text-align: left;">Last frame to use</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>0.01</code></td>
+<td style="text-align: left;">Time between saved frames, in ps</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>16493</code></td>
+<td style="text-align: left;">Number of time origins for the MSD</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>10</code></td>
+<td style="text-align: left;">Stride: use every 10th frame for diffraction, bond angles, PDF, 3D PDF and diffuse scattering</td>
+</tr>
+</tbody>
+</table></div>
+<p>To skip equilibration, raise the first frame. With 10000 saved frames, <code>1001 10000</code> drops the first 1000 and analyses 9000.</p>
+<div class="note">
+<strong class="kind">Tip</strong>
+
+<p>The number of frames used is last − first + 1. For S(Q,E), QENS, SED and linewidths, 2<sup>n</sup> frames (8192, 16384, 32768 and so on) are a good choice. Other lengths also work: MDLAB leaves out a few frames at the end if that makes the calculation faster.</p>
+</div>
+
+<p><strong>Optional sixth value on line 6.</strong> Add a number to read only every n-th frame and save memory. For example, <code>1 32768 0.01 16493 10 4</code> reads every 4th frame.</p>
+<h2 id="4-differences-from-the-earlier-version">4. Differences from the earlier version</h2>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Item</th>
+<th style="text-align: left;">Earlier version</th>
+<th style="text-align: left;">New version</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Switches on line 2</td>
+<td style="text-align: left;">10</td>
+<td style="text-align: left;">18</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Line 14</td>
+<td style="text-align: left;">Grid size and resolution</td>
+<td style="text-align: left;">Simulation temperature</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Line 15</td>
+<td style="text-align: left;">Simulation temperature</td>
+<td style="text-align: left;">3D PDF settings</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Switch 7 (Van Hove)</td>
+<td style="text-align: left;">1 = self, 2 = distinct, 3 = both</td>
+<td style="text-align: left;">1 = both, at selected times; 2 = both, on a full time grid</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Switch 10 (linewidth)</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">1 = energy domain, 2 = time domain</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Density of states</td>
+<td style="text-align: left;">Asks for the maximum energy</td>
+<td style="text-align: left;">Does not ask</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Phonopy file for linewidths</td>
+<td style="text-align: left;"><code>band.yaml</code></td>
+<td style="text-align: left;"><code>band.yaml</code> or <code>mesh.yaml</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">GPUMD trajectory</td>
+<td style="text-align: left;"><code>movie.xyz</code></td>
+<td style="text-align: left;"><code>dump.xyz</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Parallel computing</td>
+<td style="text-align: left;">OpenMP</td>
+<td style="text-align: left;">MPI and OpenMP</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="5-features">5. Features</h2>
+<p>Each feature shows the first two lines of <code>INP_MDLAB</code>. The other lines follow <a href="#3-the-input-file">section 3</a>. Equation numbers refer to the <a href="https://doi.org/10.1016/j.cpc.2025.109982">MDLAB paper</a>.</p>
+<h3 id="switch-1-phonon-density-of-states">Switch 1: Phonon density of states</h3>
+<pre><code>LAMMPS 1 1 1
+1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</code></pre>
+<p><strong>Needs:</strong> velocities, or positions.</p>
+<p>Shows how many vibrations exist at each energy, for each element and in total. It also gives the neutron-weighted version, which is what an inelastic neutron scattering experiment measures.</p>
+<p>The partial density of states of element <em>j</em> is the Fourier transform of its velocity autocorrelation (Eq. 3):</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>E</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mrow><mo stretchy="false" form="prefix">⟨</mo><msub><mover><mi>v</mi><mo accent="true">→</mo></mover><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>⋅</mo><msub><mover><mi>v</mi><mo accent="true">→</mo></mover><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">⟩</mo></mrow></mfrac><mo>∫</mo><msup><mi>e</mi><mrow><mi>i</mi><mi>E</mi><mi>t</mi><mi>/</mi><mi>ℏ</mi></mrow></msup><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">⟨</mo><msub><mover><mi>v</mi><mo accent="true">→</mo></mover><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>⋅</mo><msub><mover><mi>v</mi><mo accent="true">→</mo></mover><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">⟩</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">g_j(E)=\frac{1}{\langle \vec v_j(0)\cdot\vec v_j(0)\rangle}\int e^{iEt/\hbar}\,\langle \vec v_j(t)\cdot\vec v_j(0)\rangle\,dt</annotation></semantics></math></p>
+<p>The total and the neutron-weighted total follow (Eqs. 4, 5), where σ is the neutron cross-section and <em>M</em> the mass:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>E</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>g</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>E</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>E</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>∑</mo><mi>k</mi></munder><mfrac><msub><mi>σ</mi><mi>k</mi></msub><msub><mi>M</mi><mi>k</mi></msub></mfrac><mspace width="0.167em"></mspace><msub><mi>g</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>E</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g(E)=\sum_j g_j(E),\qquad g^{(n)}(E)=\sum_k\frac{\sigma_k}{M_k}\,g_k(E)</annotation></semantics></math></p>
+<p>Without a velocity file, MDLAB uses</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>v</mi><mo accent="true">→</mo></mover><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≃</mo><mfrac><mrow><msub><mover><mi>r</mi><mo accent="true">→</mo></mover><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>+</mo><mi>Δ</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mover><mi>r</mi><mo accent="true">→</mo></mover><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mi>Δ</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mn>2</mn><mspace width="0.167em"></mspace><mi>Δ</mi><mi>t</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\vec v_i(t)\simeq\frac{\vec r_i(t+\Delta t)-\vec r_i(t-\Delta t)}{2\,\Delta t}</annotation></semantics></math></p>
+<p>Line 9 sets a Gaussian broadening, useful for matching an instrument's resolution:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">W</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">M</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>E</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msqrt><mrow><msubsup><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">W</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">M</mi></mrow><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">W</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">M</mi></mrow><mn>2</mn></msub><mo>⋅</mo><mi>E</mi><mi>/</mi><mn>100</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">\mathrm{FWHM}(E)=\sqrt{\mathrm{FWHM}_1^2+(\mathrm{FWHM}_2\cdot E/100)^2}</annotation></semantics></math></p>
+<p><strong>Output:</strong> <code>DOS.DAT</code> (partial and total), <code>NWDOS</code> (neutron-weighted), <code>DOSXYZ.DAT</code> (x, y and z), <code>VACF.DAT</code>.</p>
+<h3 id="switch-2-bond-angle-distribution">Switch 2: Bond-angle distribution</h3>
+<pre><code>LAMMPS 0 1 1
+0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</code></pre>
+<p><strong>Needs:</strong> positions. <strong>Settings:</strong> line 7.</p>
+<p>Gives the distribution of chosen bond angles. Use it to follow tilting or distortion of polyhedra in framework structures.</p>
+<p><code>1.0 3.0 2 S P S S Na S</code> means: use bonds of 1.0 to 3.0 Å, and calculate two angles, S–P–S and S–Na–S. The middle atom is the centre.</p>
+<p>Bond vectors use the nearest periodic image, where <strong>h</strong> is the cell matrix:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐫</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><msub><mi>𝐫</mi><mi>j</mi></msub><mo>−</mo><msub><mi>𝐫</mi><mi>i</mi></msub><mo>−</mo><mi>𝐡</mi><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">t</mi></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><msup><mi>𝐡</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>𝐫</mi><mi>j</mi></msub><mo>−</mo><msub><mi>𝐫</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathbf r_{ij}=\mathbf r_j-\mathbf r_i-\mathbf h\,\mathrm{nint}\big(\mathbf h^{-1}(\mathbf r_j-\mathbf r_i)\big)</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mrow><mi>j</mi><mi>i</mi><mi>k</mi></mrow></msub><mo>=</mo><mo>arccos</mo><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><msub><mi>𝐫</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>⋅</mo><msub><mi>𝐫</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub></mrow><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>𝐫</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="true" form="postfix">|</mo></mrow><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>𝐫</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo stretchy="true" form="postfix">|</mo></mrow></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>r</mi><mo>min</mo></msub><mo>≤</mo><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>𝐫</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>𝐫</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><msub><mi>r</mi><mo>max</mo></msub></mrow><annotation encoding="application/x-tex">\theta_{jik}=\arccos\!\left(\frac{\mathbf r_{ij}\cdot\mathbf r_{ik}}{|\mathbf r_{ij}|\,|\mathbf r_{ik}|}\right),\qquad r_{\min}\le|\mathbf r_{ij}|,|\mathbf r_{ik}|\le r_{\max}</annotation></semantics></math></p>
+<p>All angles are collected in a histogram and averaged over time.</p>
+<p><strong>Output:</strong> <code>BONDANGLE.DAT</code> (distribution of each angle), <code>AVG_ANGLE.DAT</code> (average angles).</p>
+<h3 id="switch-3-diffraction">Switch 3: Diffraction</h3>
+<pre><code>LAMMPS 0 1 1
+0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</code></pre>
+<p><strong>Needs:</strong> positions. <strong>Settings:</strong> line 8 (maximum H K L) and the stride on line 6.</p>
+<p>Calculates the powder diffraction pattern with neutron and X-ray weights. Thermal motion is included directly through the trajectory, so no Debye–Waller model is needed.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐐</mi><mrow><mi>h</mi><mi>k</mi><mi>l</mi></mrow></msub><mo>=</mo><mi>h</mi><mspace width="0.167em"></mspace><msub><mi>𝐛</mi><mn>1</mn></msub><mo>+</mo><mi>k</mi><mspace width="0.167em"></mspace><msub><mi>𝐛</mi><mn>2</mn></msub><mo>+</mo><mi>l</mi><mspace width="0.167em"></mspace><msub><mi>𝐛</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">\mathbf Q_{hkl}=h\,\mathbf b_1+k\,\mathbf b_2+l\,\mathbf b_3</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>𝐐</mi><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msub><mi>w</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><msup><mi>e</mi><mrow><mi>i</mi><mi>𝐐</mi><mo>⋅</mo><msub><mi>𝐫</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>I</mi><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">g</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>𝐐</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">|</mo><mo stretchy="false" form="prefix">⟨</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>𝐐</mi><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mo stretchy="false" form="postfix">⟩</mo><mi>t</mi></msub><msup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">|</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">F(\mathbf Q,t)=\sum_{j=1}^{N}w_j(Q)\,e^{i\mathbf Q\cdot\mathbf r_j(t)},\qquad I_{\mathrm{Bragg}}(\mathbf Q)=\big|\langle F(\mathbf Q,t)\rangle_t\big|^2</annotation></semantics></math></p>
+<p>The weight <em>w</em> is the neutron scattering length <em>b</em>, or the X-ray form factor <em>f(Q)</em>. Intensities with the same |Q| are added to form the powder pattern. H, K and L refer to the <strong>simulation cell</strong>.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Value</th>
+<th style="text-align: left;">Method</th>
+<th style="text-align: left;">Output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">Sum over H K L, as above</td>
+<td style="text-align: left;"><code>diffraction_powder.dat</code>, <code>diffraction_hkl.dat</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">From the pair distribution function. Much faster</td>
+<td style="text-align: left;"><code>diffraction_powder_debye.dat</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="switch-4-pair-distribution-function">Switch 4: Pair distribution function</h3>
+<pre><code>LAMMPS 0 1 1
+0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0</code></pre>
+<p><strong>Needs:</strong> positions. <strong>Settings:</strong> stride on line 6.</p>
+<p>Gives the probability of finding two atoms a distance <em>r</em> apart, for every pair of elements, with neutron- and X-ray-weighted totals (Eq. 11):</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mrow><mi>α</mi><mi>β</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mrow><mn>4</mn><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup><msub><mi>N</mi><mi>α</mi></msub><msub><mi>N</mi><mi>β</mi></msub></mrow></mfrac><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>α</mi></mrow></munder><munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><mi>β</mi></mrow></munder><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">⟨</mo><mi>δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>−</mo><mrow><mo stretchy="true" form="prefix">|</mo><msub><mover><mi>r</mi><mo accent="true">→</mo></mover><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">g_{\alpha\beta}(r)=\frac{1}{4\pi r^2N_\alpha N_\beta}\sum_{i\in\alpha}\sum_{j\in\beta}\big\langle\delta(r-|\vec r_{ij}|)\big\rangle</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mrow><mi>α</mi><mi>β</mi></mrow></munder><msub><mi>c</mi><mi>α</mi></msub><msub><mi>c</mi><mi>β</mi></msub><mspace width="0.167em"></mspace><msub><mi>w</mi><mi>α</mi></msub><msub><mi>w</mi><mi>β</mi></msub><mspace width="0.167em"></mspace><msub><mi>g</mi><mrow><mi>α</mi><mi>β</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><munder><mo>∑</mo><mi>α</mi></munder><msub><mi>c</mi><mi>α</mi></msub><msub><mi>w</mi><mi>α</mi></msub><msup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">g(r)=\frac{\sum_{\alpha\beta}c_\alpha c_\beta\,w_\alpha w_\beta\,g_{\alpha\beta}(r)}{\big(\sum_\alpha c_\alpha w_\alpha\big)^2}</annotation></semantics></math></p>
+<p>Integrating a peak gives the coordination number:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mrow><mi>α</mi><mi>β</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>4</mn><mi>π</mi><msub><mi>ρ</mi><mi>β</mi></msub><msubsup><mo>∫</mo><mn>0</mn><mi>r</mi></msubsup><msub><mi>g</mi><mrow><mi>α</mi><mi>β</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>r</mi><msup><mi>′</mi><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>r</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">n_{\alpha\beta}(r)=4\pi\rho_\beta\int_0^r g_{\alpha\beta}(r&#39;)\,r&#39;^2\,dr&#39;</annotation></semantics></math></p>
+<p><strong>Output:</strong> <code>PDF.DAT</code>, with every pair, the total, and the X-ray- and neutron-weighted totals.</p>
+<h3 id="switch-5-sqe-qens-and-sed">Switch 5: S(Q,E), QENS and SED</h3>
+<p>The value of this switch selects one of six calculations.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Value</th>
+<th style="text-align: left;">Calculation</th>
+<th style="text-align: left;">Needs</th>
+<th style="text-align: left;">Extra files</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><a href="#value-1-powder-qens">Powder QENS</a></td>
+<td style="text-align: left;">Positions</td>
+<td style="text-align: left;"><code>PPOSCAR</code>, <code>SPOSCAR</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: left;"><a href="#value-2-single-crystal-sqe">Single-crystal S(Q,E)</a></td>
+<td style="text-align: left;">Positions</td>
+<td style="text-align: left;"><code>KLISTMAN</code>, <code>PPOSCAR</code>, <code>SPOSCAR</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: left;"><a href="#value-3-phonon-spectral-energy-density">Phonon spectral energy density</a></td>
+<td style="text-align: left;">Velocities</td>
+<td style="text-align: left;"><code>KLISTMAN</code>, <code>PPOSCAR</code>, <code>SPOSCAR</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: left;"><a href="#value-4-powder-sqe">Powder S(|Q|,E)</a></td>
+<td style="text-align: left;">Positions</td>
+<td style="text-align: left;"><code>PPOSCAR</code>, <code>SPOSCAR</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: left;"><a href="#value-5-transverse-and-longitudinal-sqe">Transverse and longitudinal S(Q,E)</a></td>
+<td style="text-align: left;">Both</td>
+<td style="text-align: left;"><code>KLISTMAN</code>, <code>PPOSCAR</code>, <code>SPOSCAR</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">6</td>
+<td style="text-align: left;"><a href="#value-6-transverse-and-longitudinal-sqe-on-a-grid">The same, on a Q grid</a> (earlier version only)</td>
+<td style="text-align: left;">Both</td>
+<td style="text-align: left;"><code>KGRID</code>, <code>PPOSCAR</code>, <code>SPOSCAR</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>PPOSCAR</code> is the primitive cell and <code>SPOSCAR</code> the supercell. <code>KLISTMAN</code> lists the Q path and <code>KGRID</code> the Q grid. Their formats are in the <a href="manual.html#55-sqe-qens-and-sed">user manual</a>.</p>
+<p><strong>Choosing the simulation size.</strong> The length τ₀ (in ps) sets the energy resolution. The supercell N₁×N₂×N₃ sets the Q resolution:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>E</mi><mo>=</mo><mfrac><mn>4.136</mn><msub><mi>τ</mi><mn>0</mn></msub></mfrac><mspace width="0.222em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">V</mi></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>Δ</mi><mover><mi>q</mi><mo accent="true">→</mo></mover><mo>=</mo><mfrac><msup><mover><mi>a</mi><mo accent="true">→</mo></mover><mo>*</mo></msup><msub><mi>N</mi><mn>1</mn></msub></mfrac><mo>+</mo><mfrac><msup><mover><mi>b</mi><mo accent="true">→</mo></mover><mo>*</mo></msup><msub><mi>N</mi><mn>2</mn></msub></mfrac><mo>+</mo><mfrac><msup><mover><mi>c</mi><mo accent="true">→</mo></mover><mo>*</mo></msup><msub><mi>N</mi><mn>3</mn></msub></mfrac></mrow><annotation encoding="application/x-tex">\Delta E=\frac{4.136}{\tau_0}\ \mathrm{meV},\qquad \Delta\vec q=\frac{\vec a^*}{N_1}+\frac{\vec b^*}{N_2}+\frac{\vec c^*}{N_3}</annotation></semantics></math></p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Calculation</th>
+<th style="text-align: left;">Supercell</th>
+<th style="text-align: left;">Length</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">QENS (value 1)</td>
+<td style="text-align: left;">Moderate, 1,000–10,000 atoms</td>
+<td style="text-align: left;">Long, about 1 ns or more</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Phonons (values 2–6)</td>
+<td style="text-align: left;">Large, about 10×10×10 cells</td>
+<td style="text-align: left;">Moderate, about 100 ps for 0.04 meV</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="value-1-powder-qens">Value 1: Powder QENS</h4>
+<pre><code>LAMMPS 0 1 1
+0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0</code></pre>
+<p>Calculates coherent and incoherent quasi-elastic spectra for |Q| from 0.2 to 4 Å⁻¹, in bins of 0.2 Å⁻¹. Broadening around zero energy shows that atoms are diffusing.</p>
+<p>The measured intensity combines both parts (Eq. 7):</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mo>,</mo><mi>E</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><munder><mo>∑</mo><mrow><mi>i</mi><mi>j</mi></mrow></munder><msubsup><mi>b</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">h</mi></mrow><mi>i</mi></msubsup><msubsup><mi>b</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">h</mi></mrow><mi>j</mi></msubsup><msubsup><mi>S</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">h</mi></mrow><mrow><mi>i</mi><mi>j</mi></mrow></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mo>,</mo><mi>E</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><munder><mo>∑</mo><mi>i</mi></munder><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><msubsup><mi>b</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">c</mi></mrow><mi>i</mi></msubsup><msup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mn>2</mn></msup><msubsup><mi>S</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">c</mi></mrow><mi>i</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mo>,</mo><mi>E</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">I(Q,E)=\frac12\sum_{ij}b^i_{\mathrm{coh}}b^j_{\mathrm{coh}}S^{ij}_{\mathrm{coh}}(Q,E)+\sum_i\big(b^i_{\mathrm{inc}}\big)^2S^i_{\mathrm{inc}}(Q,E)</annotation></semantics></math></p>
+<p>The incoherent part of element <em>I</em> (Eq. 8) is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>S</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">c</mi></mrow><mi>I</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mo>,</mo><mi>E</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi></mrow></mfrac><msubsup><mo>∫</mo><mrow><mo>−</mo><mi>∞</mi></mrow><mi>∞</mi></msubsup><munder><mo>∑</mo><mi>i</mi></munder><msup><mi>e</mi><mrow><mi>i</mi><mi>Q</mi><mo>⋅</mo><msub><mover><mi>R</mi><mo accent="true">→</mo></mover><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mspace width="0.167em"></mspace><msup><mi>e</mi><mrow><mo>−</mo><mi>i</mi><mi>Q</mi><mo>⋅</mo><msub><mover><mi>R</mi><mo accent="true">→</mo></mover><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mspace width="0.167em"></mspace><msup><mi>e</mi><mrow><mi>i</mi><mi>E</mi><mi>t</mi><mi>/</mi><mi>ℏ</mi></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">S^I_{\mathrm{inc}}(Q,E)=\frac{1}{2\pi}\int_{-\infty}^{\infty}\sum_i e^{iQ\cdot\vec R_i(0)}\,e^{-iQ\cdot\vec R_i(t)}\,e^{iEt/\hbar}\,dt</annotation></semantics></math></p>
+<p>Fit each spectrum with an elastic line plus a Lorentzian of half-width Γ, convolved with the resolution <em>R</em> (Eq. 10):</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mo>,</mo><mi>E</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo minsize="1.8" maxsize="1.8" stretchy="false" form="prefix">[</mo><mi>A</mi><mspace width="0.167em"></mspace><mi>δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>E</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>B</mi><mspace width="0.167em"></mspace><mfrac><mrow><mi>π</mi><mi>Γ</mi></mrow><mrow><msup><mi>Γ</mi><mn>2</mn></msup><mo>+</mo><msup><mi>ω</mi><mn>2</mn></msup></mrow></mfrac><mo minsize="1.8" maxsize="1.8" stretchy="false" form="postfix">]</mo><mo>⊗</mo><mi>R</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mo>,</mo><mi>E</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mo>,</mo><mi>E</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S(Q,E)=\Big[A\,\delta(E)+B\,\frac{\pi\Gamma}{\Gamma^2+\omega^2}\Big]\otimes R(Q,E)+C(Q,E)</annotation></semantics></math></p>
+<p>Then fit Γ(Q) with the Chudley–Elliott model to get the jump length <em>l</em>, the residence time τ and the diffusion coefficient <em>D</em>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Γ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mi>ℏ</mi><mi>τ</mi></mfrac><mo minsize="1.8" maxsize="1.8" stretchy="false" form="prefix">[</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>Q</mi><mi>l</mi></mrow></mfrac><mo minsize="1.8" maxsize="1.8" stretchy="false" form="postfix">]</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>D</mi><mo>=</mo><mfrac><msup><mi>l</mi><mn>2</mn></msup><mrow><mn>6</mn><mi>τ</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\Gamma(Q)=\frac{\hbar}{\tau}\Big[1-\frac{\sin(Ql)}{Ql}\Big],\qquad D=\frac{l^2}{6\tau}</annotation></semantics></math></p>
+<p><strong>Output:</strong> <code>ISQWTOT##</code> (incoherent) and <code>CSQWTOT##</code> (coherent) against energy, and <code>IFQT##</code>, <code>CFQT##</code> against time. File <code>01</code> covers 0.2–0.4 Å⁻¹, <code>02</code> covers 0.4–0.6 Å⁻¹, and so on.</p>
+<h4 id="value-2-single-crystal-sqe">Value 2: Single-crystal S(Q,E)</h4>
+<pre><code>LAMMPS 0 1 1
+0 0 0 0 2 0 0 0 0 0 0 0 0 0 0 0 0 0</code></pre>
+<p>Calculates coherent and incoherent S(Q,E) along the path in <code>KLISTMAN</code>. Compare it directly with triple-axis or time-of-flight measurements on a single crystal. The coherent part between elements <em>I</em> and <em>J</em> (Eq. 9) is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>S</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">h</mi></mrow><mrow><mi>I</mi><mo>−</mo><mi>J</mi></mrow></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>𝐐</mi><mo>,</mo><mi>E</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi></mrow></mfrac><msubsup><mo>∫</mo><mrow><mo>−</mo><mi>∞</mi></mrow><mi>∞</mi></msubsup><munder><mo>∑</mo><mrow><mi>i</mi><mo>,</mo><mi>j</mi></mrow></munder><msup><mi>e</mi><mrow><mi>i</mi><mi>𝐐</mi><mo>⋅</mo><msub><mover><mi>R</mi><mo accent="true">→</mo></mover><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mspace width="0.167em"></mspace><msup><mi>e</mi><mrow><mo>−</mo><mi>i</mi><mi>𝐐</mi><mo>⋅</mo><msub><mover><mi>R</mi><mo accent="true">→</mo></mover><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mspace width="0.167em"></mspace><msup><mi>e</mi><mrow><mi>i</mi><mi>E</mi><mi>t</mi><mi>/</mi><mi>ℏ</mi></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">S^{I-J}_{\mathrm{coh}}(\mathbf Q,E)=\frac{1}{2\pi}\int_{-\infty}^{\infty}\sum_{i,j}e^{i\mathbf Q\cdot\vec R_i(0)}\,e^{-i\mathbf Q\cdot\vec R_j(t)}\,e^{iEt/\hbar}\,dt</annotation></semantics></math></p>
+<p><strong>Output:</strong> <code>SQETOTAL</code>, with total, coherent and incoherent S(Q,E) for each Q point, one after another.</p>
+<h4 id="value-3-phonon-spectral-energy-density">Value 3: Phonon spectral energy density</h4>
+<pre><code>LAMMPS 1 1 1
+0 0 0 0 3 0 0 0 0 0 0 0 0 0 0 0 0 0</code></pre>
+<p>Shows the energy in vibrations at each wavevector and energy, in total and for each element. It gives phonon dispersion at finite temperature, with anharmonic shifts and broadening included. Save the velocities during the MD run (Eq. 6):</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mover><mi>q</mi><mo accent="true">→</mo></mover><mo>,</mo><mi>E</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mrow><mn>4</mn><mi>π</mi><msub><mi>τ</mi><mn>0</mn></msub><mi>N</mi></mrow></mfrac><munder><mo>∑</mo><mrow><mi>α</mi><mo>,</mo><mi>k</mi></mrow></munder><msub><mi>m</mi><mi>k</mi></msub><msup><mrow><mo stretchy="true" form="prefix">|</mo><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msubsup><mo>∫</mo><mn>0</mn><msub><mi>τ</mi><mn>0</mn></msub></msubsup><msub><mover><mi>u</mi><mo accent="true">̇</mo></mover><mi>α</mi></msub><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>n</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>k</mi></mtd></mtr></mtable><mo>;</mo><mi>t</mi><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mo>exp</mo><mspace width="-0.167em"></mspace><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">[</mo><mi>i</mi><mover><mi>q</mi><mo accent="true">→</mo></mover><mo>⋅</mo><mover><mi>r</mi><mo accent="true">→</mo></mover><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>n</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>k</mi></mtd></mtr></mtable><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mo>−</mo><mi>i</mi><mi>E</mi><mi>t</mi><mi>/</mi><mi>ℏ</mi><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">]</mo><mi>d</mi><mi>t</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\varphi(\vec q,E)=\frac{1}{4\pi\tau_0N}\sum_{\alpha,k}m_k\left|\sum_{n=1}^{N}\int_0^{\tau_0}\dot u_\alpha\big(\begin{smallmatrix}n\\k\end{smallmatrix};t\big)\,\exp\!\big[i\vec q\cdot\vec r\big(\begin{smallmatrix}n\\k\end{smallmatrix}\big)-iEt/\hbar\big]dt\right|^2</annotation></semantics></math></p>
+<p>Here α is the direction (x, y, z), <em>k</em> the atom in the unit cell and <em>n</em> the unit cell.</p>
+<p><strong>Output:</strong> <code>SEDTOTAL</code>, with each element and the total for each Q point, one after another.</p>
+<h4 id="value-4-powder-sqe">Value 4: Powder S(|Q|,E)</h4>
+<pre><code>LAMMPS 0 1 1
+0 0 0 0 4 0 0 0 0 0 0 0 0 0 0 0 0 0</code></pre>
+<p>Averages S(Q,E) over all directions for |Q| up to 20 Å⁻¹, in bins of 0.1 Å⁻¹. Compare it with inelastic neutron scattering from a powder.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>Q</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>,</mo><mi>E</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><msub><mi>N</mi><mi>𝐐</mi></msub></mfrac><munder><mo>∑</mo><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>𝐐</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mi>Q</mi><mo>,</mo><mspace width="0.167em"></mspace><mi>Q</mi><mo>+</mo><mi>Δ</mi><mi>Q</mi><mo stretchy="false" form="postfix">)</mo></mrow></munder><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>𝐐</mi><mo>,</mo><mi>E</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S(|Q|,E)=\frac{1}{N_{\mathbf Q}}\sum_{|\mathbf Q|\in[Q,\,Q+\Delta Q)}S(\mathbf Q,E)</annotation></semantics></math></p>
+<p><strong>Output:</strong> <code>SQEMAP</code>, <code>SQEMAP_COH</code> and <code>SQEMAP_INC</code>. Each row is one |Q| bin and each column one energy.</p>
+<h4 id="value-5-transverse-and-longitudinal-sqe">Value 5: Transverse and longitudinal S(Q,E)</h4>
+<pre><code>LAMMPS 1 1 1
+0 0 0 0 5 0 0 0 0 0 0 0 0 0 0 0 0 0</code></pre>
+<p>Separates acoustic vibrations into transverse (TA, motion perpendicular to the wave) and longitudinal (LA, motion along the wave). It works for crystals, glasses and liquids. Each velocity is split relative to the wave direction q̂ (Eqs. 14–16):</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>j</mi><mo accent="true">→</mo></mover><mi>T</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mover><mi>q</mi><mo accent="true">→</mo></mover><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><mo stretchy="false" form="prefix">{</mo><msub><mover><mi>v</mi><mo accent="true">→</mo></mover><mi>i</mi></msub><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mover><mi>v</mi><mo accent="true">→</mo></mover><mi>i</mi></msub><mo>⋅</mo><mover><mi>q</mi><mo accent="true">̂</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mover><mi>q</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">}</mo><mspace width="0.167em"></mspace><msup><mi>e</mi><mrow><mi>i</mi><mover><mi>q</mi><mo accent="true">→</mo></mover><mo>⋅</mo><msub><mover><mi>r</mi><mo accent="true">→</mo></mover><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><msub><mover><mi>j</mi><mo accent="true">→</mo></mover><mi>L</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mover><mi>q</mi><mo accent="true">→</mo></mover><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><mrow><mo stretchy="true" form="prefix">(</mo><msub><mover><mi>v</mi><mo accent="true">→</mo></mover><mi>i</mi></msub><mo>⋅</mo><mover><mi>q</mi><mo accent="true">̂</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mover><mi>q</mi><mo accent="true">̂</mo></mover><mspace width="0.167em"></mspace><msup><mi>e</mi><mrow><mi>i</mi><mover><mi>q</mi><mo accent="true">→</mo></mover><mo>⋅</mo><msub><mover><mi>r</mi><mo accent="true">→</mo></mover><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup></mrow><annotation encoding="application/x-tex">\vec j_T(\vec q,t)=\sum_i\{\vec v_i-(\vec v_i\cdot\hat q)\,\hat q\}\,e^{i\vec q\cdot\vec r_i(t)},\qquad \vec j_L(\vec q,t)=\sum_i(\vec v_i\cdot\hat q)\,\hat q\,e^{i\vec q\cdot\vec r_i(t)}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi>T</mi><mi>/</mi><mi>L</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mover><mi>q</mi><mo accent="true">→</mo></mover><mo>,</mo><mi>E</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">⟨</mo><msub><mover><mi>j</mi><mo accent="true">→</mo></mover><mrow><mi>T</mi><mi>/</mi><mi>L</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mover><mi>q</mi><mo accent="true">→</mo></mover><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>⋅</mo><msub><mover><mi>j</mi><mo accent="true">→</mo></mover><mrow><mi>T</mi><mi>/</mi><mi>L</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mover><mi>q</mi><mo accent="true">→</mo></mover><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">⟩</mo><mspace width="0.167em"></mspace><msup><mi>e</mi><mrow><mi>i</mi><mi>E</mi><mi>t</mi><mi>/</mi><mi>ℏ</mi></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">S_{T/L}(\vec q,E)=\int_0^\infty\big\langle\vec j_{T/L}(\vec q,t)\cdot\vec j_{T/L}(-\vec q,0)\big\rangle\,e^{iEt/\hbar}\,dt</annotation></semantics></math></p>
+<p><strong>Output:</strong> <code>ACOUSTIC</code>, with the transverse and longitudinal spectrum for each Q point, one after another.</p>
+<h4 id="value-6-transverse-and-longitudinal-sqe-on-a-grid">Value 6: Transverse and longitudinal S(Q,E) on a grid</h4>
+<pre><code>LAMMPS 1 1 1
+0 0 0 0 6 0 0 0 0 0 0 0 0 0 0 0 0 0</code></pre>
+<div class="note">
+<strong class="kind">Note</strong>
+
+<p>This option is in the <a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/Old_Version/SQE_ACOUSTIC_GRID">earlier program</a>. It is not available in the December 2026 version.</p>
+</div>
+
+<p>The same as value 5, on a three-dimensional grid defined in <code>KGRID</code>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>q</mi><mo accent="true">→</mo></mover><mrow><msub><mi>n</mi><mn>1</mn></msub><msub><mi>n</mi><mn>2</mn></msub><msub><mi>n</mi><mn>3</mn></msub></mrow></msub><mo>=</mo><mfrac><msub><mi>n</mi><mn>1</mn></msub><msub><mi>N</mi><mn>1</mn></msub></mfrac><msup><mover><mi>a</mi><mo accent="true">→</mo></mover><mo>*</mo></msup><mo>+</mo><mfrac><msub><mi>n</mi><mn>2</mn></msub><msub><mi>N</mi><mn>2</mn></msub></mfrac><msup><mover><mi>b</mi><mo accent="true">→</mo></mover><mo>*</mo></msup><mo>+</mo><mfrac><msub><mi>n</mi><mn>3</mn></msub><msub><mi>N</mi><mn>3</mn></msub></mfrac><msup><mover><mi>c</mi><mo accent="true">→</mo></mover><mo>*</mo></msup></mrow><annotation encoding="application/x-tex">\vec q_{n_1n_2n_3}=\frac{n_1}{N_1}\vec a^*+\frac{n_2}{N_2}\vec b^*+\frac{n_3}{N_3}\vec c^*</annotation></semantics></math></p>
+<p>Take constant-energy or constant-Q cuts through the result to map how the acoustic modes depend on direction.</p>
+<h3 id="switch-6-mean-squared-displacement">Switch 6: Mean squared displacement</h3>
+<pre><code>LAMMPS 0 1 1
+0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0</code></pre>
+<p><strong>Needs:</strong> positions. <strong>Settings:</strong> time origins on line 6.</p>
+<p>Tracks how far atoms move with time, which gives the diffusion coefficient. The average uses many time origins (Eq. 2):</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><msubsup><mi>u</mi><mi>j</mi><mn>2</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>τ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mfrac><mn>1</mn><mrow><msub><mi>N</mi><mi>j</mi></msub><msub><mi>N</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub></mrow></mfrac><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><msub><mi>N</mi><mi>j</mi></msub></munderover><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><msub><mi>N</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub></munderover><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">|</mo><msub><mover><mi>r</mi><mo accent="true">→</mo></mover><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>τ</mi><mo>+</mo><msub><mi>t</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mover><mi>r</mi><mo accent="true">→</mo></mover><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>t</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><msup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">|</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\langle u_j^2(\tau)\rangle=\frac{1}{N_jN_{\mathrm{origin}}}\sum_{j=1}^{N_j}\sum_{i=1}^{N_{\mathrm{origin}}}\big|\vec r_j(\tau+t_i)-\vec r_j(t_i)\big|^2</annotation></semantics></math></p>
+<p>The slope gives <em>D</em>, and repeating at several temperatures gives the activation energy:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><munder><mo>lim</mo><mrow><mi>τ</mi><mo>→</mo><mi>∞</mi></mrow></munder><mfrac><mrow><mo stretchy="false" form="prefix">⟨</mo><msup><mi>u</mi><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>τ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">⟩</mo></mrow><mrow><mn>6</mn><mi>τ</mi></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>D</mi><mo>=</mo><msub><mi>D</mi><mn>0</mn></msub><mspace width="0.167em"></mspace><msup><mi>e</mi><mrow><mo>−</mo><msub><mi>E</mi><mi>a</mi></msub><mi>/</mi><msub><mi>k</mi><mi>B</mi></msub><mi>T</mi></mrow></msup></mrow><annotation encoding="application/x-tex">D=\lim_{\tau\to\infty}\frac{\langle u^2(\tau)\rangle}{6\tau},\qquad D=D_0\,e^{-E_a/k_BT}</annotation></semantics></math></p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Value</th>
+<th style="text-align: left;">Method</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">Uses the number of time origins on line 6</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">Uses all time origins, with a fast algorithm</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">Low-memory version of 1</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Output:</strong> <code>MSD</code>, <code>MSDXYZ</code> (x, y and z), <code>MSD_Atoms</code> (values 1 and 2, each atom) and <code>HAVEN_RATIO.dat</code> (diffusion coefficients).</p>
+<p>For value 1, only the first (frames − origins) points have full statistics. Increase the number of origins until the curve stops changing, then fit the straight part.</p>
+<p>For atoms that only vibrate, the expected value from phonons of energy <em>E</em> (Eq. 1) is a useful check:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⟨</mo><msubsup><mi>u</mi><mi>k</mi><mn>2</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo>,</mo><mi>E</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mo minsize="1.8" maxsize="1.8" stretchy="false" form="prefix">(</mo><mi>n</mi><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo minsize="1.8" maxsize="1.8" stretchy="false" form="postfix">)</mo><mfrac><msup><mi>ℏ</mi><mn>2</mn></msup><mrow><msub><mi>m</mi><mi>k</mi></msub><mi>E</mi></mrow></mfrac><mspace width="0.167em"></mspace><msub><mi>g</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>E</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>n</mi><mo>=</mo><mo minsize="1.8" maxsize="1.8" stretchy="false" form="prefix">[</mo><mo>exp</mo><mo minsize="1.8" maxsize="1.8" stretchy="false" form="prefix">(</mo><mfrac><mi>E</mi><mrow><msub><mi>k</mi><mi>B</mi></msub><mi>T</mi></mrow></mfrac><mo minsize="1.8" maxsize="1.8" stretchy="false" form="postfix">)</mo><mo>−</mo><mn>1</mn><msup><mo minsize="1.8" maxsize="1.8" stretchy="false" form="postfix">]</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\langle u_k^2(T,E)\rangle=\Big(n+\frac12\Big)\frac{\hbar^2}{m_kE}\,g_k(E),\qquad n=\Big[\exp\Big(\frac{E}{k_BT}\Big)-1\Big]^{-1}</annotation></semantics></math></p>
+<h3 id="switch-7-van-hove-functions">Switch 7: Van Hove functions</h3>
+<pre><code>LAMMPS 0 1 1
+0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0</code></pre>
+<p><strong>Needs:</strong> positions. <strong>Settings:</strong> line 10 (time origins, interval in frames).</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Value</th>
+<th style="text-align: left;">Output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">Curves of G(r,t) against <em>r</em> at times 0, 1×, 2×, 3× the interval: <code>VANHOVE_SELF_X</code>, <code>VANHOVE_PAIR_X-Y</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">A full map of G(r,t) against distance and time: <code>VANHOVE_GRID_*.dat</code>. Takes much longer</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <strong>self</strong> part shows how far one atom has moved after time <em>t</em> (Eq. 12). The <strong>distinct</strong> part shows where other atoms are relative to where an atom started (Eq. 13).</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>G</mi><mi>s</mi><mi>I</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><msub><mi>N</mi><mi>I</mi></msub></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><msub><mi>N</mi><mi>I</mi></msub></munderover><mi>δ</mi><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mi>r</mi><mo>−</mo><mrow><mo stretchy="true" form="prefix">|</mo><msubsup><mover><mi>r</mi><mo accent="true">→</mo></mover><mi>i</mi><mrow><mspace width="0.167em"></mspace><mi>I</mi></mrow></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msubsup><mover><mi>r</mi><mo accent="true">→</mo></mover><mi>i</mi><mrow><mspace width="0.167em"></mspace><mi>I</mi></mrow></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">G_s^I(r,t)=\frac{1}{N_I}\sum_{i=1}^{N_I}\delta\big(r-|\vec r^{\,I}_i(0)-\vec r^{\,I}_i(t)|\big)</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>G</mi><mi>d</mi><mrow><mi>I</mi><mi>J</mi></mrow></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munder><mo>∑</mo><mrow><mi>i</mi><mo>≠</mo><mi>j</mi></mrow></munder><mi>δ</mi><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mi>r</mi><mo>−</mo><mrow><mo stretchy="true" form="prefix">|</mo><msubsup><mover><mi>r</mi><mo accent="true">→</mo></mover><mi>i</mi><mrow><mspace width="0.167em"></mspace><mi>I</mi></mrow></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msubsup><mover><mi>r</mi><mo accent="true">→</mo></mover><mi>j</mi><mrow><mspace width="0.167em"></mspace><mi>J</mi></mrow></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">G_d^{IJ}(r,t)=\frac1N\sum_{i\ne j}\delta\big(r-|\vec r^{\,I}_i(0)-\vec r^{\,J}_j(t)|\big)</annotation></semantics></math></p>
+<p>Simple diffusion gives a Gaussian self part. Extra peaks show hopping between sites.</p>
+<h3 id="switch-8-atomic-probability-density">Switch 8: Atomic probability density</h3>
+<pre><code>LAMMPS 0 1 1
+0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0</code></pre>
+<p><strong>Needs:</strong> positions and <code>REF.vasp</code> (the unit cell). <strong>Settings:</strong> supercell matrix on lines 11–13 and temperature on line 14.</p>
+<p>Shows where atoms spend their time. The supercell is folded into one unit cell, divided into 100×100×100 small boxes:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>α</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>𝐬</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mrow><msub><mi>N</mi><mi>t</mi></msub><mspace width="0.167em"></mspace><mi>Δ</mi><mi>V</mi></mrow></mfrac><munder><mo>∑</mo><mi>t</mi></munder><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>α</mi></mrow></munder><mn>𝟏</mn><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">[</mo><msubsup><mi>𝐬</mi><mi>i</mi><mrow><mi mathvariant="normal">u</mi><mi mathvariant="normal">c</mi></mrow></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∈</mo><mrow><mi mathvariant="normal">v</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">l</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>𝐬</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">P_\alpha(\mathbf s)=\frac{1}{N_t\,\Delta V}\sum_t\sum_{i\in\alpha}\mathbf 1\big[\mathbf s_i^{\mathrm{uc}}(t)\in\mathrm{voxel}(\mathbf s)\big]</annotation></semantics></math></p>
+<p>The density gives a free-energy map and an estimate of the barrier between sites:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>𝐬</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>−</mo><msub><mi>k</mi><mi>B</mi></msub><mi>T</mi><mspace width="0.167em"></mspace><mo>ln</mo><mfrac><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>𝐬</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msub><mi>P</mi><mo>max</mo></msub></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>E</mi><mi>b</mi></msub><mo>≈</mo><msub><mi>F</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>−</mo><msub><mi>F</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi></mrow></msub></mrow><annotation encoding="application/x-tex">F(\mathbf s)=-k_BT\,\ln\frac{P(\mathbf s)}{P_{\max}},\qquad E_b\approx F_{\mathrm{saddle}}-F_{\mathrm{site}}</annotation></semantics></math></p>
+<p><strong>Output:</strong> <code>PROB_X.vasp</code> for each element and <code>PROBTOTAL.vasp</code>, for <a href="https://jp-minerals.org/vesta/en/">VESTA</a>.</p>
+<h3 id="switch-9-polyhedral-volumes">Switch 9: Polyhedral volumes</h3>
+<pre><code>LAMMPS 0 1 1
+0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0</code></pre>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Value</th>
+<th style="text-align: left;">How polyhedra are defined</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">You list the atoms in <code>TETRAINDEX</code> and/or <code>OCTAINDEX</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">General polyhedra with any number of atoms, listed in <code>POLYINDEXGEN</code> (advanced)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">MDLAB finds the atoms around each centre, using <code>INP_POLYVOLAUTO</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Value 1.</strong> Each line of <code>TETRAINDEX</code> has a number followed by four atom numbers, for example <code>1 273 262 304 351</code>. <code>OCTAINDEX</code> has six atom numbers. The program then asks for the number of tetrahedra and octahedra:</p>
+<pre class="bash"><code>echo &quot;54 0&quot; | mpirun -np 1 /path/to/MDLAB</code></pre>
+<p><strong>Output:</strong> <code>TETRAVOL</code>, <code>AVGTETRAVOL</code>, <code>TETRAAREA</code>, <code>OCTAVOL</code>, <code>AVGOCTAVOL</code>.</p>
+<p><strong>Value 3.</strong> <code>INP_POLYVOLAUTO</code> has three lines:</p>
+<pre><code>P S        centre and ligand elements
+3.0        cutoff distance (Å)
+4 4        number of nearest ligands (0 = all within the cutoff), minimum number</code></pre>
+<p><strong>Output:</strong> <code>POLYVOLAUTO_AVG</code>, <code>POLYVOLAUTO_TOTDIST</code>, <code>POLYVOLAUTO_CN</code>, <code>POLYVOLAUTO_VS_T</code>.</p>
+<p>Gives the distribution of tetrahedral and octahedral volumes, averaged over time and space. Volume fluctuations often open and close the path of a diffusing ion.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mn>6</mn></mfrac><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">|</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>𝐫</mi><mi>b</mi></msub><mo>−</mo><msub><mi>𝐫</mi><mi>a</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>⋅</mo><mrow><mo stretchy="true" form="prefix">[</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>𝐫</mi><mi>c</mi></msub><mo>−</mo><msub><mi>𝐫</mi><mi>a</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>×</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>𝐫</mi><mi>d</mi></msub><mo>−</mo><msub><mi>𝐫</mi><mi>a</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">V_{\mathrm{tet}}=\frac16\big|(\mathbf r_b-\mathbf r_a)\cdot[(\mathbf r_c-\mathbf r_a)\times(\mathbf r_d-\mathbf r_a)]\big|</annotation></semantics></math></p>
+<p>An octahedron is divided into four tetrahedra around the axis joining its two apex atoms. The width of the distribution measures the fluctuation:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>σ</mi><mi>V</mi><mn>2</mn></msubsup><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><msup><mi>V</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">⟩</mo><mo>−</mo><mo stretchy="false" form="prefix">⟨</mo><mi>V</mi><msup><mo stretchy="false" form="postfix">⟩</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sigma_V^2=\langle V^2\rangle-\langle V\rangle^2</annotation></semantics></math></p>
+<h3 id="switch-10-phonon-linewidth-and-thermal-conductivity">Switch 10: Phonon linewidth and thermal conductivity</h3>
+<pre><code>LAMMPS 1 1 1
+0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0</code></pre>
+<p><strong>Needs:</strong> velocities, <code>PPOSCAR</code>, <code>SPOSCAR</code>, <code>INP_EV</code> and a phonopy file with eigenvectors and group velocities. <code>INP_EV</code> has one value on each line:</p>
+<pre><code>4            number of q-points in the phonopy file
+16           number of atoms in the unit cell
+band.yaml    phonopy file
+0            0 for band.yaml, 1 for mesh.yaml
+300          temperature (K)
+1            first q-point</code></pre>
+<p>The q-points must fit the supercell, for example multiples of 1/3 for a 3×3×3 supercell.</p>
+<div class="note">
+<strong class="kind">Tip</strong>
+
+<ul>
+<li>Keep the broadening on line 9 small, such as <code>0.05 0</code>. It also widens the phonon lines, which makes the lifetimes and thermal conductivity too small.</li>
+<li>All q-points count equally in the average. If you use <code>mesh.yaml</code>, make it with <code>MESH_SYMMETRY = .FALSE.</code> in phonopy, so that it holds the full mesh.</li>
+</ul>
+</div>
+
+<p><strong>Output:</strong> <code>KAPPA_LIFE</code> (energy, width and lifetime of each mode), <code>EVP_####</code> and <code>FIT_####</code> (data and fits), <code>KAPPA_VS_E</code> and <code>KAPPA_VS_L</code>.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Value</th>
+<th style="text-align: left;">Method</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">Fit each mode as intensity against <strong>energy</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">Fit each mode as a decay in <strong>time</strong>. More precise for narrow lines, because it is not limited by the energy step</td>
+</tr>
+</tbody>
+</table></div>
+<p>Gives the energy and linewidth of every phonon mode, including all anharmonic effects, and its contribution to thermal conductivity.</p>
+<p>The velocities are projected onto each mode with eigenvector <em>e</em> (Eq. 19):</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ξ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mover><mi>q</mi><mo accent="true">→</mo></mover><mo>,</mo><mi>ν</mi><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><munder><mo>∑</mo><mi>k</mi></munder><msqrt><msub><mi>m</mi><mi>k</mi></msub></msqrt><mspace width="0.278em"></mspace><mover><mover><mi>u</mi><mo accent="true">→</mo></mover><mo accent="true">̇</mo></mover><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>n</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>k</mi></mtd></mtr></mtable><mo>;</mo><mi>t</mi><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mo>⋅</mo><mi>e</mi><mrow><mo stretchy="true" form="prefix">(</mo><mover><mi>q</mi><mo accent="true">→</mo></mover><mo>,</mo><mi>ν</mi><mo>,</mo><mi>n</mi><mo>,</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mo>exp</mo><mspace width="-0.167em"></mspace><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">[</mo><mi>i</mi><mover><mi>q</mi><mo accent="true">→</mo></mover><mo>⋅</mo><mover><mi>r</mi><mo accent="true">→</mo></mover><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>n</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>k</mi></mtd></mtr></mtable><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\xi(\vec q,\nu,t)=\sum_{n=1}^{N}\sum_k\sqrt{m_k}\;\dot{\vec u}\big(\begin{smallmatrix}n\\k\end{smallmatrix};t\big)\cdot e(\vec q,\nu,n,k)\,\exp\!\big[i\vec q\cdot\vec r\big(\begin{smallmatrix}n\\k\end{smallmatrix}\big)\big]</annotation></semantics></math></p>
+<p><strong>Value 1</strong> uses the mode spectrum (Eq. 18), fitted with a damped oscillator of energy ω₀ and width Γ:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>φ</mi><mi>ν</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mover><mi>q</mi><mo accent="true">→</mo></mover><mo>,</mo><mi>E</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mrow><mn>4</mn><mi>π</mi><msub><mi>τ</mi><mn>0</mn></msub><mi>N</mi></mrow></mfrac><msup><mrow><mo stretchy="true" form="prefix">|</mo><msubsup><mo>∫</mo><mn>0</mn><msub><mi>τ</mi><mn>0</mn></msub></msubsup><mi>ξ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mover><mi>q</mi><mo accent="true">→</mo></mover><mo>,</mo><mi>ν</mi><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><msup><mi>e</mi><mrow><mo>−</mo><mi>i</mi><mi>E</mi><mi>t</mi><mi>/</mi><mi>ℏ</mi></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\varphi_\nu(\vec q,E)=\frac{1}{4\pi\tau_0N}\left|\int_0^{\tau_0}\xi(\vec q,\nu,t)\,e^{-iEt/\hbar}\,dt\right|^2</annotation></semantics></math></p>
+<p><strong>Value 2</strong> uses the autocorrelation in time (Eq. 20):</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>φ</mi><mi>ν</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mover><mi>q</mi><mo accent="true">→</mo></mover><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>ξ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mover><mi>q</mi><mo accent="true">→</mo></mover><mo>,</mo><mi>ν</mi><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><msup><mi>ξ</mi><mo>*</mo></msup><mrow><mo stretchy="true" form="prefix">(</mo><mover><mi>q</mi><mo accent="true">→</mo></mover><mo>,</mo><mi>ν</mi><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">⟩</mo></mrow><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>ξ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mover><mi>q</mi><mo accent="true">→</mo></mover><mo>,</mo><mi>ν</mi><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><msup><mi>ξ</mi><mo>*</mo></msup><mrow><mo stretchy="true" form="prefix">(</mo><mover><mi>q</mi><mo accent="true">→</mo></mover><mo>,</mo><mi>ν</mi><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">⟩</mo></mrow></mfrac><mo>≈</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>Γ</mi><mi>t</mi></mrow></msup><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>ω</mi><mn>0</mn></msub><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\varphi_\nu(\vec q,t)=\frac{\langle\xi(\vec q,\nu,t)\,\xi^*(\vec q,\nu,0)\rangle}{\langle\xi(\vec q,\nu,0)\,\xi^*(\vec q,\nu,0)\rangle}\approx e^{-\Gamma t}\cos(\omega_0t)</annotation></semantics></math></p>
+<p>The lifetime of a mode is the decay time of its <strong>energy</strong>. It follows from the full width at half maximum (FWHM) in energy:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><mfrac><mi>ℏ</mi><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">W</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">M</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>0.658</mn><mspace width="0.222em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">V</mi><mspace width="0.167em"></mspace><mi mathvariant="normal">p</mi><mi mathvariant="normal">s</mi></mrow></mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">W</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">M</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\tau=\frac{\hbar}{\mathrm{FWHM}}=\frac{0.658\ \mathrm{meV\,ps}}{\mathrm{FWHM}}</annotation></semantics></math></p>
+<p>In the time-domain fit above, the <strong>amplitude</strong> decays at the rate Γ and the energy at 2Γ, so τ = 1/(2Γ).</p>
+<p>The thermal conductivity adds up all modes, with heat capacity <em>C</em>, group velocity <em>v</em> and lifetime τ:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>κ</mi><mi>L</mi><mrow><mi>α</mi><mi>β</mi></mrow></msubsup><mo>=</mo><mfrac><mn>1</mn><mrow><msub><mi>N</mi><mi>q</mi></msub><mi>V</mi></mrow></mfrac><munder><mo>∑</mo><mrow><mover><mi>q</mi><mo accent="true">→</mo></mover><mi>ν</mi></mrow></munder><msub><mi>C</mi><mrow><mover><mi>q</mi><mo accent="true">→</mo></mover><mi>ν</mi></mrow></msub><mspace width="0.167em"></mspace><msubsup><mi>v</mi><mrow><mover><mi>q</mi><mo accent="true">→</mo></mover><mi>ν</mi></mrow><mi>α</mi></msubsup><mspace width="0.167em"></mspace><msubsup><mi>v</mi><mrow><mover><mi>q</mi><mo accent="true">→</mo></mover><mi>ν</mi></mrow><mi>β</mi></msubsup><mspace width="0.167em"></mspace><msub><mi>τ</mi><mrow><mover><mi>q</mi><mo accent="true">→</mo></mover><mi>ν</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\kappa_L^{\alpha\beta}=\frac{1}{N_qV}\sum_{\vec q\nu}C_{\vec q\nu}\,v^\alpha_{\vec q\nu}\,v^\beta_{\vec q\nu}\,\tau_{\vec q\nu}</annotation></semantics></math></p>
+<h3 id="switch-11-correlated-diffusion-experimental">Switch 11: Correlated diffusion (experimental)</h3>
+<pre><code>LAMMPS 0 1 1
+0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0</code></pre>
+<div class="note">
+<strong class="kind">Caution</strong>
+
+<p>Experimental feature.</p>
+</div>
+
+<p><strong>Needs:</strong> positions and <code>INP_CORR</code>, with one value on each line:</p>
+<pre><code>1        position of the mobile element in the element list
+1.0      relaxation time (ps)
+2.0      hop length (Å)
+5.0      cutoff distance (Å)</code></pre>
+<p><strong>Output:</strong> <code>NUMBER_OF_CORRELATEDIONS</code>, <code>JUMPLENGTH</code>, <code>DCORR_vs_TIME</code>, <code>GRAPH</code>.</p>
+<p>Method: <em>Chem. Mater.</em> <strong>38</strong>, 287 (2026).</p>
+<p>Finds groups of ions that hop together, using graph theory. An ion counts as hopping if it moves at least <em>d</em><sub>hop</sub> within the relaxation time τ<sub>r</sub>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>𝟏</mn><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">[</mo><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>𝐫</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>+</mo><msub><mi>τ</mi><mi>r</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>𝐫</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>≥</mo><msub><mi>d</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">p</mi></mrow></msub><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">h_i(t)=\mathbf 1\big[\,|\mathbf r_i(t+\tau_r)-\mathbf r_i(t)|\ge d_{\mathrm{hop}}\big]</annotation></semantics></math></p>
+<p>Hopping ions closer than the cutoff are linked, and each connected group is one cluster. With <em>N<sub>n</sub></em> clusters of <em>n</em> ions, the fraction of correlated hops is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">r</mi></mrow></msub><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mrow><mi>n</mi><mo>≥</mo><mn>2</mn></mrow></munder><mi>n</mi><mspace width="0.167em"></mspace><msub><mi>N</mi><mi>n</mi></msub></mrow><mrow><munder><mo>∑</mo><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow></munder><mi>n</mi><mspace width="0.167em"></mspace><msub><mi>N</mi><mi>n</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">f_{\mathrm{corr}}=\frac{\sum_{n\ge2}n\,N_n}{\sum_{n\ge1}n\,N_n}</annotation></semantics></math></p>
+<p>A value near 0 means ions hop alone. A value near 1 means they mostly move in groups.</p>
+<h3 id="switch-12-snapshot-in-vasp-format">Switch 12: Snapshot in VASP format</h3>
+<pre><code>LAMMPS 0 1 1
+0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0</code></pre>
+<p><strong>Needs:</strong> positions.</p>
+<p>Writes one or two chosen frames as VASP <code>POSCAR</code> files. The program waits for two frame numbers, with <code>0</code> for none:</p>
+<pre class="bash"><code>echo &quot;1 500&quot; | mpirun -np 1 /path/to/MDLAB</code></pre>
+<p><strong>Output:</strong> <code>P00001.vasp</code>, <code>P00500.vasp</code>. Use it to view a structure, or as the starting point of a DFT calculation. The cell comes from the LAMMPS box, including its tilts, and atoms are wrapped back into the cell:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐡</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>l</mi><mi>x</mi></msub></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>x</mi><mi>y</mi></mtd><mtd columnalign="center" style="text-align: center"><msub><mi>l</mi><mi>y</mi></msub></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>x</mi><mi>z</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>y</mi><mi>z</mi></mtd><mtd columnalign="center" style="text-align: center"><msub><mi>l</mi><mi>z</mi></msub></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>𝐬</mi><mi>i</mi></msub><mo>=</mo><msup><mi>𝐡</mi><mrow><mo>−</mo><mi>T</mi></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>𝐫</mi><mi>i</mi></msub><mo>−</mo><msub><mi>𝐫</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf h=\begin{pmatrix}l_x&amp;0&amp;0\\xy&amp;l_y&amp;0\\xz&amp;yz&amp;l_z\end{pmatrix},\qquad \mathbf s_i=\mathbf h^{-T}(\mathbf r_i-\mathbf r_{\mathrm{lo}})</annotation></semantics></math></p>
+<h3 id="switch-13-trajectory-smoothing-experimental">Switch 13: Trajectory smoothing (experimental)</h3>
+<pre><code>LAMMPS 0 1 1
+0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0</code></pre>
+<div class="note">
+<strong class="kind">Caution</strong>
+
+<p>Experimental feature.</p>
+</div>
+
+<p><strong>Needs:</strong> positions and velocities, plus <code>INP_DIFFUSIVE</code>, one line with the mobile elements, such as <code>Na</code>.</p>
+<p>Removes fast vibrations so that slow hops and rotations are easier to see. Combine it with another switch, such as the MSD, which then uses the smoothed trajectory.</p>
+<ul>
+<li><strong>Mobile elements</strong> are smoothed with a rolling average over 200 frames.</li>
+<li><strong>All other atoms</strong> keep only motion below 2 meV.</li>
+</ul>
+<p>The rolling average is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>𝐫</mi><mo accent="true">‾</mo></mover><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>w</mi><mo>+</mo><mn>1</mn></mrow></mfrac><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mo>−</mo><mi>w</mi></mrow><mi>w</mi></munderover><msub><mi>𝐫</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>+</mo><mi>k</mi><mspace width="0.167em"></mspace><mi>Δ</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\bar{\mathbf r}_i(t)=\frac{1}{2w+1}\sum_{k=-w}^{w}\mathbf r_i(t+k\,\Delta t)</annotation></semantics></math></p>
+<p>This suppresses motion faster than about 1/[(2w+1)Δt]. Do not use a smoothed trajectory for phonons or S(Q,E), because the vibrations have been removed.</p>
+<h3 id="switch-14-jump-analysis-experimental">Switch 14: Jump analysis (experimental)</h3>
+<pre><code>LAMMPS 0 1 1
+0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0</code></pre>
+<div class="note">
+<strong class="kind">Caution</strong>
+
+<p>Experimental feature.</p>
+</div>
+
+<p><strong>Needs:</strong> positions, <code>INP_JUMP</code> and <code>CENTRE</code>. <code>INP_JUMP</code> needs two lines, and more optional settings can follow:</p>
+<pre><code>2.0 162 Na     site cutoff (Å), number of reference sites, mobile element
+1.0            residence time (ps)</code></pre>
+<p><code>CENTRE</code> lists the reference sites, one on each line, in fractional coordinates of the simulation cell.</p>
+<p><strong>Output:</strong> <code>Li-Cummulative-Hops-Sum-Li</code>, <code>Li-Simultaneous-Jump-Statistics</code>, <code>Li-Waiting-Time-Histogram</code> and others. The names start with <code>Li</code> for every mobile element.</p>
+<p>Counts jumps between reference sites. Each ion is assigned to its nearest site within the cutoff. A change of site counts as a jump only if the ion stays at the new site for at least τ<sub>r</sub>, which removes back-and-forth rattling.</p>
+<p>The output gives the total number of jumps with time and the number of jumps in the same time window. From the jump rate Γ and jump length ℓ:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>J</mi></msub><mo>=</mo><mfrac><mrow><mi>Γ</mi><mspace width="0.167em"></mspace><msup><mo>ℓ</mo><mn>2</mn></msup></mrow><mn>6</mn></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>f</mi><mo>=</mo><mfrac><msub><mi>D</mi><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">D</mi></mrow></msub><msub><mi>D</mi><mi>J</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">D_J=\frac{\Gamma\,\ell^2}{6},\qquad f=\frac{D_{\mathrm{MSD}}}{D_J}</annotation></semantics></math></p>
+<p>If <em>f</em> is near 1, jumps are independent. A value below 1 means many jumps are reversed.</p>
+<h3 id="switch-15-atomic-displacement-tensor">Switch 15: Atomic displacement tensor</h3>
+<pre><code>LAMMPS 0 1 1
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0</code></pre>
+<p><strong>Needs:</strong> positions.</p>
+<p>Gives the anisotropic displacement parameters (ADPs), the size and shape of each atom's thermal motion. Compare them directly with values refined from diffraction data.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐮</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>𝐫</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mo stretchy="false" form="prefix">⟨</mo><msub><mi>𝐫</mi><mi>i</mi></msub><msub><mo stretchy="false" form="postfix">⟩</mo><mi>t</mi></msub><mo>−</mo><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>𝐑</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">m</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mo stretchy="false" form="prefix">⟨</mo><msub><mi>𝐑</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">m</mi></mrow></msub><mo stretchy="false" form="postfix">⟩</mo><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf u_i(t)=\mathbf r_i(t)-\langle\mathbf r_i\rangle_t-[\mathbf R_{\mathrm{cm}}(t)-\langle\mathbf R_{\mathrm{cm}}\rangle]</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>U</mi><mi>i</mi><mrow><mi>k</mi><mi>l</mi></mrow></msubsup><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><msubsup><mi>u</mi><mi>i</mi><mi>k</mi></msubsup><mspace width="0.167em"></mspace><msubsup><mi>u</mi><mi>i</mi><mi>l</mi></msubsup><msub><mo stretchy="false" form="postfix">⟩</mo><mi>t</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>U</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">o</mi></mrow></msub><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>3</mn></mfrac><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">r</mi></mrow><mspace width="0.167em"></mspace><mi>𝐔</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>B</mi><mo>=</mo><mn>8</mn><msup><mi>π</mi><mn>2</mn></msup><msub><mi>U</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">o</mi></mrow></msub></mrow><annotation encoding="application/x-tex">U_i^{kl}=\langle u_i^k\,u_i^l\rangle_t,\qquad U_{\mathrm{iso}}=\tfrac13\mathrm{Tr}\,\mathbf U,\qquad B=8\pi^2U_{\mathrm{iso}}</annotation></semantics></math></p>
+<p>The term in brackets removes any drift of the whole system. The tensor can also be given in the crystal axes used by refinement programs. <strong>Output:</strong> <code>ADP_MATRIX</code>, one tensor (Å²) for each element.</p>
+<p>ADPs are meaningful only for atoms that stay at their sites, not for diffusing ions.</p>
+<h3 id="switch-16-3d-pair-distribution-function">Switch 16: 3D pair distribution function</h3>
+<pre><code>LAMMPS 0 1 1
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0</code></pre>
+<p><strong>Needs:</strong> positions. <strong>Settings:</strong> line 15. <code>401 0.1</code> means 401 grid points along each axis and a bin size of 0.1 Å.</p>
+<p>Extends the pair distribution function to three dimensions. It keeps the direction between atoms as well as the distance, so it shows directional local order that a normal g(r) averages away.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mrow><mi>α</mi><mi>β</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>𝐫</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mi>V</mi><mrow><msub><mi>N</mi><mi>α</mi></msub><msub><mi>N</mi><mi>β</mi></msub><mspace width="0.167em"></mspace><msup><mi>Δ</mi><mn>3</mn></msup></mrow></mfrac><mo minsize="1.8" maxsize="1.8" stretchy="false" form="prefix">⟨</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>α</mi></mrow></munder><munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><mi>β</mi></mrow></munder><mn>𝟏</mn><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">[</mo><msub><mi>𝐫</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∈</mo><mrow><mi mathvariant="normal">v</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">l</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>𝐫</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">]</mo><msub><mo minsize="1.8" maxsize="1.8" stretchy="false" form="postfix">⟩</mo><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">g_{\alpha\beta}(\mathbf r)=\frac{V}{N_\alpha N_\beta\,\Delta^3}\Big\langle\sum_{i\in\alpha}\sum_{j\in\beta}\mathbf 1\big[\mathbf r_{ij}(t)\in\mathrm{voxel}(\mathbf r)\big]\Big\rangle_t</annotation></semantics></math></p>
+<p><strong>Output:</strong> <code>GR3D_X-Y.txt</code> for each pair and <code>GR3D_TOTAL.txt</code>.</p>
+<p>It is related to single-crystal diffuse scattering by a Fourier transform:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">D</mi><mi mathvariant="normal">F</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>𝐫</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>ℱ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>I</mi><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>𝐐</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">\Delta\mathrm{PDF}(\mathbf r)=\mathcal F^{-1}[I_{\mathrm{diff}}(\mathbf Q)]</annotation></semantics></math></p>
+<h3 id="switch-17-diffuse-scattering">Switch 17: Diffuse scattering</h3>
+<pre><code>LAMMPS 0 1 1
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0</code></pre>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Value</th>
+<th style="text-align: left;">Calculation</th>
+<th style="text-align: left;">Output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">Diffuse scattering</td>
+<td style="text-align: left;"><code>Neutron_Pairs.txt</code>, <code>X_Ray_Pairs.txt</code>, <code>Unweighted_Pairs.txt</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">S(Q,E) at every point of the plane</td>
+<td style="text-align: left;"><code>SQE_TOTAL_grid.dat</code>, <code>SQE_grid_energy_axis.dat</code> and others</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Needs:</strong> positions, <code>PPOSCAR</code>, <code>SPOSCAR</code> and <code>HKLPLANE</code>:</p>
+<pre><code>1 1 0  0 0 1  0 0 0      first direction, second direction, offset
+-3 3 0.3333333333        minimum, maximum, step along the first direction
+-4 4 0.3333333333        minimum, maximum, step along the second direction</code></pre>
+<p>The step must fit the supercell: 1/3 for a 3×3×3 supercell.</p>
+<p>Calculates scattering between the Bragg peaks in a plane of reciprocal space, with neutron and X-ray weights, in total and for each pair of elements. It reveals short-range order and correlated motion. Diffuse scattering is the total minus the Bragg part:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>𝐐</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>𝐐</mi><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><msub><mo stretchy="false" form="postfix">⟩</mo><mi>t</mi></msub><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mo stretchy="false" form="prefix">⟨</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>𝐐</mi><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mo stretchy="false" form="postfix">⟩</mo><mi>t</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">I_{\mathrm{diff}}(\mathbf Q)=\langle|F(\mathbf Q,t)|^2\rangle_t-|\langle F(\mathbf Q,t)\rangle_t|^2</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>α</mi><mi>β</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>𝐐</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi></mrow><mspace width="0.167em"></mspace><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">⟨</mo><mi>δ</mi><msubsup><mi>F</mi><mi>α</mi><mo>*</mo></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>𝐐</mi><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>δ</mi><msub><mi>F</mi><mi>β</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>𝐐</mi><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">⟩</mo><mi>t</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><munder><mo>∑</mo><mrow><mi>α</mi><mi>β</mi></mrow></munder><msub><mi>I</mi><mrow><mi>α</mi><mi>β</mi></mrow></msub><mo>=</mo><msub><mi>I</mi><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow></msub></mrow><annotation encoding="application/x-tex">I_{\alpha\beta}(\mathbf Q)=\mathrm{Re}\,\big\langle\delta F_\alpha^*(\mathbf Q,t)\,\delta F_\beta(\mathbf Q,t)\big\rangle_t,\qquad\sum_{\alpha\beta}I_{\alpha\beta}=I_{\mathrm{diff}}</annotation></semantics></math></p>
+<h3 id="switch-18-triplet-area">Switch 18: Triplet area</h3>
+<pre><code>LAMMPS 0 1 1
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1</code></pre>
+<p><strong>Needs:</strong> positions and <code>INP_TRIPLETS</code>. The first line is the number of triplets, followed by three atom numbers on each line. <strong>Output:</strong> <code>TRIPLET_AREA</code>.</p>
+<p>Calculates the distribution of the area of the triangle formed by three atoms. In ionic conductors, this triangle is often the bottleneck that an ion passes through, so a larger or more strongly fluctuating area makes hopping easier.</p>
+<hr />
+<h2 id="citation">Citation</h2>
+<p>M. K. Gupta, <em>Computer Physics Communications</em> <strong>320</strong>, 109982 (2026). <a href="https://doi.org/10.1016/j.cpc.2025.109982">doi:10.1016/j.cpc.2025.109982</a></p>
+<p>Questions: <a href="mailto:mayankaditya@gmail.com"><span>mayankaditya@gmail.com</span></a></p>
+</main>
+<footer><div class="wrap">MDLAB is written by M. K. Gupta, Solid State Physics Division, Bhabha Atomic Research Centre, Mumbai.
+Contact: <a href="mailto:mayankaditya@gmail.com">mayankaditya@gmail.com</a></div></footer>
+</body>
+</html>

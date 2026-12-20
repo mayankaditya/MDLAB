@@ -5,7 +5,7 @@
 This guide explains all 18 features of the new MDLAB version (December 2026): what each one calculates, how to switch it on, the method behind it and what it writes.
 
 > [!IMPORTANT]
-> This guide describes the **new version**. The [user manual](USER_MANUAL.md) and [`Examples`](../Examples) describe the earlier program, which has ten switches. [Section 4](#4-differences-from-the-earlier-version) lists the differences.
+> This guide describes the **new version**. The [user manual](USER_MANUAL.md) and [`Examples/Old_Version`](../Examples/Old_Version) describe the earlier program, which has ten switches. [Section 4](#4-differences-from-the-earlier-version) lists the differences.
 >
 > Ready-to-run inputs for every feature are in [`Examples`](../Examples).
 
@@ -41,7 +41,7 @@ MDLAB is one Fortran source file. It needs FFTW3 and LAPACK, and runs in paralle
 
 ```bash
 source /opt/intel/oneapi/setvars.sh
-mpiifx -O3 -qopenmp -I${MKLROOT}/include/fftw MDLAB_Nov2026.F90 -o MDLAB -qmkl
+mpiifx -O3 -qopenmp -I${MKLROOT}/include/fftw MDLAB_Dec2026.F90 -o MDLAB -qmkl
 ```
 
 MKL supplies both FFTW3 and LAPACK. With an older Intel MPI, use `mpiifort` and the same options.
@@ -51,7 +51,7 @@ MKL supplies both FFTW3 and LAPACK. With an older Intel MPI, use `mpiifort` and 
 ```bash
 sudo apt install gfortran openmpi-bin libopenmpi-dev libfftw3-dev liblapack-dev libblas-dev
 mpif90 -O3 -fopenmp -ffree-line-length-none -fallow-argument-mismatch \
-       MDLAB_Nov2026.F90 -o MDLAB -lfftw3 -llapack -lblas
+       MDLAB_Dec2026.F90 -o MDLAB -lfftw3 -llapack -lblas
 ```
 
 **Run**

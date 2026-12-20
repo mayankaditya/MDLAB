@@ -1,3 +1,5 @@
+# MDLAB: molecular dynamics post-processing for neutron scattering
+
 <p align="center">
   <img src="docs/images/banner.png" alt="MDLAB: from molecular dynamics trajectories to neutron and X-ray observables" width="100%">
 </p>
@@ -18,7 +20,9 @@
   <a href="#citation"><b>Cite</b></a>
 </p>
 
-MDLAB computes what a scattering experiment measures, directly from a molecular dynamics trajectory: S(Q,E), QENS spectra, neutron-weighted phonon density of states and diffraction patterns. It also calculates diffusion, structural and lattice-dynamics properties from the same run.
+**MDLAB** (Molecular Dynamics Post-Processing Suite) computes what a neutron or X-ray scattering experiment measures, directly from a molecular dynamics (MD) trajectory: the dynamic structure factor S(Q,E) for inelastic neutron scattering (INS), quasielastic neutron scattering (QENS) spectra, the neutron-weighted phonon density of states and diffraction patterns. It also calculates diffusion, phonon linewidths and structure from the same run.
+
+It is written in Fortran and reads trajectories from LAMMPS, VASP, GPUMD and DL-POLY.
 
 <p align="center">
   <img src="docs/images/workflow.png" alt="Workflow: a trajectory from LAMMPS, VASP, DL-POLY or GPUMD is read by MDLAB, which writes scattering, transport, lattice dynamics and structure results as text files" width="100%">

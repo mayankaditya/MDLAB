@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MDLAB: molecular dynamics post-processing for neutron scattering</title>
+<meta name="description" content="MDLAB calculates neutron and X-ray scattering (S(Q,E), INS, QENS, diffraction), phonon, diffusion and structural properties from LAMMPS, VASP, GPUMD and DL-POLY trajectories.">
+<link rel="canonical" href="https://mayankaditya.github.io/MDLAB/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MDLAB: molecular dynamics post-processing for neutron scattering">
+<meta property="og:description" content="MDLAB calculates neutron and X-ray scattering (S(Q,E), INS, QENS, diffraction), phonon, diffusion and structural properties from LAMMPS, VASP, GPUMD and DL-POLY trajectories.">
+<meta property="og:url" content="https://mayankaditya.github.io/MDLAB/">
+<meta property="og:image" content="https://mayankaditya.github.io/MDLAB/images/banner.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "MDLAB", "alternateName": "Molecular Dynamics Post-Processing Suite", "description": "MDLAB calculates neutron and X-ray scattering (S(Q,E), INS, QENS, diffraction), phonon, diffusion and structural properties from LAMMPS, VASP, GPUMD and DL-POLY trajectories.", "url": "https://mayankaditya.github.io/MDLAB/", "codeRepository": "https://github.com/mayankaditya/MDLAB", "programmingLanguage": "Fortran", "runtimePlatform": "Linux x86-64", "author": {"@type": "Person", "name": "M. K. Gupta", "affiliation": {"@type": "Organization", "name": "Bhabha Atomic Research Centre"}}, "citation": "https://doi.org/10.1016/j.cpc.2025.109982"}</script>
+</head>
+<body>
+<header class="top"><nav class="wrap" aria-label="Main">
+<a class="name" href="./">MDLAB</a>
+<a href="guide.html">Feature guide</a>
+<a href="manual.html">User manual</a>
+<a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples">Examples</a>
+<a href="https://github.com/mayankaditya/MDLAB">GitHub</a>
+</nav></header>
+<div class="hero"><div class="wrap">
+<h1>MDLAB: molecular dynamics <span class="nb">post-processing</span> for neutron scattering</h1>
+<p>Calculate what a scattering experiment measures, directly from your LAMMPS, VASP, GPUMD or DL-POLY trajectory.</p>
+<a class="btn" href="https://github.com/mayankaditya/MDLAB">Open on GitHub</a><a class="btn alt" href="guide.html">Read the feature guide</a>
+</div></div>
+<main class="wrap">
+<h2>What MDLAB calculates</h2>
+<p>One trajectory and one text file, <code>INP_MDLAB</code>, give you spectra to compare with inelastic (INS) and quasielastic (QENS) neutron scattering, together with the phonon, diffusion and structural properties behind them.</p>
+<div class="cols">
+<div><h3>Neutron and X-ray scattering</h3><ul>
+<li><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/05_2_SQE">Single-crystal S(Q,E)</a></li>
+<li><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/05_4_SQE_Powder">Powder-averaged S(|Q|,E)</a></li>
+<li><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/05_1_QENS">QENS spectra</a></li>
+<li><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/03_Diffraction">Diffraction</a></li>
+<li><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/17_1_Diffuse">Diffuse scattering</a></li>
+</ul></div>
+<div><h3>Lattice dynamics</h3><ul>
+<li><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/01_DOS">Phonon density of states</a></li>
+<li><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/05_3_SED">Spectral energy density</a></li>
+<li><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/10_1_Linewidth">Phonon linewidths and lifetimes</a></li>
+<li><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/05_5_TA_LA">Transverse and longitudinal modes</a></li>
+<li><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/15_ADP">Atomic displacement tensors</a></li>
+</ul></div>
+<div><h3>Diffusion and structure</h3><ul>
+<li><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/06_MSD">Mean squared displacement</a></li>
+<li><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/07_Van_Hove">Van Hove functions</a></li>
+<li><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/04_PDF">Pair distribution function</a>, <a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/16_3D_PDF">also in 3D</a></li>
+<li><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/08_Probability">Atomic probability density</a></li>
+<li><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/02_Bond_Angle">Bond-angle distribution</a></li>
+</ul></div>
+</div>
+<p>Each link opens a ready-to-run example.</p>
+<h2>Results from the included examples</h2>
+<figure><img src="images/gallery.png" width="1820" height="1066" loading="lazy" alt="Six MDLAB results: single-crystal S(Q,E) of SnTe, spectral energy density of LiAlSiO4, and the neutron-weighted phonon density of states, mean squared displacement, pair distribution function and diffraction pattern of Na3PS4">
+<figcaption>S(Q,E) of SnTe, spectral energy density of LiAlSiO<sub>4</sub>, and four properties of the sodium-ion conductor Na<sub>3</sub>PS<sub>4</sub>.</figcaption></figure>
+<h2>Supported MD codes</h2>
+<div class="scroll"><table><thead><tr><th>MD code</th><th>Trajectory file</th></tr></thead><tbody>
+<tr><td>LAMMPS</td><td><code>trajectory.lammpstrj</code>, <code>velocity.lammpstrj</code></td></tr>
+<tr><td>VASP</td><td><code>XDATCAR</code></td></tr>
+<tr><td>GPUMD</td><td><code>dump.xyz</code> (<code>movie.xyz</code> in the earlier version)</td></tr>
+<tr><td>DL-POLY</td><td><code>HISTORY</code></td></tr>
+</tbody></table></div>
+<p>The <a href="guide.html#2-trajectory-formats">trajectory format guide</a> shows the layout of each file.</p>
+<h2>Get MDLAB</h2>
+<p><strong>New version (December 2026), 18 features:</strong> write to <a href="mailto:mayankaditya@gmail.com">mayankaditya@gmail.com</a>. The <a href="guide.html">feature guide</a> and the <a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples">examples</a> are for this version.</p>
+<p><strong>Earlier version, ten features:</strong> use the <a href="https://docs.google.com/forms/d/e/1FAIpQLSdQ9PEDaxh9RVDJntfDnVJAgQlXTHk-4S4v3yLeuI0wZV8YVg/viewform?usp=dialog">download form</a> and follow the <a href="manual.html">user manual</a>.</p>
+<h2>Cite MDLAB</h2>
+<p>M. K. Gupta, <cite>A molecular dynamics postprocessing tool for analyzing the structure and dynamics of materials</cite>, Computer Physics Communications <strong>320</strong>, 109982 (2026). <a href="https://doi.org/10.1016/j.cpc.2025.109982">doi:10.1016/j.cpc.2025.109982</a></p>
+<pre><code>@article{Gupta2026MDLAB,
+  author  = {Gupta, M. K.},
+  title   = {A molecular dynamics postprocessing tool for analyzing the structure and dynamics of materials},
+  journal = {Computer Physics Communications},
+  volume  = {320},
+  pages   = {109982},
+  year    = {2026},
+  doi     = {10.1016/j.cpc.2025.109982}
+}</code></pre>
+</main>
+<footer><div class="wrap">MDLAB is written by M. K. Gupta, Solid State Physics Division, Bhabha Atomic Research Centre, Mumbai.
+Contact: <a href="mailto:mayankaditya@gmail.com">mayankaditya@gmail.com</a></div></footer>
+</body>
+</html>
