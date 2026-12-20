@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Build the MDLAB website pages from the Markdown documents.
 
-Run after editing USER_MANUAL.md or FEATURE_GUIDE.md (needs pandoc):
+GitHub runs this by itself after an edit (.github/workflows/website.yml).
+To run it by hand (needs pandoc):
     python3 docs/build_site.py
 Writes index.html, manual.html, guide.html and sitemap.xml in docs/.
 """
@@ -19,6 +20,7 @@ MAIL = "mayankaditya@gmail.com"
 def page(name, title, desc, body, extra=""):
     url = SITE + ("" if name == "index.html" else name)
     html = f"""<!DOCTYPE html>
+<!-- Made by build_site.py. Edit the Markdown files or that script, not this page. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
