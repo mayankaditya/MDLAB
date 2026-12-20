@@ -34,4 +34,4 @@ The `reference` folder holds the expected result.
 
 Keep switch 6 (MSD) on together with switch 5. Without it, the run stops with an error or writes only zeros.
 
-Details: [user manual, section 5.5](../../../docs/USER_MANUAL.md#55-sqe-qens-and-sed).
+Details: [user manual, section 5.5](../USER_MANUAL.md#55-sqe-qens-and-sed).

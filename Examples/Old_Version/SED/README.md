@@ -31,4 +31,4 @@ To plot the included result, run only `python plot.py`.
 | :--- | :--- |
 | `SEDTOTAL` | Energy (meV), Li, O, Al, Si, total. One block for each of the 26 Q points |
 
-Details: [user manual, section 5.5](../../../docs/USER_MANUAL.md#55-sqe-qens-and-sed).
+Details: [user manual, section 5.5](../USER_MANUAL.md#55-sqe-qens-and-sed).

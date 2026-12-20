@@ -31,4 +31,4 @@ This calculation is long, because each \|Q\| range contains many Q points. Use a
 | :--- | :--- |
 | `SQEMAP` | Energy (meV), total, coherent, incoherent. One block for each \|Q\| range of 0.2 Å⁻¹ |
 
-Details: [user manual, section 5.5](../../../docs/USER_MANUAL.md#55-sqe-qens-and-sed).
+Details: [user manual, section 5.5](../USER_MANUAL.md#55-sqe-qens-and-sed).

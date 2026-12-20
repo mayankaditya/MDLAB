@@ -34,4 +34,4 @@ The `reference` folder holds the expected spectra for 1.0–1.2 Å⁻¹.
 
 Each number covers a \|Q\| range of 0.2 Å⁻¹, starting from 0.2 Å⁻¹. This 20 ps trajectory gives an energy step of 0.2 meV. Use a much longer trajectory to resolve real quasi-elastic broadening.
 
-Details: [user manual, section 5.5](../../../docs/USER_MANUAL.md#55-sqe-qens-and-sed).
+Details: [user manual, section 5.5](../USER_MANUAL.md#55-sqe-qens-and-sed).

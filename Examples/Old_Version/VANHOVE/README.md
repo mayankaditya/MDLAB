@@ -34,4 +34,4 @@ The `reference` folder holds the expected distinct part for Na–Na.
 > [!WARNING]
 > The self part is unreliable in this program version and can change from run to run. Use only the distinct part.
 
-Details: [user manual, section 5.7](../../../docs/USER_MANUAL.md#57-van-hove-functions).
+Details: [user manual, section 5.7](../USER_MANUAL.md#57-van-hove-functions).

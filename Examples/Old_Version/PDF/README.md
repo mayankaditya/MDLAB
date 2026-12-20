@@ -30,4 +30,4 @@ python plot.py
 
 The `reference` folder holds the expected result.
 
-Details: [user manual, section 5.4](../../../docs/USER_MANUAL.md#54-pair-distribution).
+Details: [user manual, section 5.4](../USER_MANUAL.md#54-pair-distribution).

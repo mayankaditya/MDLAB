@@ -1,8 +1,8 @@
-# Examples for the earlier version
+# Archived examples
 
-These inputs are for the earlier MDLAB program, with ten switches. For the new version, use the [main examples](..).
+These are archived inputs with ten switches on line 2. They do not run with the current MDLAB. Please use the [main examples](..).
 
-Each folder has an `INP_MDLAB` and a README. New to MDLAB? Start with [`DOS`](DOS).
+Each folder has an `INP_MDLAB` and a README. They are explained in the [archived manual](USER_MANUAL.md).
 
 ## Ready to run
 
@@ -40,6 +40,6 @@ The full trajectories are too large for GitHub. These folders show the inputs an
 
 ## Using VASP, DL-POLY or GPUMD
 
-All examples use LAMMPS. For another code, change the first word of `INP_MDLAB` to `VASP`, `DLPOLY` or `GPUMD` and use the matching [trajectory file name](../../docs/USER_MANUAL.md#2-preparing-the-trajectory). The other lines stay the same.
+All examples use LAMMPS. For another code, change the first word of `INP_MDLAB` to `VASP`, `DLPOLY` or `GPUMD` and use the matching [trajectory file name](USER_MANUAL.md#2-preparing-the-trajectory). The other lines stay the same.
 
 The ready-to-run folders use symbolic links to the trajectory. If you copy a folder elsewhere, use `cp -rL` so that the trajectory is copied too.

@@ -5,11 +5,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MDLAB user manual: installation, input file and troubleshooting</title>
-<meta name="description" content="User manual for the ten-switch version of MDLAB: installation, trajectory files, the INP_MDLAB input file, each calculation and troubleshooting.">
+<meta name="description" content="User manual for MDLAB: installation, trajectory files, the INP_MDLAB input file, choosing a calculation, plotting and troubleshooting.">
 <link rel="canonical" href="https://mayankaditya.github.io/MDLAB/manual.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="MDLAB user manual: installation, input file and troubleshooting">
-<meta property="og:description" content="User manual for the ten-switch version of MDLAB: installation, trajectory files, the INP_MDLAB input file, each calculation and troubleshooting.">
+<meta property="og:description" content="User manual for MDLAB: installation, trajectory files, the INP_MDLAB input file, choosing a calculation, plotting and troubleshooting.">
 <meta property="og:url" content="https://mayankaditya.github.io/MDLAB/manual.html">
 <meta property="og:image" content="https://mayankaditya.github.io/MDLAB/images/banner.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -26,52 +26,45 @@
 </nav></header>
 <main class="wrap doc">
 <h1 id="mdlab-user-manual">MDLAB User Manual</h1>
-<blockquote>
-<p>This manual is for the program with ten switches. For the new version with 18 features, read the <a href="guide.html">feature guide</a>.</p>
-</blockquote>
+<p>How to install MDLAB, prepare a calculation, run it and solve problems. The <a href="guide.html">feature guide</a> explains the method, equations and output of each feature.</p>
 <h2 id="contents">Contents</h2>
 <ol type="1">
 <li><a href="#1-installation">Installation</a></li>
-<li><a href="#2-preparing-the-trajectory">Preparing the trajectory</a></li>
-<li><a href="#3-running-mdlab">Running MDLAB</a></li>
+<li><a href="#2-first-run">First run</a></li>
+<li><a href="#3-preparing-your-own-trajectory">Preparing your own trajectory</a></li>
 <li><a href="#4-the-input-file-inp_mdlab">The input file, INP_MDLAB</a></li>
-<li><a href="#5-calculations">Calculations</a>
-<ul>
-<li><a href="#51-phonon-density-of-states">Phonon density of states</a> · <a href="#52-bond-angles">Bond angles</a> · <a href="#53-diffraction">Diffraction</a> · <a href="#54-pair-distribution">Pair distribution</a> · <a href="#55-sqe-qens-and-sed">S(Q,E), QENS and SED</a> · <a href="#56-mean-squared-displacement">Mean squared displacement</a> · <a href="#57-van-hove-functions">Van Hove functions</a> · <a href="#58-probability-maps">Probability maps</a> · <a href="#59-polyhedral-volumes">Polyhedral volumes</a> · <a href="#510-phonon-linewidths">Phonon linewidths</a></li>
-</ul></li>
-<li><a href="#6-choosing-the-simulation-length-and-time-step">Choosing the simulation length and time step</a></li>
-<li><a href="#7-troubleshooting">Troubleshooting</a></li>
-<li><a href="#8-output-file-reference">Output file reference</a></li>
+<li><a href="#5-choosing-a-calculation">Choosing a calculation</a></li>
+<li><a href="#6-structure-and-q-path-files">Structure and Q-path files</a></li>
+<li><a href="#7-choosing-the-simulation-length-and-time-step">Choosing the simulation length and time step</a></li>
+<li><a href="#8-plotting-the-results">Plotting the results</a></li>
+<li><a href="#9-troubleshooting">Troubleshooting</a></li>
+<li><a href="#10-output-file-reference">Output file reference</a></li>
 </ol>
 <hr />
 <h2 id="1-installation">1. Installation</h2>
-<p>MDLAB is one executable. It runs on 64-bit Linux and needs the Intel MKL, Fortran and OpenMP runtime libraries.</p>
-<p><strong>Step 1.</strong> Get MDLAB through the <a href="https://docs.google.com/forms/d/e/1FAIpQLSdQ9PEDaxh9RVDJntfDnVJAgQlXTHk-4S4v3yLeuI0wZV8YVg/viewform?usp=dialog">download form</a> and make it executable:</p>
+<p>MDLAB runs on 64-bit Linux, in parallel with MPI and OpenMP. To get it, write to <a href="mailto:mayankaditya@gmail.com"><span>mayankaditya@gmail.com</span></a>.</p>
+<p>If you received an executable, allow it to run:</p>
 <pre class="bash"><code>chmod +x MDLAB</code></pre>
-<p><strong>Step 2.</strong> Provide the Intel libraries in one of two ways.</p>
-<p><em>Option A: Python packages (no administrator rights needed)</em></p>
-<pre class="bash"><code>python3 -m venv mdlab-env
-source mdlab-env/bin/activate
-pip install &quot;mkl==2024.2.2&quot; &quot;intel-fortran-rt==2024.2.1&quot;
-export LD_LIBRARY_PATH=$VIRTUAL_ENV/lib:$LD_LIBRARY_PATH</code></pre>
-<p><em>Option B: Intel oneAPI on a workstation or cluster</em></p>
-<pre class="bash"><code>source /opt/intel/oneapi/setvars.sh     # or: module load &lt;your Intel module&gt;</code></pre>
-<div class="note">
-<strong class="kind">Important</strong>
-
-<p>MDLAB needs MKL libraries ending in <code>.so.2</code>, such as <code>libmkl_core.so.2</code>. MKL 2026 provides <code>.so.3</code> files, which do not work.</p>
-</div>
-
-<p><strong>Step 3.</strong> Check that every library is found. This command should print nothing:</p>
+<p>If you received the source file, compile it with an MPI Fortran compiler, FFTW3 and LAPACK. The commands for the Intel and GNU compilers are in the <a href="guide.html#1-compile-and-run">feature guide</a>.</p>
+<p>Check that every library is found. This command should print nothing:</p>
 <pre class="bash"><code>ldd MDLAB | grep &quot;not found&quot;</code></pre>
-<h2 id="2-preparing-the-trajectory">2. Preparing the trajectory</h2>
+<h2 id="2-first-run">2. First run</h2>
+<p>This calculates the phonon density of states of Na<sub>3</sub>PS<sub>4</sub> from the trajectory in this repository. It takes a few seconds.</p>
+<pre class="bash"><code>git clone https://github.com/mayankaditya/MDLAB.git
+cd MDLAB/Examples/01_DOS
+export OMP_NUM_THREADS=4
+export OMP_STACKSIZE=512M
+ulimit -s unlimited
+mpirun -np 1 /path/to/MDLAB | tee mdlab.log</code></pre>
+<p>The run is complete when MDLAB prints <code>End of Code!</code>. Compare your <code>NWDOS</code> with the file in the <code>reference</code> folder. There is an <a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples">example like this for every feature</a>.</p>
+<h2 id="3-preparing-your-own-trajectory">3. Preparing your own trajectory</h2>
 <p>Put the trajectory in your working directory under the exact name below.</p>
 <div class="scroll"><table>
 <thead>
 <tr class="header">
 <th style="text-align: left;">MD code</th>
 <th style="text-align: left;">Trajectory file</th>
-<th style="text-align: left;">Velocity file</th>
+<th style="text-align: left;">Velocities</th>
 <th style="text-align: left;">Keyword</th>
 </tr>
 </thead>
@@ -85,71 +78,49 @@ export LD_LIBRARY_PATH=$VIRTUAL_ENV/lib:$LD_LIBRARY_PATH</code></pre>
 <tr class="even">
 <td style="text-align: left;">VASP</td>
 <td style="text-align: left;"><code>XDATCAR</code></td>
-<td style="text-align: left;">–</td>
+<td style="text-align: left;">Calculated by MDLAB</td>
 <td style="text-align: left;"><code>VASP</code></td>
 </tr>
 <tr class="odd">
+<td style="text-align: left;">GPUMD</td>
+<td style="text-align: left;"><code>dump.xyz</code></td>
+<td style="text-align: left;">In the same file</td>
+<td style="text-align: left;"><code>GPUMD</code></td>
+</tr>
+<tr class="even">
 <td style="text-align: left;">DL-POLY</td>
 <td style="text-align: left;"><code>HISTORY</code></td>
 <td style="text-align: left;">–</td>
 <td style="text-align: left;"><code>DLPOLY</code></td>
 </tr>
-<tr class="even">
-<td style="text-align: left;">GPUMD</td>
-<td style="text-align: left;"><code>movie.xyz</code></td>
-<td style="text-align: left;"><code>velocity.out</code></td>
-<td style="text-align: left;"><code>GPUMD</code></td>
-</tr>
 </tbody>
 </table></div>
-<p><strong>LAMMPS dump commands.</strong> Write unwrapped coordinates and sort by atom ID:</p>
-<pre><code>dump         1 all custom 10 trajectory.lammpstrj id type xu yu zu
-dump         2 all custom 10 velocity.lammpstrj   id type vx vy vz
-dump_modify  1 sort id
-dump_modify  2 sort id</code></pre>
-<p>With a 0.001 ps timestep, writing every 10 steps gives a frame spacing of 0.01 ps. That is the value for line 6 of <code>INP_MDLAB</code>.</p>
-<div class="note">
-<strong class="kind">Note</strong>
-
+<p>The layout of each file, and the LAMMPS commands that write it, are in the <a href="guide.html#2-trajectory-formats">trajectory format guide</a>.</p>
 <ul>
-<li>Use a constant-volume (NVT) run. MDLAB's LAMMPS and GPUMD readers are labelled "NVT only".</li>
-<li>The order of elements in <code>INP_MDLAB</code> must match the order of atoms in the trajectory.</li>
-<li>If no velocity file is available, set the second entry of line 1 to <code>0</code>. MDLAB then calculates velocities from the positions.</li>
+<li>Use a constant-volume run.</li>
+<li>Write unwrapped coordinates if you can.</li>
+<li>Keep the atoms in the same order in every frame. For LAMMPS, use <code>dump_modify ... sort id</code>.</li>
+<li>List the elements in <code>INP_MDLAB</code> in the same order as the atoms in the trajectory.</li>
+<li>If you have no velocities, set the second value of line 1 to <code>0</code>. MDLAB calculates them from the positions.</li>
 </ul>
-</div>
-
-<h2 id="3-running-mdlab">3. Running MDLAB</h2>
-<p>A working directory contains at least the trajectory and <code>INP_MDLAB</code>. Then:</p>
-<pre class="bash"><code>export OMP_NUM_THREADS=8        # number of CPU threads
-export OMP_STACKSIZE=1G         # memory per thread, needed for powder S(Q,E)
-ulimit -s unlimited
-/path/to/MDLAB | tee mdlab.log</code></pre>
-<p>MDLAB prints an example input, then your settings and its progress. A successful run ends with <code>End of Code!</code>.</p>
-<p>Use a separate directory for each calculation, because MDLAB overwrites earlier results with the same file names.</p>
+<p>Use a separate directory for each calculation, because MDLAB overwrites results with the same file names.</p>
 <h2 id="4-the-input-file-inp_mdlab">4. The input file, INP_MDLAB</h2>
 <p>MDLAB reads this file line by line, so keep every line and its order. Text after <code>!</code> is a comment.</p>
-<div class="note">
-<strong class="kind">Important</strong>
-
-<p>Line 1 needs all four values. If one is missing, MDLAB prints <code>Error in Line 1</code> and can read the following lines incorrectly.</p>
-</div>
-
-<p>This is the <a href="https://github.com/mayankaditya/MDLAB/blob/main/test/example01/INP_MDLAB">working example for Na<sub>3</sub>PS<sub>4</sub></a>:</p>
-<pre><code>LAMMPS 1 1 1            ! MD code, velocity file available (1/0), NMOL, neutron weighting (1/0)
-1 0 0 0 0 0 0 0 0 0     ! DOS,ANGLE,DIFFRACTION,PDF,SQE,MSD,VAN-Hove,PROBABILITY,POLYVOL,LINEWIDTH
-3                       ! Number of elements
-Na P S                  ! Element names
-162 54 216              ! Number of atoms of each element
-1 1000 0.02 500 5       ! First frame, last frame, frame spacing (ps), time origins, interval for diffraction/PDF
-1.0 3.0 2 S P S S Na S  ! Min and max bond length, number of angles, atom triplets
-10 10 10                ! Maximum H K L for diffraction
-1.0 0                   ! DOS broadening: fixed (meV) and % of energy
-200 200                 ! Van Hove: origins, interval
-3 0 0                   ! Supercell matrix, row 1
-0 3 0                   ! Supercell matrix, row 2
-0 0 3                   ! Supercell matrix, row 3
-205 0.1                 ! Grid size, resolution (Angstrom)
-300                     ! Simulation temperature (K)</code></pre>
+<pre><code>LAMMPS 1 1 1                            ! MD code, velocity file (1/0), NMOL, neutron weighting (1/0)
+1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0     ! 18 switches
+3                                       ! number of elements
+Na P S                                  ! element names
+162 54 216                              ! number of atoms of each element
+1 32768 0.01 16493 10                   ! first frame, last frame, time step (ps), time origins, stride
+1.0 3.0 2 S P S S Na S                  ! bond length min and max, number of angles, atom triplets
+10 10 10                                ! maximum H K L for diffraction
+1.0 0                                   ! DOS broadening: fixed (meV), % of energy
+2000 2000                               ! Van Hove: time origins, interval
+4 0 0                                   ! supercell matrix, row 1
+0 4 0                                   ! supercell matrix, row 2
+0 0 2                                   ! supercell matrix, row 3
+300                                     ! simulation temperature (K)
+401 0.1                                 ! 3D PDF: grid points along each axis, bin size (Å)</code></pre>
 <div class="scroll"><table>
 <thead>
 <tr class="header">
@@ -166,7 +137,7 @@ Na P S                  ! Element names
 </tr>
 <tr class="even">
 <td style="text-align: center;">2</td>
-<td style="text-align: left;">Ten calculation switches</td>
+<td style="text-align: left;">Calculation switches, see <a href="#5-choosing-a-calculation">section 5</a></td>
 <td style="text-align: left;">All</td>
 </tr>
 <tr class="odd">
@@ -186,12 +157,12 @@ Na P S                  ! Element names
 </tr>
 <tr class="even">
 <td style="text-align: center;">6</td>
-<td style="text-align: left;">First frame, last frame, time between frames in ps, number of time origins, frame interval for diffraction and PDF</td>
+<td style="text-align: left;">First frame, last frame, time between frames (ps), number of time origins, stride</td>
 <td style="text-align: left;">All</td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">7</td>
-<td style="text-align: left;">Minimum and maximum bond length in Å, number of angle types, then three elements per angle with the central atom in the middle</td>
+<td style="text-align: left;">Minimum and maximum bond length (Å), number of angles, then three elements for each angle with the central atom in the middle</td>
 <td style="text-align: left;">Bond angles</td>
 </tr>
 <tr class="even">
@@ -201,262 +172,209 @@ Na P S                  ! Element names
 </tr>
 <tr class="odd">
 <td style="text-align: center;">9</td>
-<td style="text-align: left;">Broadening: a fixed width, and a percentage of the energy</td>
-<td style="text-align: left;">Density of states</td>
+<td style="text-align: left;">Broadening: a fixed width (meV), and a percentage of the energy</td>
+<td style="text-align: left;">Density of states, linewidths</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">10</td>
-<td style="text-align: left;">Number of time origins, and interval in frames between output times</td>
-<td style="text-align: left;">Van Hove</td>
+<td style="text-align: left;">Number of time origins, and interval in frames</td>
+<td style="text-align: left;">Van Hove functions</td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">11–13</td>
 <td style="text-align: left;">3×3 matrix that builds the simulation cell from the unit cell</td>
-<td style="text-align: left;">S(Q,E), SED, probability maps</td>
+<td style="text-align: left;">S(Q,E), SED, linewidths, probability maps</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">14</td>
-<td style="text-align: left;">Number of grid points and grid resolution in Å; <code>205 0.1</code> in all examples</td>
-<td style="text-align: left;">Reserved for 3D maps</td>
+<td style="text-align: left;">Simulation temperature (K)</td>
+<td style="text-align: left;">Thermal properties</td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">15</td>
-<td style="text-align: left;">Simulation temperature in K</td>
-<td style="text-align: left;">Thermal properties</td>
+<td style="text-align: left;">Grid points along each axis, and bin size (Å)</td>
+<td style="text-align: left;">3D PDF</td>
 </tr>
 </tbody>
 </table></div>
-<div class="note">
-<strong class="kind">Note</strong>
-
-<p>Older files in <code>test</code>, named <code>INP_DEVEL</code> or <code>INP_MD2024</code>, use a shorter layout. For new work, start from a file in <a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/Old_Version"><code>Examples/Old_Version</code></a>.</p>
-</div>
-
-<p><strong>The ten switches on line 2.</strong> Use <code>0</code> for off. Switch on one calculation at a time while you are learning.</p>
+<p>Line 6 is explained in more detail in the <a href="guide.html#3-the-input-file">feature guide</a>.</p>
+<h2 id="5-choosing-a-calculation">5. Choosing a calculation</h2>
+<p>Each position on line 2 is one calculation. Use <code>0</code> for off. Switch on one at a time while you are learning.</p>
 <div class="scroll"><table>
 <thead>
 <tr class="header">
 <th style="text-align: center;">Position</th>
 <th style="text-align: left;">Calculation</th>
 <th style="text-align: center;">Value</th>
-<th style="text-align: center;">Section</th>
+<th style="text-align: left;">Extra files</th>
+<th style="text-align: left;">Example</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: center;">1</td>
-<td style="text-align: left;">Phonon density of states, VACF, diffusion coefficient</td>
+<td style="text-align: left;"><a href="guide.html#switch-1-phonon-density-of-states">Phonon density of states</a></td>
 <td style="text-align: center;">1</td>
-<td style="text-align: center;"><a href="#51-phonon-density-of-states">5.1</a></td>
+<td style="text-align: left;">–</td>
+<td style="text-align: left;"><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/01_DOS"><code>01_DOS</code></a></td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">2</td>
-<td style="text-align: left;">Bond angles</td>
+<td style="text-align: left;"><a href="guide.html#switch-2-bond-angle-distribution">Bond angles</a></td>
 <td style="text-align: center;">1</td>
-<td style="text-align: center;"><a href="#52-bond-angles">5.2</a></td>
+<td style="text-align: left;">–</td>
+<td style="text-align: left;"><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/02_Bond_Angle"><code>02_Bond_Angle</code></a></td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">3</td>
-<td style="text-align: left;">Diffraction</td>
+<td style="text-align: left;"><a href="guide.html#switch-3-diffraction">Diffraction</a></td>
 <td style="text-align: center;">1</td>
-<td style="text-align: center;"><a href="#53-diffraction">5.3</a></td>
+<td style="text-align: left;">–</td>
+<td style="text-align: left;"><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/03_Diffraction"><code>03_Diffraction</code></a></td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">4</td>
-<td style="text-align: left;">Pair distribution</td>
+<td style="text-align: left;"><a href="guide.html#switch-4-pair-distribution-function">Pair distribution function</a></td>
 <td style="text-align: center;">1</td>
-<td style="text-align: center;"><a href="#54-pair-distribution">5.4</a></td>
+<td style="text-align: left;">–</td>
+<td style="text-align: left;"><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/04_PDF"><code>04_PDF</code></a></td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">5</td>
-<td style="text-align: left;">S(Q,E), QENS or SED</td>
-<td style="text-align: center;">1–6</td>
-<td style="text-align: center;"><a href="#55-sqe-qens-and-sed">5.5</a></td>
+<td style="text-align: left;"><a href="guide.html#value-1-powder-qens">Powder QENS</a></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">Structure</td>
+<td style="text-align: left;"><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/05_1_QENS"><code>05_1_QENS</code></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">5</td>
+<td style="text-align: left;"><a href="guide.html#value-2-single-crystal-sqe">Single-crystal S(Q,E)</a></td>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">Structure, <code>KLISTMAN</code></td>
+<td style="text-align: left;"><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/05_2_SQE"><code>05_2_SQE</code></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: left;"><a href="guide.html#value-3-phonon-spectral-energy-density">Spectral energy density</a></td>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">Structure, <code>KLISTMAN</code></td>
+<td style="text-align: left;"><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/05_3_SED"><code>05_3_SED</code></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">5</td>
+<td style="text-align: left;"><a href="guide.html#value-4-powder-sqe">Powder S(|Q|,E)</a></td>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">Structure</td>
+<td style="text-align: left;"><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/05_4_SQE_Powder"><code>05_4_SQE_Powder</code></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: left;"><a href="guide.html#value-5-transverse-and-longitudinal-sqe">Transverse and longitudinal S(Q,E)</a></td>
+<td style="text-align: center;">5</td>
+<td style="text-align: left;">Structure, <code>KLISTMAN</code></td>
+<td style="text-align: left;"><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/05_5_TA_LA"><code>05_5_TA_LA</code></a></td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">6</td>
-<td style="text-align: left;">Mean squared displacement</td>
+<td style="text-align: left;"><a href="guide.html#switch-6-mean-squared-displacement">Mean squared displacement</a></td>
 <td style="text-align: center;">1</td>
-<td style="text-align: center;"><a href="#56-mean-squared-displacement">5.6</a></td>
+<td style="text-align: left;">–</td>
+<td style="text-align: left;"><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/06_MSD"><code>06_MSD</code></a></td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">7</td>
-<td style="text-align: left;">Van Hove functions</td>
-<td style="text-align: center;">1–3</td>
-<td style="text-align: center;"><a href="#57-van-hove-functions">5.7</a></td>
+<td style="text-align: left;"><a href="guide.html#switch-7-van-hove-functions">Van Hove functions</a></td>
+<td style="text-align: center;">1, 2</td>
+<td style="text-align: left;">–</td>
+<td style="text-align: left;"><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/07_Van_Hove"><code>07_Van_Hove</code></a></td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">8</td>
-<td style="text-align: left;">Probability map</td>
+<td style="text-align: left;"><a href="guide.html#switch-8-atomic-probability-density">Atomic probability density</a></td>
 <td style="text-align: center;">1</td>
-<td style="text-align: center;"><a href="#58-probability-maps">5.8</a></td>
+<td style="text-align: left;">See guide</td>
+<td style="text-align: left;"><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/08_Probability"><code>08_Probability</code></a></td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">9</td>
-<td style="text-align: left;">Polyhedral volumes</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;"><a href="#59-polyhedral-volumes">5.9</a></td>
+<td style="text-align: left;"><a href="guide.html#switch-9-polyhedral-volumes">Polyhedral volumes</a></td>
+<td style="text-align: center;">1–3</td>
+<td style="text-align: left;">See guide</td>
+<td style="text-align: left;"><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/09_3_Polyhedra_Auto"><code>09_3_Polyhedra_Auto</code></a></td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">10</td>
-<td style="text-align: left;">Phonon linewidths</td>
+<td style="text-align: left;"><a href="guide.html#switch-10-phonon-linewidth-and-thermal-conductivity">Phonon linewidths and thermal conductivity</a></td>
+<td style="text-align: center;">1, 2</td>
+<td style="text-align: left;">Structure, <code>INP_EV</code>, phonopy file</td>
+<td style="text-align: left;"><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/10_1_Linewidth"><code>10_1_Linewidth</code></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">11</td>
+<td style="text-align: left;"><a href="guide.html#switch-11-correlated-diffusion-experimental">Correlated diffusion</a> (experimental)</td>
 <td style="text-align: center;">1</td>
-<td style="text-align: center;"><a href="#510-phonon-linewidths">5.10</a></td>
-</tr>
-</tbody>
-</table></div>
-<h2 id="5-calculations">5. Calculations</h2>
-<h3 id="51-phonon-density-of-states">5.1 Phonon density of states</h3>
-<p><strong>Line 2:</strong> <code>1 0 0 0 0 0 0 0 0 0</code></p>
-<p>MDLAB prints <code>NDOS in meV</code> and waits. Type the <strong>maximum energy</strong> you want in meV, for example <code>100</code>. In a batch job, send the answer automatically:</p>
-<pre class="bash"><code>echo 100 | /path/to/MDLAB</code></pre>
-<div class="scroll"><table>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Output</th>
-<th style="text-align: left;">Content</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><code>DOS.DAT</code></td>
-<td style="text-align: left;">Energy (meV), partial density of states of each element, total</td>
+<td style="text-align: left;">See guide</td>
+<td style="text-align: left;"><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/11_Correlated_Diffusion"><code>11_Correlated_Diffusion</code></a></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>NWDOS</code></td>
-<td style="text-align: left;">The same, neutron-weighted</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><code>DOSXYZ.DAT</code></td>
-<td style="text-align: left;">Density of states resolved along x, y and z</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><code>VACF.DAT</code></td>
-<td style="text-align: left;">Velocity auto-correlation function</td>
-</tr>
-</tbody>
-</table></div>
-<p>The diffusion coefficients from the VACF, in cm²/s, are printed on the screen. Example: <a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/Old_Version/DOS"><code>Examples/Old_Version/DOS</code></a>.</p>
-<h3 id="52-bond-angles">5.2 Bond angles</h3>
-<p><strong>Line 2:</strong> <code>0 1 0 0 0 0 0 0 0 0</code></p>
-<p>Line 7 defines the angles. <code>1.0 3.0 2 S P S S Na S</code> means: consider bonds of 1.0–3.0 Å and calculate two angles, S–P–S and S–Na–S.</p>
-<div class="scroll"><table>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Output</th>
-<th style="text-align: left;">Content</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><code>BONDANGLE.DAT</code></td>
-<td style="text-align: left;">Angle (degrees), then one distribution column for each angle type</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><code>AVG_ANGLE.DAT</code></td>
-<td style="text-align: left;">Average angle for each atom triplet</td>
-</tr>
-</tbody>
-</table></div>
-<p>Example: <a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/Old_Version/Bond-Angle"><code>Examples/Old_Version/Bond-Angle</code></a>.</p>
-<h3 id="53-diffraction">5.3 Diffraction</h3>
-<p><strong>Line 2:</strong> <code>0 0 1 0 0 0 0 0 0 0</code></p>
-<p>H, K and L on line 8 refer to the <strong>simulation cell</strong>, not the unit cell. For a 3×3×3 supercell, the unit-cell reflection (2 0 0) is (6 0 0).</p>
-<div class="scroll"><table>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Output</th>
-<th style="text-align: left;">Content</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><code>DIFFRACTION.DAT</code></td>
-<td style="text-align: left;">|Q| (Å⁻¹), H, K, L and the intensity of each reflection</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><code>POWDER_DIFFRACTION.DAT</code></td>
-<td style="text-align: left;">Powder pattern: |Q| (Å⁻¹) and intensity</td>
-</tr>
-</tbody>
-</table></div>
-<p>Example: <a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/Old_Version/DIFFRACTION"><code>Examples/Old_Version/DIFFRACTION</code></a>.</p>
-<h3 id="54-pair-distribution">5.4 Pair distribution</h3>
-<p><strong>Line 2:</strong> <code>0 0 0 1 0 0 0 0 0 0</code></p>
-<p>The last number on line 6 sets the frame interval: <code>5</code> uses every fifth frame.</p>
-<div class="scroll"><table>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Output</th>
-<th style="text-align: left;">Content</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><code>PDF.DAT</code></td>
-<td style="text-align: left;">r (Å), one column for each pair of elements, total</td>
-</tr>
-</tbody>
-</table></div>
-<p>Example: <a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/Old_Version/PDF"><code>Examples/Old_Version/PDF</code></a>.</p>
-<h3 id="55-sqe-qens-and-sed">5.5 S(Q,E), QENS and SED</h3>
-<p>The fifth switch selects the type of calculation:</p>
-<div class="scroll"><table>
-<thead>
-<tr class="header">
-<th style="text-align: center;">Switch 5</th>
-<th style="text-align: left;">Calculation</th>
-<th style="text-align: left;">Additional files</th>
-<th style="text-align: left;">Main output</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
+<td style="text-align: center;">12</td>
+<td style="text-align: left;"><a href="guide.html#switch-12-snapshot-in-vasp-format">Snapshot in VASP format</a></td>
 <td style="text-align: center;">1</td>
-<td style="text-align: left;">Powder-averaged QENS</td>
-<td style="text-align: left;">None beyond the structure files</td>
-<td style="text-align: left;"><code>CSQWTOT##</code>, <code>ISQWTOT##</code></td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">2</td>
-<td style="text-align: left;">Single-crystal S(Q,E), coherent and incoherent</td>
-<td style="text-align: left;"><code>KLISTMAN</code></td>
-<td style="text-align: left;"><code>SQETOTAL</code></td>
+<td style="text-align: left;">See guide</td>
+<td style="text-align: left;"><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/12_Snapshot"><code>12_Snapshot</code></a></td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">3</td>
-<td style="text-align: left;">Spectral energy density (SED)</td>
-<td style="text-align: left;"><code>KLISTMAN</code></td>
-<td style="text-align: left;"><code>SEDTOTAL</code></td>
+<td style="text-align: center;">13</td>
+<td style="text-align: left;"><a href="guide.html#switch-13-trajectory-smoothing-experimental">Trajectory smoothing</a> (experimental)</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">See guide</td>
+<td style="text-align: left;"><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/13_Smoothing"><code>13_Smoothing</code></a></td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">4</td>
-<td style="text-align: left;">Powder-averaged S(Q,E)</td>
-<td style="text-align: left;">None beyond the structure files</td>
-<td style="text-align: left;"><code>SQEMAP</code></td>
+<td style="text-align: center;">14</td>
+<td style="text-align: left;"><a href="guide.html#switch-14-jump-analysis-experimental">Jump analysis</a> (experimental)</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">See guide</td>
+<td style="text-align: left;"><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/14_Jump"><code>14_Jump</code></a></td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">5</td>
-<td style="text-align: left;">S(Q,E) with transverse and longitudinal projection along a path</td>
-<td style="text-align: left;"><code>KLISTMAN</code></td>
-<td style="text-align: left;"><code>ACOUSTIC</code></td>
+<td style="text-align: center;">15</td>
+<td style="text-align: left;"><a href="guide.html#switch-15-atomic-displacement-tensor">Atomic displacement tensor</a></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">See guide</td>
+<td style="text-align: left;"><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/15_ADP"><code>15_ADP</code></a></td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">6</td>
-<td style="text-align: left;">The same on a grid in the Brillouin zone</td>
-<td style="text-align: left;"><code>KGRID</code></td>
-<td style="text-align: left;"><code>ACOUSTIC####</code></td>
+<td style="text-align: center;">16</td>
+<td style="text-align: left;"><a href="guide.html#switch-16-3d-pair-distribution-function">3D pair distribution function</a></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">–</td>
+<td style="text-align: left;"><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/16_3D_PDF"><code>16_3D_PDF</code></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">17</td>
+<td style="text-align: left;"><a href="guide.html#switch-17-diffuse-scattering">Diffuse scattering</a></td>
+<td style="text-align: center;">1, 2</td>
+<td style="text-align: left;">See guide</td>
+<td style="text-align: left;"><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/17_1_Diffuse"><code>17_1_Diffuse</code></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">18</td>
+<td style="text-align: left;"><a href="guide.html#switch-18-triplet-area">Triplet area</a></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><code>INP_TRIPLETS</code></td>
+<td style="text-align: left;"><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/18_Triplet_Area"><code>18_Triplet_Area</code></a></td>
 </tr>
 </tbody>
 </table></div>
-<p>Modes 5 and 6 also need switch 6 (MSD) set to <code>1</code>. Without it, the run stops with an error or writes only zeros. For mode 6, <code>KGRID</code> holds the largest index along each axis: <code>2 2 2</code> gives 27 Q points.</p>
-<p>Examples: <a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/Old_Version/QENS"><code>QENS</code></a>, <a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/Old_Version/SQE"><code>SQE</code></a>, <a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/Old_Version/SED"><code>SED</code></a>, <a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/Old_Version/SQE_POWDER"><code>SQE_POWDER</code></a>, <a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/Old_Version/SQE_ACOUSTIC"><code>SQE_ACOUSTIC</code></a> and <a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/Old_Version/SQE_ACOUSTIC_GRID"><code>SQE_ACOUSTIC_GRID</code></a>.</p>
-<p><strong>Structure files.</strong> Provide two files in VASP POSCAR format:</p>
+<p>"Structure" means <code>PPOSCAR</code> and <code>SPOSCAR</code>.</p>
+<h2 id="6-structure-and-q-path-files">6. Structure and Q-path files</h2>
+<p><strong>Structure files.</strong> Both use the VASP POSCAR format:</p>
 <ul>
 <li><code>PPOSCAR</code>: the primitive or unit cell.</li>
 <li><code>SPOSCAR</code>: the ideal supercell used in the simulation, with atoms in the <strong>same order as the trajectory</strong>.</li>
 </ul>
-<p>Lines 11–13 of <code>INP_MDLAB</code> must describe the same supercell. For example, use <code>20 0 0 / 0 20 0 / 0 0 10</code> for a 20×20×10 supercell. For a cubic supercell built from a primitive face-centred cell, see <a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/Old_Version/SQE"><code>Examples/Old_Version/SQE</code></a>.</p>
+<p>Lines 11–13 of <code>INP_MDLAB</code> must describe the same supercell. For example, use <code>20 0 0 / 0 20 0 / 0 0 10</code> for a 20×20×10 supercell.</p>
 <p><strong>The path file, <code>KLISTMAN</code>.</strong> The first line gives the number of segments. Each following line gives a start point, an end point and the number of intervals:</p>
 <pre><code>3
 0 0 0      0.5 0 0    10
@@ -467,203 +385,7 @@ Na P S                  ! Element names
 <li>The total number of Q points is the sum of the intervals plus one, so this file gives 26.</li>
 <li>Choose Q points that fit the simulation cell. With 20 repeats along an axis, use steps of 1/20 = 0.05.</li>
 </ul>
-<p><strong>Reading the output.</strong> <code>SQETOTAL</code> and <code>SEDTOTAL</code> list one complete energy spectrum for each Q point, one after another. Both have energy in meV in the first column.</p>
-<ul>
-<li><code>SQETOTAL</code>: total, coherent, incoherent.</li>
-<li><code>SEDTOTAL</code>: one column for each element, then the total.</li>
-</ul>
-<p>This Python example draws an S(Q,E) map:</p>
-<pre class="python"><code>import numpy as np
-import matplotlib.pyplot as plt
-
-nq = 41                                   # number of Q points
-data = np.loadtxt(&quot;SQETOTAL&quot;)
-ne = len(data) // nq                      # energies per Q point
-energy = data[:ne, 0]
-sqe = data[:, 1].reshape(nq, ne)
-
-plt.pcolormesh(np.arange(nq), energy, np.log10(sqe.T + 1e-9), vmin=1, vmax=4)
-plt.ylim(0, 15)
-plt.xlabel(&quot;Q point&quot;)
-plt.ylabel(&quot;Energy (meV)&quot;)
-plt.colorbar(label=&quot;log10 S(Q,E)&quot;)
-plt.savefig(&quot;sqe.png&quot;, dpi=200)</code></pre>
-<p><strong>QENS output.</strong> Each numbered pair of files covers one |Q| range of 0.2 Å⁻¹. File <code>01</code> covers 0.2–0.4 Å⁻¹, file <code>02</code> covers 0.4–0.6 Å⁻¹, and so on.</p>
-<ul>
-<li><code>CSQWTOT##</code>: coherent spectrum for each pair of elements, then the total.</li>
-<li><code>ISQWTOT##</code>: incoherent spectrum for each element, then the total.</li>
-</ul>
-<p>Powder averages take much longer than single-crystal runs, because MDLAB calculates many Q points in each range.</p>
-<h3 id="56-mean-squared-displacement">5.6 Mean squared displacement</h3>
-<p><strong>Line 2:</strong> <code>0 0 0 0 0 1 0 0 0 0</code></p>
-<div class="scroll"><table>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Output</th>
-<th style="text-align: left;">Content</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><code>MSD</code></td>
-<td style="text-align: left;">Time (ps), then the MSD of each element (Å²)</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><code>MSDXYZ</code></td>
-<td style="text-align: left;">The same, resolved along x, y and z</td>
-</tr>
-</tbody>
-</table></div>
-<p>To get the diffusion coefficient, fit the linear part of the curve and divide the slope by 6:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mfrac><mn>1</mn><mn>6</mn></mfrac><mspace width="0.167em"></mspace><mfrac><mrow><mi>d</mi><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">⟨</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>𝐫</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>𝐫</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo stretchy="false" form="postfix">⟩</mo></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">D = \frac{1}{6}\,\frac{d\,\langle |\mathbf{r}(t)-\mathbf{r}(0)|^2 \rangle}{dt}</annotation></semantics></math></p>
-<p>A slope of 1 Å²/ps corresponds to <em>D</em> = 1.67 × 10⁻⁵ cm²/s.</p>
-<p>Example: <a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/Old_Version/MSD"><code>Examples/Old_Version/MSD</code></a>.</p>
-<h3 id="57-van-hove-functions">5.7 Van Hove functions</h3>
-<p><strong>Line 2:</strong> <code>0 0 0 0 0 0 3 0 0 0</code></p>
-<div class="scroll"><table>
-<thead>
-<tr class="header">
-<th style="text-align: center;">Switch 7</th>
-<th style="text-align: left;">Calculation</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;">1</td>
-<td style="text-align: left;">Self part only</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">2</td>
-<td style="text-align: left;">Distinct part only</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">3</td>
-<td style="text-align: left;">Both</td>
-</tr>
-</tbody>
-</table></div>
-<p>The second number on line 10 sets the spacing of the output times. With <code>200 200</code> and 0.02 ps between frames, MDLAB writes curves at 0, 4, 8, 12 and 16 ps.</p>
-<div class="scroll"><table>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Output</th>
-<th style="text-align: left;">Content</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><code>VANHOVE_SELF_X</code></td>
-<td style="text-align: left;">r (Å), then the self part for element X at each time</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><code>VANHOVE_PAIR_X-Y</code></td>
-<td style="text-align: left;">r (Å), then the distinct part for the pair X–Y at each time</td>
-</tr>
-</tbody>
-</table></div>
-<div class="note">
-<strong class="kind">Warning</strong>
-
-<p>The self part (<code>VANHOVE_SELF_X</code>) is unreliable in this program version and can change from run to run. The distinct part is not affected.</p>
-</div>
-
-<p>Example: <a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/Old_Version/VANHOVE"><code>Examples/Old_Version/VANHOVE</code></a>.</p>
-<h3 id="58-probability-maps">5.8 Probability maps</h3>
-<p><strong>Line 2:</strong> <code>0 0 0 0 0 0 0 1 0 0</code></p>
-<p>This folds the whole trajectory into one unit cell to show where atoms spend their time, which makes diffusion pathways visible.</p>
-<ol type="1">
-<li>Save the unit cell as <code>REF.vasp</code> in POSCAR format.</li>
-<li>On lines 11–13, enter the supercell matrix relative to <code>REF.vasp</code>.</li>
-<li>Run MDLAB and open the output in <a href="https://jp-minerals.org/vesta/en/">VESTA</a>.</li>
-</ol>
-<div class="scroll"><table>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Output</th>
-<th style="text-align: left;">Content</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><code>PROB_X.vasp</code></td>
-<td style="text-align: left;">Probability density of element X</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><code>PROBTOTAL.vasp</code></td>
-<td style="text-align: left;">Probability density of all atoms</td>
-</tr>
-</tbody>
-</table></div>
-<p>Example: <a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/Old_Version/PROBABILITY_MAP"><code>Examples/Old_Version/PROBABILITY_MAP</code></a>.</p>
-<h3 id="59-polyhedral-volumes">5.9 Polyhedral volumes</h3>
-<p><strong>Line 2:</strong> <code>0 0 0 0 0 0 0 0 1 0</code></p>
-<p>This follows the volume of tetrahedra and octahedra over time. MDLAB asks for further values on the screen. It also needs <code>TETRAINDEX</code> or <code>OCTAINDEX</code>, which list the atoms of each polyhedron. Please contact the author for their format. Template: <a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/Old_Version/POLYVOL"><code>Examples/Old_Version/POLYVOL</code></a>.</p>
-<h3 id="510-phonon-linewidths">5.10 Phonon linewidths</h3>
-<p><strong>Line 2:</strong> <code>0 0 0 0 0 0 0 0 0 1</code></p>
-<p>This projects the atomic velocities on phonon eigenvectors and fits each mode to obtain its energy, linewidth and lifetime.</p>
-<div class="scroll"><table>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Input file</th>
-<th style="text-align: left;">Content</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><code>PPOSCAR</code>, <code>SPOSCAR</code></td>
-<td style="text-align: left;">Unit cell and supercell, as in <a href="#55-sqe-qens-and-sed">section 5.5</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><code>band.yaml</code></td>
-<td style="text-align: left;">Phonopy band output <strong>with eigenvectors</strong>, at the Q points you want</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><code>INP_EV</code></td>
-<td style="text-align: left;">Settings for the fit, one value per line</td>
-</tr>
-</tbody>
-</table></div>
-<p><code>INP_EV</code> contains:</p>
-<pre><code>2            number of Q points
-21           number of atoms in the unit cell
-band.yaml    phonopy file
-0            IDOS
-300          temperature (K)
-1            index of the first Q point</code></pre>
-<div class="scroll"><table>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Output</th>
-<th style="text-align: left;">Content</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><code>KAPPA_LIFE</code></td>
-<td style="text-align: left;">For each Q point and mode: energy W0 (meV), FWHM (meV), lifetime TAU (ps), velocity, mean free path and thermal-conductivity contributions</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><code>KAPPA_VS_E</code>, <code>KAPPA_VS_L</code></td>
-<td style="text-align: left;">Cumulative thermal conductivity against energy and mean free path</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><code>EVP_####</code></td>
-<td style="text-align: left;">Mode-resolved spectrum at each Q point: energy, then one column per mode</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><code>FIT_####</code></td>
-<td style="text-align: left;">The fitted spectra, in the same layout</td>
-</tr>
-</tbody>
-</table></div>
-<div class="note">
-<strong class="kind">Warning</strong>
-
-<p>This program version gives lifetimes and thermal conductivities that are <strong>twice too large</strong>. It uses the decay time of the vibration amplitude instead of its energy. Divide <code>TAU</code>, <code>LAMBDA</code> and all <code>KAPPA</code> values by 2. Energies and linewidths are correct. The December 2026 version is corrected.</p>
-</div>
-
-<p>Example: <a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/Old_Version/Linewidth/Frequency"><code>Examples/Old_Version/Linewidth/Frequency</code></a>.</p>
-<h2 id="6-choosing-the-simulation-length-and-time-step">6. Choosing the simulation length and time step</h2>
+<h2 id="7-choosing-the-simulation-length-and-time-step">7. Choosing the simulation length and time step</h2>
 <p>The trajectory sets the energy resolution and range of every spectrum. For <em>N</em> frames separated by Δ<em>t</em> (in ps):</p>
 <div class="scroll"><table>
 <thead>
@@ -689,10 +411,30 @@ band.yaml    phonopy file
 <ul>
 <li><strong>For finer energy resolution</strong>, run longer.</li>
 <li><strong>For higher energies</strong>, write frames more often.</li>
-<li><strong>Use 2<sup>N</sup> frames</strong>, such as 4096, 8192 or 16384. MDLAB pads other lengths with zeros.</li>
 <li><strong>For finer steps in Q</strong>, use a larger supercell.</li>
+<li><strong>For S(Q,E), QENS, SED and linewidths</strong>, 2<sup>n</sup> frames (8192, 16384, 32768 and so on) are a good choice.</li>
 </ul>
-<h2 id="7-troubleshooting">7. Troubleshooting</h2>
+<h2 id="8-plotting-the-results">8. Plotting the results</h2>
+<p>Every result is a text file, so you can plot it with Python, gnuplot or Origin. <code>SQETOTAL</code>, <code>SEDTOTAL</code> and <code>ACOUSTIC</code> list one complete energy spectrum for each Q point, one after another.</p>
+<p>This Python example draws the map from <a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/05_2_SQE"><code>05_2_SQE</code></a>:</p>
+<pre class="python"><code>import numpy as np
+import matplotlib.pyplot as plt
+
+nq = 4                                    # number of Q points
+data = np.loadtxt(&quot;SQETOTAL&quot;)
+ne = len(data) // nq                      # energies per Q point
+energy = data[:ne, 0]
+sqe = data[:, 1].reshape(nq, ne)
+
+plt.pcolormesh(np.arange(nq), energy, np.log10(sqe.T + 1e-9), vmin=-2, vmax=2)
+plt.ylim(0, 40)
+plt.xlabel(&quot;Q point&quot;)
+plt.xticks(range(nq))
+plt.ylabel(&quot;Energy (meV)&quot;)
+plt.colorbar(label=&quot;log10 S(Q,E)&quot;)
+plt.savefig(&quot;sqe.png&quot;, dpi=200)</code></pre>
+<p>The <code>.vasp</code> files open in <a href="https://jp-minerals.org/vesta/en/">VESTA</a>.</p>
+<h2 id="9-troubleshooting">9. Troubleshooting</h2>
 <div class="scroll"><table>
 <thead>
 <tr class="header">
@@ -702,123 +444,144 @@ band.yaml    phonopy file
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;"><code>error while loading shared libraries: libmkl_intel_lp64.so.2</code></td>
-<td style="text-align: left;">The Intel libraries are missing, or MKL is too new. See <a href="#1-installation">Installation</a>.</td>
+<td style="text-align: left;"><code>error while loading shared libraries</code></td>
+<td style="text-align: left;">A library is missing. Run <code>ldd MDLAB</code> to see which one, then install it or load the matching module.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>Permission denied</code></td>
 <td style="text-align: left;">Run <code>chmod +x MDLAB</code>.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">MDLAB seems to stop at <code>NDOS in meV</code></td>
-<td style="text-align: left;">It is waiting for the maximum energy. Type a number such as <code>100</code>.</td>
+<td style="text-align: left;"><code>Cannot open file 'trajectory.lammpstrj'</code></td>
+<td style="text-align: left;">The trajectory is missing or has another name. See <a href="#3-preparing-your-own-trajectory">section 3</a>.</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>DOS.DAT</code> contains only a header</td>
-<td style="text-align: left;">The maximum energy was below 1 meV. Enter a whole number such as <code>100</code>.</td>
+<td style="text-align: left;"><code>End of file</code>, naming the trajectory</td>
+<td style="text-align: left;">The last frame on line 6 is higher than the number of frames in the file.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>Error in Line N</code></td>
-<td style="text-align: left;">Line N of <code>INP_MDLAB</code> is missing or has the wrong number of values. Compare it with <a href="#4-the-input-file-inp_mdlab">section 4</a>. <code>Error in Line 1</code> means that one of its four values is missing.</td>
+<td style="text-align: left;"><code>A few flags are missing in line 1</code></td>
+<td style="text-align: left;">Line 1 has fewer than four values. MDLAB continues with default values, so check that they are what you want.</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;"><code>... missing in line N</code></td>
+<td style="text-align: left;">Line N of <code>INP_MDLAB</code> has too few values. Compare it with <a href="#4-the-input-file-inp_mdlab">section 4</a>.</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;"><code>rm: cannot remove ...</code></td>
 <td style="text-align: left;">Harmless. MDLAB is clearing old results that do not exist.</td>
 </tr>
-<tr class="odd">
-<td style="text-align: left;"><code>end-of-file during read ... PPOSCAR</code></td>
-<td style="text-align: left;"><code>PPOSCAR</code> or <code>SPOSCAR</code> is missing. MDLAB creates an empty file when it cannot find one.</td>
-</tr>
 <tr class="even">
+<td style="text-align: left;">The run stops and <code>PPOSCAR</code> or <code>SPOSCAR</code> is empty</td>
+<td style="text-align: left;">The file was missing, and MDLAB created an empty one. Copy the correct file into the folder.</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;"><code>SIGSEGV</code> or <code>segmentation fault</code></td>
-<td style="text-align: left;">Run <code>ulimit -s unlimited</code> and <code>export OMP_STACKSIZE=1G</code>, then try again.</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><code>*****</code> or very large numbers in <code>BONDANGLE.DAT</code></td>
-<td style="text-align: left;">A known problem in some builds. Do not use these values; contact the author for an updated build.</td>
+<td style="text-align: left;">Run <code>ulimit -s unlimited</code> and <code>export OMP_STACKSIZE=512M</code>, then try again. Use a larger value for big systems.</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>insufficient virtual memory</code></td>
-<td style="text-align: left;">The trajectory does not fit in memory. Use fewer frames on line 6, or a machine with more memory.</td>
+<td style="text-align: left;">Out of memory</td>
+<td style="text-align: left;">Use fewer frames, or read every n-th frame with the <a href="guide.html#3-the-input-file">sixth value on line 6</a>.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>ACOUSTIC</code> contains only zeros</td>
-<td style="text-align: left;">Set switch 6 (MSD) to <code>1</code> together with switch 5.</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Spectrum is noisy</td>
+<td style="text-align: left;">The spectrum is noisy</td>
 <td style="text-align: left;">Use a longer trajectory or a larger broadening on line 9.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">S(Q,E) looks wrong or featureless</td>
 <td style="text-align: left;">Check that <code>SPOSCAR</code> has the same atom order as the trajectory, and that the Q points fit the supercell.</td>
 </tr>
 </tbody>
 </table></div>
 <p>Still stuck? Write to <a href="mailto:mayankaditya@gmail.com"><span>mayankaditya@gmail.com</span></a> with your <code>INP_MDLAB</code> and <code>mdlab.log</code>.</p>
-<h2 id="8-output-file-reference">8. Output file reference</h2>
+<h2 id="10-output-file-reference">10. Output file reference</h2>
 <div class="scroll"><table>
 <thead>
 <tr class="header">
 <th style="text-align: left;">File</th>
 <th style="text-align: left;">Calculation</th>
-<th style="text-align: center;">Section</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><code>DOS.DAT</code>, <code>NWDOS</code>, <code>DOSXYZ.DAT</code>, <code>VACF.DAT</code></td>
-<td style="text-align: left;">Density of states and VACF</td>
-<td style="text-align: center;"><a href="#51-phonon-density-of-states">5.1</a></td>
+<td style="text-align: left;">Density of states and velocity autocorrelation</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>BONDANGLE.DAT</code>, <code>AVG_ANGLE.DAT</code></td>
 <td style="text-align: left;">Bond angles</td>
-<td style="text-align: center;"><a href="#52-bond-angles">5.2</a></td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>DIFFRACTION.DAT</code>, <code>POWDER_DIFFRACTION.DAT</code></td>
+<td style="text-align: left;"><code>diffraction_hkl.dat</code>, <code>diffraction_powder.dat</code></td>
 <td style="text-align: left;">Diffraction</td>
-<td style="text-align: center;"><a href="#53-diffraction">5.3</a></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>PDF.DAT</code></td>
-<td style="text-align: left;">Pair distribution</td>
-<td style="text-align: center;"><a href="#54-pair-distribution">5.4</a></td>
+<td style="text-align: left;">Pair distribution function</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>SQETOTAL</code>, <code>SEDTOTAL</code>, <code>SQEMAP</code>, <code>CSQWTOT##</code>, <code>ISQWTOT##</code>, <code>ACOUSTIC</code></td>
-<td style="text-align: left;">S(Q,E), SED and QENS</td>
-<td style="text-align: center;"><a href="#55-sqe-qens-and-sed">5.5</a></td>
+<td style="text-align: left;"><code>CSQWTOT##</code>, <code>ISQWTOT##</code>, <code>CFQT##</code>, <code>IFQT##</code></td>
+<td style="text-align: left;">QENS</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>KVALUES</code>, <code>KFRAC_KCART</code></td>
-<td style="text-align: left;">Q points used, in simulation-cell and Cartesian units</td>
-<td style="text-align: center;"><a href="#55-sqe-qens-and-sed">5.5</a></td>
+<td style="text-align: left;"><code>SQETOTAL</code></td>
+<td style="text-align: left;">Single-crystal S(Q,E)</td>
 </tr>
 <tr class="odd">
+<td style="text-align: left;"><code>SEDTOTAL</code></td>
+<td style="text-align: left;">Spectral energy density</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>SQEMAP</code>, <code>SQEMAP_COH</code>, <code>SQEMAP_INC</code></td>
+<td style="text-align: left;">Powder S(|Q|,E)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>ACOUSTIC</code></td>
+<td style="text-align: left;">Transverse and longitudinal S(Q,E)</td>
+</tr>
+<tr class="even">
 <td style="text-align: left;"><code>MSD</code>, <code>MSDXYZ</code></td>
 <td style="text-align: left;">Mean squared displacement</td>
-<td style="text-align: center;"><a href="#56-mean-squared-displacement">5.6</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><code>VANHOVE_SELF_*</code>, <code>VANHOVE_PAIR_*</code></td>
-<td style="text-align: left;">Van Hove functions</td>
-<td style="text-align: center;"><a href="#57-van-hove-functions">5.7</a></td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>PROB_*.vasp</code>, <code>PROBTOTAL.vasp</code></td>
-<td style="text-align: left;">Probability maps</td>
-<td style="text-align: center;"><a href="#58-probability-maps">5.8</a></td>
+<td style="text-align: left;"><code>VANHOVE_SELF_*</code>, <code>VANHOVE_PAIR_*</code>, <code>VANHOVE_GRID_*</code></td>
+<td style="text-align: left;">Van Hove functions</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>KAPPA_LIFE</code>, <code>KAPPA_VS_E</code>, <code>KAPPA_VS_L</code>, <code>EVP_*</code>, <code>FIT_*</code></td>
-<td style="text-align: left;">Phonon linewidths</td>
-<td style="text-align: center;"><a href="#510-phonon-linewidths">5.10</a></td>
+<td style="text-align: left;"><code>PROB_*.vasp</code>, <code>PROBTOTAL.vasp</code></td>
+<td style="text-align: left;">Atomic probability density</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>TETRAVOL</code>, <code>OCTAVOL</code>, <code>POLYVOLAUTO_*</code></td>
+<td style="text-align: left;">Polyhedral volumes</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>KAPPA_LIFE</code>, <code>KAPPA_VS_E</code>, <code>KAPPA_VS_L</code>, <code>EVP_####</code>, <code>FIT_####</code></td>
+<td style="text-align: left;">Phonon linewidths and thermal conductivity</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>ADP_MATRIX</code></td>
+<td style="text-align: left;">Atomic displacement tensor</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>GR3D_*</code></td>
+<td style="text-align: left;">3D pair distribution function</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>Neutron_Pairs.txt</code>, <code>X_Ray_Pairs.txt</code>, <code>Unweighted_Pairs.txt</code></td>
+<td style="text-align: left;">Diffuse scattering</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>SQE_*_grid*</code></td>
+<td style="text-align: left;">S(Q,E) on a plane</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>TRIPLET_AREA</code></td>
+<td style="text-align: left;">Triplet area</td>
 </tr>
 </tbody>
 </table></div>
-<p>Files in the <code>test</code> folder came from earlier versions, so some have different names. For example, <code>GRTAVG.DAT</code> corresponds to <code>PDF.DAT</code>, and <code>ANGLEVAR.DAT</code> to <code>BONDANGLE.DAT</code>.</p>
+<p>The example folders explain the columns of each file.</p>
 <hr />
 <p><strong>Please cite:</strong> M. K. Gupta, <em>Computer Physics Communications</em> <strong>320</strong>, 109982 (2026). <a href="https://doi.org/10.1016/j.cpc.2025.109982">doi:10.1016/j.cpc.2025.109982</a></p>
 </main>
