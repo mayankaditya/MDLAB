@@ -2,20 +2,16 @@
 
 [← Main page](../README.md) · [User manual](USER_MANUAL.md) · [Examples](../Examples)
 
-This guide explains all 18 features of the new MDLAB version (December 2026): what each one calculates, how to switch it on, the method behind it and what it writes.
+This guide explains all 18 features of MDLAB: what each one calculates, how to switch it on, the method behind it and what it writes.
 
-> [!IMPORTANT]
-> This guide describes the **new version**. The [user manual](USER_MANUAL.md) and [`Examples/Old_Version`](../Examples/Old_Version) describe the earlier program, which has ten switches. [Section 4](#4-differences-from-the-earlier-version) lists the differences.
->
-> Ready-to-run inputs for every feature are in [`Examples`](../Examples).
+Ready-to-run inputs for every feature are in [`Examples`](../Examples). For installation and troubleshooting, see the [user manual](USER_MANUAL.md).
 
 ## Contents
 
 1. [Compile and run](#1-compile-and-run)
 2. [Trajectory formats](#2-trajectory-formats): [LAMMPS](#21-lammps) · [VASP](#22-vasp) · [GPUMD](#23-gpumd)
 3. [The input file](#3-the-input-file)
-4. [Differences from the earlier version](#4-differences-from-the-earlier-version)
-5. [Features](#5-features)
+4. [Features](#4-features)
 
 | Switch | Feature | Switch | Feature |
 | :---: | :--- | :---: | :--- |
@@ -223,23 +219,9 @@ To skip equilibration, raise the first frame. With 10000 saved frames, `1001 100
 
 **Optional sixth value on line 6.** Add a number to read only every n-th frame and save memory. For example, `1 32768 0.01 16493 10 4` reads every 4th frame.
 
-## 4. Differences from the earlier version
-
-| Item | Earlier version | New version |
-| :--- | :--- | :--- |
-| Switches on line 2 | 10 | 18 |
-| Line 14 | Grid size and resolution | Simulation temperature |
-| Line 15 | Simulation temperature | 3D PDF settings |
-| Switch 7 (Van Hove) | 1 = self, 2 = distinct, 3 = both | 1 = both, at selected times; 2 = both, on a full time grid |
-| Switch 10 (linewidth) | 1 | 1 = energy domain, 2 = time domain |
-| Density of states | Asks for the maximum energy | Does not ask |
-| Phonopy file for linewidths | `band.yaml` | `band.yaml` or `mesh.yaml` |
-| GPUMD trajectory | `movie.xyz` | `dump.xyz` |
-| Parallel computing | OpenMP | MPI and OpenMP |
-
 ---
 
-## 5. Features
+## 4. Features
 
 Each feature shows the first two lines of `INP_MDLAB`. The other lines follow [section 3](#3-the-input-file). Equation numbers refer to the [MDLAB paper](https://doi.org/10.1016/j.cpc.2025.109982).
 
@@ -362,7 +344,7 @@ n_{\alpha\beta}(r)=4\pi\rho_\beta\int_0^r g_{\alpha\beta}(r')\,r'^2\,dr'
 
 ### Switch 5: S(Q,E), QENS and SED
 
-The value of this switch selects one of six calculations.
+The value of this switch selects one of five calculations.
 
 | Value | Calculation | Needs | Extra files |
 | :---: | :--- | :--- | :--- |
@@ -371,9 +353,8 @@ The value of this switch selects one of six calculations.
 | 3 | [Phonon spectral energy density](#value-3-phonon-spectral-energy-density) | Velocities | `KLISTMAN`, `PPOSCAR`, `SPOSCAR` |
 | 4 | [Powder S(\|Q\|,E)](#value-4-powder-sqe) | Positions | `PPOSCAR`, `SPOSCAR` |
 | 5 | [Transverse and longitudinal S(Q,E)](#value-5-transverse-and-longitudinal-sqe) | Both | `KLISTMAN`, `PPOSCAR`, `SPOSCAR` |
-| 6 | [The same, on a Q grid](#value-6-transverse-and-longitudinal-sqe-on-a-grid) (earlier version only) | Both | `KGRID`, `PPOSCAR`, `SPOSCAR` |
 
-`PPOSCAR` is the primitive cell and `SPOSCAR` the supercell. `KLISTMAN` lists the Q path and `KGRID` the Q grid. Their formats are in the [user manual](USER_MANUAL.md#55-sqe-qens-and-sed).
+`PPOSCAR` is the primitive cell and `SPOSCAR` the supercell. `KLISTMAN` lists the Q path. Their formats are in the [user manual](USER_MANUAL.md#6-structure-and-q-path-files).
 
 **Choosing the simulation size.** The length τ₀ (in ps) sets the energy resolution. The supercell N₁×N₂×N₃ sets the Q resolution:
 
@@ -384,7 +365,7 @@ The value of this switch selects one of six calculations.
 | Calculation | Supercell | Length |
 | :--- | :--- | :--- |
 | QENS (value 1) | Moderate, 1,000–10,000 atoms | Long, about 1 ns or more |
-| Phonons (values 2–6) | Large, about 10×10×10 cells | Moderate, about 100 ps for 0.04 meV |
+| Phonons (values 2–5) | Large, about 10×10×10 cells | Moderate, about 100 ps for 0.04 meV |
 
 #### Value 1: Powder QENS
 
@@ -486,24 +467,6 @@ S_{T/L}(\vec q,E)=\int_0^\infty\big\langle\vec j_{T/L}(\vec q,t)\cdot\vec j_{T/L
 ```
 
 **Output:** `ACOUSTIC`, with the transverse and longitudinal spectrum for each Q point, one after another.
-
-#### Value 6: Transverse and longitudinal S(Q,E) on a grid
-
-```
-LAMMPS 1 1 1
-0 0 0 0 6 0 0 0 0 0 0 0 0 0 0 0 0 0
-```
-
-> [!NOTE]
-> This option is in the [earlier program](../Examples/Old_Version/SQE_ACOUSTIC_GRID). It is not available in the December 2026 version.
-
-The same as value 5, on a three-dimensional grid defined in `KGRID`:
-
-```math
-\vec q_{n_1n_2n_3}=\frac{n_1}{N_1}\vec a^*+\frac{n_2}{N_2}\vec b^*+\frac{n_3}{N_3}\vec c^*
-```
-
-Take constant-energy or constant-Q cuts through the result to map how the acoustic modes depend on direction.
 
 ### Switch 6: Mean squared displacement
 

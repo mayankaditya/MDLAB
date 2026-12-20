@@ -31,4 +31,4 @@ Open the results in [VESTA](https://jp-minerals.org/vesta/en/).
 
 The files in this folder are the results of the full calculation.
 
-Details: [user manual, section 5.8](../../../docs/USER_MANUAL.md#58-probability-maps).
+Details: [user manual, section 5.8](../USER_MANUAL.md#58-probability-maps).

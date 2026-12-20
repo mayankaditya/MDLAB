@@ -7,4 +7,4 @@ Volume of tetrahedra and octahedra during the simulation, set up here for the PS
 > [!NOTE]
 > This folder is a template, not a complete example. MDLAB also needs `TETRAINDEX` or `OCTAINDEX`, which list the atoms of each polyhedron, and asks on the screen for the number of tetrahedra and octahedra. Please [contact the author](mailto:mayankaditya@gmail.com) for the format of these files.
 
-Details: [user manual, section 5.9](../../../docs/USER_MANUAL.md#59-polyhedral-volumes).
+Details: [user manual, section 5.9](../USER_MANUAL.md#59-polyhedral-volumes).

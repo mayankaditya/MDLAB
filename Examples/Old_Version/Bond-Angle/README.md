@@ -32,4 +32,4 @@ python plot.py
 > [!WARNING]
 > Some builds of MDLAB write `*****` or very large numbers in `BONDANGLE.DAT`. Do not use those values. Please [contact the author](mailto:mayankaditya@gmail.com) for an updated build. A correct reference result is in [`test/example02`](../../../test/example02).
 
-Details: [user manual, section 5.2](../../../docs/USER_MANUAL.md#52-bond-angles).
+Details: [user manual, section 5.2](../USER_MANUAL.md#52-bond-angles).

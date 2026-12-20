@@ -35,4 +35,4 @@ The number `100` is the maximum energy in meV, which MDLAB asks for.
 
 The `reference` folder holds the expected result.
 
-Details: [user manual, section 5.1](../../../docs/USER_MANUAL.md#51-phonon-density-of-states).
+Details: [user manual, section 5.1](../USER_MANUAL.md#51-phonon-density-of-states).

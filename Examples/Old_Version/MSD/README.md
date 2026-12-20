@@ -27,4 +27,4 @@ To try it with the included frames, change line 6 of `INP_MDLAB` to `1 10 0.01 5
 | `MSD` | Time (ps), Sn, Te (Å²) |
 | `MSDXYZ` | The same, resolved along x, y and z |
 
-Details: [user manual, section 5.6](../../../docs/USER_MANUAL.md#56-mean-squared-displacement).
+Details: [user manual, section 5.6](../USER_MANUAL.md#56-mean-squared-displacement).

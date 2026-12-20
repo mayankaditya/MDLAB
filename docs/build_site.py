@@ -12,8 +12,6 @@ DOCS = pathlib.Path(__file__).resolve().parent
 REPO = "https://github.com/mayankaditya/MDLAB"
 SITE = "https://mayankaditya.github.io/MDLAB/"
 DOI = "https://doi.org/10.1016/j.cpc.2025.109982"
-FORM = ("https://docs.google.com/forms/d/e/1FAIpQLSdQ9PEDaxh9RVDJntfDnVJAgQlXTHk-4S4v3yLeuI0wZV8YVg"
-        "/viewform?usp=dialog")
 MAIL = "mayankaditya@gmail.com"
 
 
@@ -92,8 +90,8 @@ doc("FEATURE_GUIDE.md", "guide.html", "MDLAB feature guide: equations, inputs an
     "How MDLAB calculates S(Q,E), QENS, phonon density of states, linewidths, diffusion, PDF and diffuse "
     "scattering from LAMMPS, VASP and GPUMD trajectories.")
 doc("USER_MANUAL.md", "manual.html", "MDLAB user manual: installation, input file and troubleshooting",
-    "User manual for the ten-switch version of MDLAB: installation, trajectory files, the INP_MDLAB input "
-    "file, each calculation and troubleshooting.")
+    "User manual for MDLAB: installation, trajectory files, the INP_MDLAB input file, choosing a calculation, "
+    "plotting and troubleshooting.")
 
 desc = ("MDLAB calculates neutron and X-ray scattering (S(Q,E), INS, QENS), phonon lifetimes, thermal "
         "conductivity, ion diffusion and structure from LAMMPS, VASP, GPUMD and DL-POLY trajectories.")
@@ -142,13 +140,12 @@ body = f"""<div class="hero"><div class="wrap">
 <div class="scroll"><table><thead><tr><th>MD code</th><th>Trajectory file</th></tr></thead><tbody>
 <tr><td>LAMMPS</td><td><code>trajectory.lammpstrj</code>, <code>velocity.lammpstrj</code></td></tr>
 <tr><td>VASP</td><td><code>XDATCAR</code></td></tr>
-<tr><td>GPUMD</td><td><code>dump.xyz</code> (<code>movie.xyz</code> in the earlier version)</td></tr>
+<tr><td>GPUMD</td><td><code>dump.xyz</code></td></tr>
 <tr><td>DL-POLY</td><td><code>HISTORY</code></td></tr>
 </tbody></table></div>
 <p>The <a href="guide.html#2-trajectory-formats">trajectory format guide</a> shows the layout of each file.</p>
 <h2>Get MDLAB</h2>
-<p><strong>New version (December 2026), 18 features:</strong> write to <a href="mailto:{MAIL}">{MAIL}</a>. The <a href="guide.html">feature guide</a> and the <a href="{REPO}/tree/main/Examples">examples</a> are for this version.</p>
-<p><strong>Earlier version, ten features:</strong> use the <a href="{FORM}">download form</a> and follow the <a href="manual.html">user manual</a>.</p>
+<p>Write to <a href="mailto:{MAIL}">{MAIL}</a>. Then follow the <a href="manual.html">user manual</a> and start with the <a href="{REPO}/tree/main/Examples/01_DOS">density of states example</a>.</p>
 <h2>Cite MDLAB</h2>
 <p>M. K. Gupta, <cite>A molecular dynamics postprocessing tool for analyzing the structure and dynamics of materials</cite>, Computer Physics Communications <strong>320</strong>, 109982 (2026). <a href="{DOI}">doi:10.1016/j.cpc.2025.109982</a></p>
 <pre><code>@article{{Gupta2026MDLAB,

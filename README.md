@@ -17,7 +17,6 @@
   <a href="docs/FEATURE_GUIDE.md"><b>Feature guide</b></a> &nbsp;·&nbsp;
   <a href="#quick-start"><b>Quick start</b></a> &nbsp;·&nbsp;
   <a href="#examples"><b>Examples</b></a> &nbsp;·&nbsp;
-  <a href="https://docs.google.com/forms/d/e/1FAIpQLSdQ9PEDaxh9RVDJntfDnVJAgQlXTHk-4S4v3yLeuI0wZV8YVg/viewform?usp=dialog"><b>Download</b></a> &nbsp;·&nbsp;
   <a href="#citation"><b>Cite</b></a>
 </p>
 
@@ -46,7 +45,7 @@ It is written in Fortran and reads trajectories from LAMMPS, VASP, GPUMD and DL-
 | Diffusion coefficients | Atomic probability density maps |
 | Van Hove functions, self and distinct | Anisotropic displacement patterns |
 
-The new version adds diffuse scattering maps, 3D pair distribution functions, atomic displacement tensors and time-domain linewidths, and experimental tools for correlated diffusion and jump analysis. The [feature guide](docs/FEATURE_GUIDE.md) explains all 18 features with equations and input formats.
+MDLAB also calculates diffuse scattering maps, 3D pair distribution functions and atomic displacement tensors, and has experimental tools for correlated diffusion and jump analysis. The [feature guide](docs/FEATURE_GUIDE.md) explains all 18 features with equations and input formats.
 
 ## Results from the included examples
 
@@ -56,45 +55,29 @@ The new version adds diffuse scattering maps, 3D pair distribution functions, at
 
 This calculates the phonon density of states of Na<sub>3</sub>PS<sub>4</sub> from a trajectory included in this repository. It takes a few seconds.
 
-> [!NOTE]
-> These steps are for the earlier program, with ten switches. For the new version, start with [`Examples/01_DOS`](Examples/01_DOS).
+**1. Get MDLAB.** Write to [mayankaditya@gmail.com](mailto:mayankaditya@gmail.com), then follow [Installation](docs/USER_MANUAL.md#1-installation).
 
-**1. Get MDLAB.** Fill in the [download form](https://docs.google.com/forms/d/e/1FAIpQLSdQ9PEDaxh9RVDJntfDnVJAgQlXTHk-4S4v3yLeuI0wZV8YVg/viewform?usp=dialog), then make the program executable:
-
-```bash
-chmod +x /path/to/MDLAB
-```
-
-**2. Install the Intel libraries.** No administrator rights are needed:
+**2. Run the example:**
 
 ```bash
-python3 -m venv mdlab-env
-source mdlab-env/bin/activate
-pip install "mkl==2024.2.2" "intel-fortran-rt==2024.2.1"
-export LD_LIBRARY_PATH=$VIRTUAL_ENV/lib:$LD_LIBRARY_PATH
-```
-
-If your cluster provides Intel oneAPI, you can load that instead. See [Installation](docs/USER_MANUAL.md#1-installation).
-
-**3. Run the example:**
-
-```bash
-cd test/example01
+git clone https://github.com/mayankaditya/MDLAB.git
+cd MDLAB/Examples/01_DOS
 export OMP_NUM_THREADS=4
+export OMP_STACKSIZE=512M
 ulimit -s unlimited
-/path/to/MDLAB
+mpirun -np 1 /path/to/MDLAB
 ```
 
-When MDLAB prints `NDOS in meV`, type the maximum energy, `100`, and press Enter.
+The run is complete when MDLAB prints `End of Code!`.
 
-**4. Plot the result:**
+**3. Plot the result:**
 
 ```bash
 pip install numpy scipy matplotlib
-python nwdos.py
+python ../../test/example01/nwdos.py
 ```
 
-Your plot should match the density of states shown above. To use your own data, go to the [user manual](docs/USER_MANUAL.md).
+This draws the neutron-weighted density of states. To use your own data, go to the [user manual](docs/USER_MANUAL.md).
 
 ## Supported MD codes
 
@@ -105,7 +88,7 @@ File layouts are shown in the [trajectory format guide](docs/FEATURE_GUIDE.md#2-
 | LAMMPS | `trajectory.lammpstrj`, `velocity.lammpstrj` | `LAMMPS` |
 | VASP | `XDATCAR` | `VASP` |
 | DL-POLY | `HISTORY` | `DLPOLY` |
-| GPUMD | `movie.xyz` (new version: `dump.xyz`) | `GPUMD` |
+| GPUMD | `dump.xyz` | `GPUMD` |
 
 ## Examples
 
@@ -118,7 +101,7 @@ File layouts are shown in the [trajectory format guide](docs/FEATURE_GUIDE.md#2-
 | [Diffraction](Examples/03_Diffraction) | [Linewidths, time domain](Examples/10_2_Linewidth) | [Bond angles](Examples/02_Bond_Angle) |
 | [Diffuse scattering](Examples/17_1_Diffuse) | [Atomic displacement tensor](Examples/15_ADP) | [Polyhedral volumes](Examples/09_3_Polyhedra_Auto) |
 
-These examples are for the **new version** (December 2026). The [examples overview](Examples) lists all of them. Inputs for the earlier program are in [`Examples/Old_Version`](Examples/Old_Version).
+The [examples overview](Examples) lists all of them.
 
 Also included are LAMMPS files and neural-network potentials for [Li<sub>0.29</sub>La<sub>0.57</sub>TiO<sub>3</sub>](Examples/LLTO) ([paper](https://www.nature.com/articles/s43246-026-01164-3)) and [Na antiperovskites](Examples/APs).
 
@@ -147,7 +130,7 @@ If MDLAB helps your research, please cite:
 
 ## Support
 
-For questions, problems or collaboration, write to [mayankaditya@gmail.com](mailto:mayankaditya@gmail.com). If something fails, check [Troubleshooting](docs/USER_MANUAL.md#7-troubleshooting) first, and include your `INP_MDLAB` and the screen output in your message.
+For questions, problems or collaboration, write to [mayankaditya@gmail.com](mailto:mayankaditya@gmail.com). If something fails, check [Troubleshooting](docs/USER_MANUAL.md#9-troubleshooting) first, and include your `INP_MDLAB` and the screen output in your message.
 
 ## License
 

@@ -31,4 +31,4 @@ python plot.py
 
 The `reference` folder holds the expected result.
 
-Details: [user manual, section 5.3](../../../docs/USER_MANUAL.md#53-diffraction).
+Details: [user manual, section 5.3](../USER_MANUAL.md#53-diffraction).

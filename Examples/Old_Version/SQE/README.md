@@ -32,4 +32,4 @@ To plot the included result, run only `python plot.py`.
 | :--- | :--- |
 | `SQETOTAL` | Energy (meV), total, coherent, incoherent. One block for each of the 41 Q points |
 
-Details: [user manual, section 5.5](../../../docs/USER_MANUAL.md#55-sqe-qens-and-sed).
+Details: [user manual, section 5.5](../USER_MANUAL.md#55-sqe-qens-and-sed).

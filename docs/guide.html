@@ -26,21 +26,14 @@
 </nav></header>
 <main class="wrap doc">
 <h1 id="mdlab-feature-guide">MDLAB Feature Guide</h1>
-<p>This guide explains all 18 features of the new MDLAB version (December 2026): what each one calculates, how to switch it on, the method behind it and what it writes.</p>
-<div class="note">
-<strong class="kind">Important</strong>
-
-<p>This guide describes the <strong>new version</strong>. The <a href="manual.html">user manual</a> and <a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/Old_Version"><code>Examples/Old_Version</code></a> describe the earlier program, which has ten switches. <a href="#4-differences-from-the-earlier-version">Section 4</a> lists the differences.</p>
-<p>Ready-to-run inputs for every feature are in <a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples"><code>Examples</code></a>.</p>
-</div>
-
+<p>This guide explains all 18 features of MDLAB: what each one calculates, how to switch it on, the method behind it and what it writes.</p>
+<p>Ready-to-run inputs for every feature are in <a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples"><code>Examples</code></a>. For installation and troubleshooting, see the <a href="manual.html">user manual</a>.</p>
 <h2 id="contents">Contents</h2>
 <ol type="1">
 <li><a href="#1-compile-and-run">Compile and run</a></li>
 <li><a href="#2-trajectory-formats">Trajectory formats</a>: <a href="#21-lammps">LAMMPS</a> · <a href="#22-vasp">VASP</a> · <a href="#23-gpumd">GPUMD</a></li>
 <li><a href="#3-the-input-file">The input file</a></li>
-<li><a href="#4-differences-from-the-earlier-version">Differences from the earlier version</a></li>
-<li><a href="#5-features">Features</a></li>
+<li><a href="#4-features">Features</a></li>
 </ol>
 <div class="scroll"><table>
 <thead>
@@ -341,65 +334,8 @@ Na P S                                  ! element names
 </div>
 
 <p><strong>Optional sixth value on line 6.</strong> Add a number to read only every n-th frame and save memory. For example, <code>1 32768 0.01 16493 10 4</code> reads every 4th frame.</p>
-<h2 id="4-differences-from-the-earlier-version">4. Differences from the earlier version</h2>
-<div class="scroll"><table>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Item</th>
-<th style="text-align: left;">Earlier version</th>
-<th style="text-align: left;">New version</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Switches on line 2</td>
-<td style="text-align: left;">10</td>
-<td style="text-align: left;">18</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Line 14</td>
-<td style="text-align: left;">Grid size and resolution</td>
-<td style="text-align: left;">Simulation temperature</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Line 15</td>
-<td style="text-align: left;">Simulation temperature</td>
-<td style="text-align: left;">3D PDF settings</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Switch 7 (Van Hove)</td>
-<td style="text-align: left;">1 = self, 2 = distinct, 3 = both</td>
-<td style="text-align: left;">1 = both, at selected times; 2 = both, on a full time grid</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Switch 10 (linewidth)</td>
-<td style="text-align: left;">1</td>
-<td style="text-align: left;">1 = energy domain, 2 = time domain</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Density of states</td>
-<td style="text-align: left;">Asks for the maximum energy</td>
-<td style="text-align: left;">Does not ask</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Phonopy file for linewidths</td>
-<td style="text-align: left;"><code>band.yaml</code></td>
-<td style="text-align: left;"><code>band.yaml</code> or <code>mesh.yaml</code></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">GPUMD trajectory</td>
-<td style="text-align: left;"><code>movie.xyz</code></td>
-<td style="text-align: left;"><code>dump.xyz</code></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Parallel computing</td>
-<td style="text-align: left;">OpenMP</td>
-<td style="text-align: left;">MPI and OpenMP</td>
-</tr>
-</tbody>
-</table></div>
 <hr />
-<h2 id="5-features">5. Features</h2>
+<h2 id="4-features">4. Features</h2>
 <p>Each feature shows the first two lines of <code>INP_MDLAB</code>. The other lines follow <a href="#3-the-input-file">section 3</a>. Equation numbers refer to the <a href="https://doi.org/10.1016/j.cpc.2025.109982">MDLAB paper</a>.</p>
 <h3 id="switch-1-phonon-density-of-states">Switch 1: Phonon density of states</h3>
 <pre><code>LAMMPS 1 1 1
@@ -466,7 +402,7 @@ Na P S                                  ! element names
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mrow><mi>α</mi><mi>β</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>4</mn><mi>π</mi><msub><mi>ρ</mi><mi>β</mi></msub><msubsup><mo>∫</mo><mn>0</mn><mi>r</mi></msubsup><msub><mi>g</mi><mrow><mi>α</mi><mi>β</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>r</mi><msup><mi>′</mi><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>r</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">n_{\alpha\beta}(r)=4\pi\rho_\beta\int_0^r g_{\alpha\beta}(r&#39;)\,r&#39;^2\,dr&#39;</annotation></semantics></math></p>
 <p><strong>Output:</strong> <code>PDF.DAT</code>, with every pair, the total, and the X-ray- and neutron-weighted totals.</p>
 <h3 id="switch-5-sqe-qens-and-sed">Switch 5: S(Q,E), QENS and SED</h3>
-<p>The value of this switch selects one of six calculations.</p>
+<p>The value of this switch selects one of five calculations.</p>
 <div class="scroll"><table>
 <thead>
 <tr class="header">
@@ -507,15 +443,9 @@ Na P S                                  ! element names
 <td style="text-align: left;">Both</td>
 <td style="text-align: left;"><code>KLISTMAN</code>, <code>PPOSCAR</code>, <code>SPOSCAR</code></td>
 </tr>
-<tr class="even">
-<td style="text-align: center;">6</td>
-<td style="text-align: left;"><a href="#value-6-transverse-and-longitudinal-sqe-on-a-grid">The same, on a Q grid</a> (earlier version only)</td>
-<td style="text-align: left;">Both</td>
-<td style="text-align: left;"><code>KGRID</code>, <code>PPOSCAR</code>, <code>SPOSCAR</code></td>
-</tr>
 </tbody>
 </table></div>
-<p><code>PPOSCAR</code> is the primitive cell and <code>SPOSCAR</code> the supercell. <code>KLISTMAN</code> lists the Q path and <code>KGRID</code> the Q grid. Their formats are in the <a href="manual.html#55-sqe-qens-and-sed">user manual</a>.</p>
+<p><code>PPOSCAR</code> is the primitive cell and <code>SPOSCAR</code> the supercell. <code>KLISTMAN</code> lists the Q path. Their formats are in the <a href="manual.html#6-structure-and-q-path-files">user manual</a>.</p>
 <p><strong>Choosing the simulation size.</strong> The length τ₀ (in ps) sets the energy resolution. The supercell N₁×N₂×N₃ sets the Q resolution:</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>E</mi><mo>=</mo><mfrac><mn>4.136</mn><msub><mi>τ</mi><mn>0</mn></msub></mfrac><mspace width="0.222em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">V</mi></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>Δ</mi><mover><mi>q</mi><mo accent="true">→</mo></mover><mo>=</mo><mfrac><msup><mover><mi>a</mi><mo accent="true">→</mo></mover><mo>*</mo></msup><msub><mi>N</mi><mn>1</mn></msub></mfrac><mo>+</mo><mfrac><msup><mover><mi>b</mi><mo accent="true">→</mo></mover><mo>*</mo></msup><msub><mi>N</mi><mn>2</mn></msub></mfrac><mo>+</mo><mfrac><msup><mover><mi>c</mi><mo accent="true">→</mo></mover><mo>*</mo></msup><msub><mi>N</mi><mn>3</mn></msub></mfrac></mrow><annotation encoding="application/x-tex">\Delta E=\frac{4.136}{\tau_0}\ \mathrm{meV},\qquad \Delta\vec q=\frac{\vec a^*}{N_1}+\frac{\vec b^*}{N_2}+\frac{\vec c^*}{N_3}</annotation></semantics></math></p>
 <div class="scroll"><table>
@@ -533,7 +463,7 @@ Na P S                                  ! element names
 <td style="text-align: left;">Long, about 1 ns or more</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Phonons (values 2–6)</td>
+<td style="text-align: left;">Phonons (values 2–5)</td>
 <td style="text-align: left;">Large, about 10×10×10 cells</td>
 <td style="text-align: left;">Moderate, about 100 ps for 0.04 meV</td>
 </tr>
@@ -578,18 +508,6 @@ Na P S                                  ! element names
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>j</mi><mo accent="true">→</mo></mover><mi>T</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mover><mi>q</mi><mo accent="true">→</mo></mover><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><mo stretchy="false" form="prefix">{</mo><msub><mover><mi>v</mi><mo accent="true">→</mo></mover><mi>i</mi></msub><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mover><mi>v</mi><mo accent="true">→</mo></mover><mi>i</mi></msub><mo>⋅</mo><mover><mi>q</mi><mo accent="true">̂</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mover><mi>q</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">}</mo><mspace width="0.167em"></mspace><msup><mi>e</mi><mrow><mi>i</mi><mover><mi>q</mi><mo accent="true">→</mo></mover><mo>⋅</mo><msub><mover><mi>r</mi><mo accent="true">→</mo></mover><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><msub><mover><mi>j</mi><mo accent="true">→</mo></mover><mi>L</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mover><mi>q</mi><mo accent="true">→</mo></mover><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><mrow><mo stretchy="true" form="prefix">(</mo><msub><mover><mi>v</mi><mo accent="true">→</mo></mover><mi>i</mi></msub><mo>⋅</mo><mover><mi>q</mi><mo accent="true">̂</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mover><mi>q</mi><mo accent="true">̂</mo></mover><mspace width="0.167em"></mspace><msup><mi>e</mi><mrow><mi>i</mi><mover><mi>q</mi><mo accent="true">→</mo></mover><mo>⋅</mo><msub><mover><mi>r</mi><mo accent="true">→</mo></mover><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup></mrow><annotation encoding="application/x-tex">\vec j_T(\vec q,t)=\sum_i\{\vec v_i-(\vec v_i\cdot\hat q)\,\hat q\}\,e^{i\vec q\cdot\vec r_i(t)},\qquad \vec j_L(\vec q,t)=\sum_i(\vec v_i\cdot\hat q)\,\hat q\,e^{i\vec q\cdot\vec r_i(t)}</annotation></semantics></math></p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi>T</mi><mi>/</mi><mi>L</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mover><mi>q</mi><mo accent="true">→</mo></mover><mo>,</mo><mi>E</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>∞</mi></msubsup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">⟨</mo><msub><mover><mi>j</mi><mo accent="true">→</mo></mover><mrow><mi>T</mi><mi>/</mi><mi>L</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mover><mi>q</mi><mo accent="true">→</mo></mover><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>⋅</mo><msub><mover><mi>j</mi><mo accent="true">→</mo></mover><mrow><mi>T</mi><mi>/</mi><mi>L</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mover><mi>q</mi><mo accent="true">→</mo></mover><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">⟩</mo><mspace width="0.167em"></mspace><msup><mi>e</mi><mrow><mi>i</mi><mi>E</mi><mi>t</mi><mi>/</mi><mi>ℏ</mi></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">S_{T/L}(\vec q,E)=\int_0^\infty\big\langle\vec j_{T/L}(\vec q,t)\cdot\vec j_{T/L}(-\vec q,0)\big\rangle\,e^{iEt/\hbar}\,dt</annotation></semantics></math></p>
 <p><strong>Output:</strong> <code>ACOUSTIC</code>, with the transverse and longitudinal spectrum for each Q point, one after another.</p>
-<h4 id="value-6-transverse-and-longitudinal-sqe-on-a-grid">Value 6: Transverse and longitudinal S(Q,E) on a grid</h4>
-<pre><code>LAMMPS 1 1 1
-0 0 0 0 6 0 0 0 0 0 0 0 0 0 0 0 0 0</code></pre>
-<div class="note">
-<strong class="kind">Note</strong>
-
-<p>This option is in the <a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/Old_Version/SQE_ACOUSTIC_GRID">earlier program</a>. It is not available in the December 2026 version.</p>
-</div>
-
-<p>The same as value 5, on a three-dimensional grid defined in <code>KGRID</code>:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>q</mi><mo accent="true">→</mo></mover><mrow><msub><mi>n</mi><mn>1</mn></msub><msub><mi>n</mi><mn>2</mn></msub><msub><mi>n</mi><mn>3</mn></msub></mrow></msub><mo>=</mo><mfrac><msub><mi>n</mi><mn>1</mn></msub><msub><mi>N</mi><mn>1</mn></msub></mfrac><msup><mover><mi>a</mi><mo accent="true">→</mo></mover><mo>*</mo></msup><mo>+</mo><mfrac><msub><mi>n</mi><mn>2</mn></msub><msub><mi>N</mi><mn>2</mn></msub></mfrac><msup><mover><mi>b</mi><mo accent="true">→</mo></mover><mo>*</mo></msup><mo>+</mo><mfrac><msub><mi>n</mi><mn>3</mn></msub><msub><mi>N</mi><mn>3</mn></msub></mfrac><msup><mover><mi>c</mi><mo accent="true">→</mo></mover><mo>*</mo></msup></mrow><annotation encoding="application/x-tex">\vec q_{n_1n_2n_3}=\frac{n_1}{N_1}\vec a^*+\frac{n_2}{N_2}\vec b^*+\frac{n_3}{N_3}\vec c^*</annotation></semantics></math></p>
-<p>Take constant-energy or constant-Q cuts through the result to map how the acoustic modes depend on direction.</p>
 <h3 id="switch-6-mean-squared-displacement">Switch 6: Mean squared displacement</h3>
 <pre><code>LAMMPS 0 1 1
 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0</code></pre>
