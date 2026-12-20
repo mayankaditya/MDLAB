@@ -92,8 +92,8 @@ doc("USER_MANUAL.md", "manual.html", "MDLAB user manual: installation, input fil
     "User manual for the ten-switch version of MDLAB: installation, trajectory files, the INP_MDLAB input "
     "file, each calculation and troubleshooting.")
 
-desc = ("MDLAB calculates neutron and X-ray scattering (S(Q,E), INS, QENS, diffraction), phonon, diffusion and "
-        "structural properties from LAMMPS, VASP, GPUMD and DL-POLY trajectories.")
+desc = ("MDLAB calculates neutron and X-ray scattering (S(Q,E), INS, QENS), phonon lifetimes, thermal "
+        "conductivity, ion diffusion and structure from LAMMPS, VASP, GPUMD and DL-POLY trajectories.")
 ld = {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "MDLAB",
       "alternateName": "Molecular Dynamics Post-Processing Suite", "description": desc, "url": SITE,
       "codeRepository": REPO, "programmingLanguage": "Fortran", "runtimePlatform": "Linux x86-64",
@@ -102,13 +102,13 @@ ld = {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "
       "citation": DOI}
 ex = lambda d, t: f'<li><a href="{REPO}/tree/main/Examples/{d}">{t}</a></li>'
 body = f"""<div class="hero"><div class="wrap">
-<h1>MDLAB: molecular dynamics <span class="nb">post-processing</span> for neutron scattering</h1>
-<p>Calculate what a scattering experiment measures, directly from your LAMMPS, VASP, GPUMD or DL-POLY trajectory.</p>
+<h1>MDLAB: molecular dynamics <span class="nb">post-processing</span> for neutron scattering, thermal and transport properties</h1>
+<p>Calculate scattering spectra, phonon lifetimes, thermal conductivity and ion diffusion directly from your LAMMPS, VASP, GPUMD or DL-POLY trajectory.</p>
 <a class="btn" href="{REPO}">Open on GitHub</a><a class="btn alt" href="guide.html">Read the feature guide</a>
 </div></div>
 <main class="wrap">
 <h2>What MDLAB calculates</h2>
-<p>One trajectory and one text file, <code>INP_MDLAB</code>, give you spectra to compare with inelastic (INS) and quasielastic (QENS) neutron scattering, together with the phonon, diffusion and structural properties behind them.</p>
+<p>One trajectory and one text file, <code>INP_MDLAB</code>, give you spectra to compare with inelastic (INS) and quasielastic (QENS) neutron scattering, together with the thermal, transport and structural properties behind them.</p>
 <div class="cols">
 <div><h3>Neutron and X-ray scattering</h3><ul>
 {ex("05_2_SQE", "Single-crystal S(Q,E)")}
@@ -117,15 +117,15 @@ body = f"""<div class="hero"><div class="wrap">
 {ex("03_Diffraction", "Diffraction")}
 {ex("17_1_Diffuse", "Diffuse scattering")}
 </ul></div>
-<div><h3>Lattice dynamics</h3><ul>
+<div><h3>Lattice dynamics and thermal transport</h3><ul>
 {ex("01_DOS", "Phonon density of states")}
 {ex("05_3_SED", "Spectral energy density")}
-{ex("10_1_Linewidth", "Phonon linewidths and lifetimes")}
+{ex("10_1_Linewidth", "Phonon linewidths, lifetimes and thermal conductivity")}
 {ex("05_5_TA_LA", "Transverse and longitudinal modes")}
 {ex("15_ADP", "Atomic displacement tensors")}
 </ul></div>
-<div><h3>Diffusion and structure</h3><ul>
-{ex("06_MSD", "Mean squared displacement")}
+<div><h3>Ion transport and structure</h3><ul>
+{ex("06_MSD", "Mean squared displacement and diffusion")}
 {ex("07_Van_Hove", "Van Hove functions")}
 {ex("04_PDF", "Pair distribution function")}, <a href="{REPO}/tree/main/Examples/16_3D_PDF">also in 3D</a>
 {ex("08_Probability", "Atomic probability density")}
@@ -160,7 +160,7 @@ body = f"""<div class="hero"><div class="wrap">
 }}</code></pre>
 </main>"""
 body = re.sub(r'</li>(, <a [^\n]*</a>)', r'\1</li>', body)
-page("index.html", "MDLAB: molecular dynamics post-processing for neutron scattering", desc, body,
+page("index.html", "MDLAB: molecular dynamics post-processing for neutron scattering, thermal and transport properties", desc, body,
      f'<script type="application/ld+json">{json.dumps(ld)}</script>\n')
 
 today = datetime.date.today().isoformat()

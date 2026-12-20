@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MDLAB: molecular dynamics post-processing for neutron scattering</title>
-<meta name="description" content="MDLAB calculates neutron and X-ray scattering (S(Q,E), INS, QENS, diffraction), phonon, diffusion and structural properties from LAMMPS, VASP, GPUMD and DL-POLY trajectories.">
+<title>MDLAB: molecular dynamics post-processing for neutron scattering, thermal and transport properties</title>
+<meta name="description" content="MDLAB calculates neutron and X-ray scattering (S(Q,E), INS, QENS), phonon lifetimes, thermal conductivity, ion diffusion and structure from LAMMPS, VASP, GPUMD and DL-POLY trajectories.">
 <link rel="canonical" href="https://mayankaditya.github.io/MDLAB/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="MDLAB: molecular dynamics post-processing for neutron scattering">
-<meta property="og:description" content="MDLAB calculates neutron and X-ray scattering (S(Q,E), INS, QENS, diffraction), phonon, diffusion and structural properties from LAMMPS, VASP, GPUMD and DL-POLY trajectories.">
+<meta property="og:title" content="MDLAB: molecular dynamics post-processing for neutron scattering, thermal and transport properties">
+<meta property="og:description" content="MDLAB calculates neutron and X-ray scattering (S(Q,E), INS, QENS), phonon lifetimes, thermal conductivity, ion diffusion and structure from LAMMPS, VASP, GPUMD and DL-POLY trajectories.">
 <meta property="og:url" content="https://mayankaditya.github.io/MDLAB/">
 <meta property="og:image" content="https://mayankaditya.github.io/MDLAB/images/banner.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="site.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "MDLAB", "alternateName": "Molecular Dynamics Post-Processing Suite", "description": "MDLAB calculates neutron and X-ray scattering (S(Q,E), INS, QENS, diffraction), phonon, diffusion and structural properties from LAMMPS, VASP, GPUMD and DL-POLY trajectories.", "url": "https://mayankaditya.github.io/MDLAB/", "codeRepository": "https://github.com/mayankaditya/MDLAB", "programmingLanguage": "Fortran", "runtimePlatform": "Linux x86-64", "author": {"@type": "Person", "name": "M. K. Gupta", "affiliation": {"@type": "Organization", "name": "Bhabha Atomic Research Centre"}}, "citation": "https://doi.org/10.1016/j.cpc.2025.109982"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "MDLAB", "alternateName": "Molecular Dynamics Post-Processing Suite", "description": "MDLAB calculates neutron and X-ray scattering (S(Q,E), INS, QENS), phonon lifetimes, thermal conductivity, ion diffusion and structure from LAMMPS, VASP, GPUMD and DL-POLY trajectories.", "url": "https://mayankaditya.github.io/MDLAB/", "codeRepository": "https://github.com/mayankaditya/MDLAB", "programmingLanguage": "Fortran", "runtimePlatform": "Linux x86-64", "author": {"@type": "Person", "name": "M. K. Gupta", "affiliation": {"@type": "Organization", "name": "Bhabha Atomic Research Centre"}}, "citation": "https://doi.org/10.1016/j.cpc.2025.109982"}</script>
 </head>
 <body>
 <header class="top"><nav class="wrap" aria-label="Main">
@@ -24,13 +24,13 @@
 <a href="https://github.com/mayankaditya/MDLAB">GitHub</a>
 </nav></header>
 <div class="hero"><div class="wrap">
-<h1>MDLAB: molecular dynamics <span class="nb">post-processing</span> for neutron scattering</h1>
-<p>Calculate what a scattering experiment measures, directly from your LAMMPS, VASP, GPUMD or DL-POLY trajectory.</p>
+<h1>MDLAB: molecular dynamics <span class="nb">post-processing</span> for neutron scattering, thermal and transport properties</h1>
+<p>Calculate scattering spectra, phonon lifetimes, thermal conductivity and ion diffusion directly from your LAMMPS, VASP, GPUMD or DL-POLY trajectory.</p>
 <a class="btn" href="https://github.com/mayankaditya/MDLAB">Open on GitHub</a><a class="btn alt" href="guide.html">Read the feature guide</a>
 </div></div>
 <main class="wrap">
 <h2>What MDLAB calculates</h2>
-<p>One trajectory and one text file, <code>INP_MDLAB</code>, give you spectra to compare with inelastic (INS) and quasielastic (QENS) neutron scattering, together with the phonon, diffusion and structural properties behind them.</p>
+<p>One trajectory and one text file, <code>INP_MDLAB</code>, give you spectra to compare with inelastic (INS) and quasielastic (QENS) neutron scattering, together with the thermal, transport and structural properties behind them.</p>
 <div class="cols">
 <div><h3>Neutron and X-ray scattering</h3><ul>
 <li><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/05_2_SQE">Single-crystal S(Q,E)</a></li>
@@ -39,15 +39,15 @@
 <li><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/03_Diffraction">Diffraction</a></li>
 <li><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/17_1_Diffuse">Diffuse scattering</a></li>
 </ul></div>
-<div><h3>Lattice dynamics</h3><ul>
+<div><h3>Lattice dynamics and thermal transport</h3><ul>
 <li><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/01_DOS">Phonon density of states</a></li>
 <li><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/05_3_SED">Spectral energy density</a></li>
-<li><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/10_1_Linewidth">Phonon linewidths and lifetimes</a></li>
+<li><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/10_1_Linewidth">Phonon linewidths, lifetimes and thermal conductivity</a></li>
 <li><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/05_5_TA_LA">Transverse and longitudinal modes</a></li>
 <li><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/15_ADP">Atomic displacement tensors</a></li>
 </ul></div>
-<div><h3>Diffusion and structure</h3><ul>
-<li><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/06_MSD">Mean squared displacement</a></li>
+<div><h3>Ion transport and structure</h3><ul>
+<li><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/06_MSD">Mean squared displacement and diffusion</a></li>
 <li><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/07_Van_Hove">Van Hove functions</a></li>
 <li><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/04_PDF">Pair distribution function</a>, <a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/16_3D_PDF">also in 3D</a></li>
 <li><a href="https://github.com/mayankaditya/MDLAB/tree/main/Examples/08_Probability">Atomic probability density</a></li>

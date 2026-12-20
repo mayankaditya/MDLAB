@@ -1,4 +1,4 @@
-# MDLAB: molecular dynamics post-processing for neutron scattering
+# MDLAB: molecular dynamics post-processing for neutron scattering, thermal and transport properties
 
 <p align="center">
   <img src="docs/images/banner.png" alt="MDLAB: from molecular dynamics trajectories to neutron and X-ray observables" width="100%">
@@ -20,7 +20,7 @@
   <a href="#citation"><b>Cite</b></a>
 </p>
 
-**MDLAB** (Molecular Dynamics Post-Processing Suite) computes what a neutron or X-ray scattering experiment measures, directly from a molecular dynamics (MD) trajectory: the dynamic structure factor S(Q,E) for inelastic neutron scattering (INS), quasielastic neutron scattering (QENS) spectra, the neutron-weighted phonon density of states and diffraction patterns. It also calculates diffusion, phonon linewidths and structure from the same run.
+**MDLAB** (Molecular Dynamics Post-Processing Suite) computes what a neutron or X-ray scattering experiment measures, directly from a molecular dynamics (MD) trajectory: the dynamic structure factor S(Q,E) for inelastic neutron scattering (INS), quasielastic neutron scattering (QENS) spectra, the neutron-weighted phonon density of states and diffraction patterns. From the same run it also calculates thermal transport (phonon linewidths, lifetimes and lattice thermal conductivity), ion transport (mean squared displacement, diffusion coefficients and Van Hove functions) and structure.
 
 It is written in Fortran and reads trajectories from LAMMPS, VASP, GPUMD and DL-POLY.
 
@@ -30,12 +30,13 @@ It is written in Fortran and reads trajectories from LAMMPS, VASP, GPUMD and DL-
 
 ## What you can calculate
 
-| Neutron and X-ray scattering | Lattice dynamics |
+| Neutron and X-ray scattering | Lattice dynamics and thermal transport |
 | :--- | :--- |
 | Single-crystal and powder-averaged S(Q,E) | Phonon density of states, partial and neutron-weighted |
 | Coherent and incoherent contributions | Spectral energy density (SED) |
 | Atom-resolved QENS spectra | Phonon linewidths and lifetimes |
-| Diffraction and diffuse scattering | Acoustic dispersion in crystals, glasses and liquids |
+| Diffraction and diffuse scattering | Lattice thermal conductivity from phonon lifetimes |
+| | Acoustic dispersion in crystals, glasses and liquids |
 
 | Diffusion and transport | Structure |
 | :--- | :--- |
