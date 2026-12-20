@@ -9,6 +9,7 @@ on:
       - docs/USER_MANUAL.md
       - docs/FEATURE_GUIDE.md
       - docs/build_site.py
+      - .github/workflows/website.yml
   workflow_dispatch:
 
 permissions:
@@ -23,7 +24,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
 
