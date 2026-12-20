@@ -46,7 +46,7 @@ def page(name, title, desc, body, extra=""):
 <a href="{REPO}">GitHub</a>
 </nav></header>
 {body}
-<footer><div class="wrap">MDLAB is written by M. K. Gupta, Solid State Physics Division, Bhabha Atomic Research Centre, Mumbai.
+<footer><div class="wrap">MDLAB is written by M. K. Gupta.
 Contact: <a href="mailto:{MAIL}">{MAIL}</a></div></footer>
 </body>
 </html>
@@ -100,8 +100,7 @@ desc = ("MDLAB calculates neutron and X-ray scattering (S(Q,E), INS, QENS), phon
 ld = {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "MDLAB",
       "alternateName": "Molecular Dynamics Post-Processing Suite", "description": desc, "url": SITE,
       "codeRepository": REPO, "programmingLanguage": "Fortran", "runtimePlatform": "Linux x86-64",
-      "author": {"@type": "Person", "name": "M. K. Gupta",
-                 "affiliation": {"@type": "Organization", "name": "Bhabha Atomic Research Centre"}},
+      "author": {"@type": "Person", "name": "M. K. Gupta"},
       "citation": DOI}
 ex = lambda d, t: f'<li><a href="{REPO}/tree/main/Examples/{d}">{t}</a></li>'
 body = f"""<div class="hero"><div class="wrap">
