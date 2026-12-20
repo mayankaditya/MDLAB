@@ -12,6 +12,7 @@
 </p>
 
 <p align="center">
+  <a href="https://mayankaditya.github.io/MDLAB/"><b>Website</b></a> &nbsp;·&nbsp;
   <a href="docs/USER_MANUAL.md"><b>User manual</b></a> &nbsp;·&nbsp;
   <a href="docs/FEATURE_GUIDE.md"><b>Feature guide</b></a> &nbsp;·&nbsp;
   <a href="#quick-start"><b>Quick start</b></a> &nbsp;·&nbsp;
