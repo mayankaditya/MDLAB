@@ -1,0 +1,61 @@
+# Rebuilds the website pages in docs/ when the manual, the feature guide
+# or the build script changes. It can also be started by hand in the Actions tab.
+name: Update website
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - docs/USER_MANUAL.md
+      - docs/FEATURE_GUIDE.md
+      - docs/build_site.py
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: website
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Build the pages
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq pandoc
+          python3 docs/build_site.py
+
+      - name: Save the pages if they changed
+        id: save
+        run: |
+          git add docs/index.html docs/manual.html docs/guide.html docs/sitemap.xml
+          if git diff --cached --quiet; then
+            echo "The pages are already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update website pages"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # GitHub does not publish commits made by a workflow on its own, so ask for it.
+      - name: Publish
+        if: steps.save.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/pages" --silent 2>/dev/null; then
+            gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+          else
+            echo "::notice::GitHub Pages is not switched on yet (Settings > Pages)."
+          fi
