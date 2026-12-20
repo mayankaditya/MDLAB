@@ -42,6 +42,7 @@ def page(name, title, desc, body, extra=""):
 <a href="guide.html">Feature guide</a>
 <a href="manual.html">User manual</a>
 <a href="{REPO}/tree/main/Examples">Examples</a>
+<a href="{DOI}">Paper</a>
 <a href="{REPO}">GitHub</a>
 </nav></header>
 {body}

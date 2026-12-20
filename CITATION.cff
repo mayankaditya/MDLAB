@@ -5,6 +5,7 @@ type: software
 authors:
   - family-names: Gupta
     given-names: "M. K."
+url: "https://mayankaditya.github.io/MDLAB/"
 repository-code: "https://github.com/mayankaditya/MDLAB"
 license: GPL-3.0-only
 preferred-citation:
