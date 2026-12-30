@@ -52,3 +52,6 @@ blockquote{margin:1.2rem 0;color:var(--soft)}
 .hero{background-image:linear-gradient(90deg,rgba(22,9,44,.93),rgba(22,9,44,.7)),url(images/hero.jpg);background-size:100% 100%,cover}
 .hero .wrap{padding-block:2.5rem 2.2rem}
 }
+
+footer .stats{margin:0 0 .5rem;display:flex;gap:.4rem;flex-wrap:wrap}
+footer .stats img{height:20px}

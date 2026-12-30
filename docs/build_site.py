@@ -44,7 +44,11 @@ def page(name, title, desc, body, extra=""):
 <a href="{REPO}">GitHub</a>
 </nav></header>
 {body}
-<footer><div class="wrap">MDLAB is written by M. K. Gupta.
+<footer><div class="wrap"><p class="stats">
+<img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmayankaditya%2FMDLAB%2Fstats%2Fviews.json" alt="Repository views" height="20">
+<img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmayankaditya%2FMDLAB%2Fstats%2Fdownloads.json" alt="Downloads" height="20">
+<img src="https://img.shields.io/github/stars/mayankaditya/MDLAB?style=flat&amp;color=e3b341" alt="GitHub stars" height="20"></p>
+MDLAB is written by M. K. Gupta.
 Contact: <a href="mailto:{MAIL}">{MAIL}</a></div></footer>
 </body>
 </html>

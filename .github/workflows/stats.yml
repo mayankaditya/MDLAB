@@ -1,0 +1,49 @@
+# Records the repository traffic every day (GitHub keeps it for 14 days only) and updates the
+# view, clone and download badges, kept on the branch "stats" so that main gets no daily commits. Needs the secret TRAFFIC_TOKEN: a fine-grained personal access
+# token with "Administration: read" on this repository (Settings > Secrets and variables > Actions).
+name: Update statistics
+
+on:
+  schedule:
+    - cron: '23 1 * * *'        # every day at 01:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: statistics
+
+jobs:
+  stats:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7          # the script, from main
+        with:
+          ref: main
+          path: code
+
+      - uses: actions/checkout@v7          # the record and badges, on the branch "stats"
+        with:
+          ref: stats
+          path: stats
+
+      - name: Collect the traffic
+        env:
+          TRAFFIC_TOKEN: ${{ secrets.TRAFFIC_TOKEN }}
+          STATS_DIR: stats
+        run: python3 code/.github/stats/update_stats.py
+
+      - name: Save the numbers if they changed
+        working-directory: stats
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No change."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update statistics"
+          git push origin HEAD:stats

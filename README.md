@@ -12,6 +12,12 @@
 </p>
 
 <p align="center">
+  <img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmayankaditya%2FMDLAB%2Fstats%2Fviews.json" alt="Repository views" title="Views of this GitHub page since 15 December 2026">
+  <img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmayankaditya%2FMDLAB%2Fstats%2Fdownloads.json" alt="Downloads" title="Git clones plus release downloads since 15 December 2026">
+  <a href="https://github.com/mayankaditya/MDLAB/stargazers"><img src="https://img.shields.io/github/stars/mayankaditya/MDLAB?style=flat&color=e3b341" alt="GitHub stars"></a>
+</p>
+
+<p align="center">
   <a href="https://mayankaditya.github.io/MDLAB/"><b>Website</b></a> &nbsp;·&nbsp;
   <a href="docs/USER_MANUAL.md"><b>User manual</b></a> &nbsp;·&nbsp;
   <a href="docs/FEATURE_GUIDE.md"><b>Feature guide</b></a> &nbsp;·&nbsp;
