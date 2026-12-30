@@ -13,10 +13,28 @@ REPO = "https://github.com/mayankaditya/MDLAB"
 SITE = "https://mayankaditya.github.io/MDLAB/"
 DOI = "https://doi.org/10.1016/j.cpc.2025.109982"
 MAIL = "mayankaditya@gmail.com"
+# GoatCounter site code (the "xxx" of https://xxx.goatcounter.com), counting website visits without
+# cookies. Leave empty to switch counting off. For the visits badge, tick "Allow adding visitor
+# counts on your website" in the GoatCounter settings.
+GOATCOUNTER = "mayankaditya"
+
+
+def visits():
+    """GoatCounter script and visits badge (empty when GOATCOUNTER is not set)."""
+    if not GOATCOUNTER:
+        return "", "", ""
+    gc = f"https://{GOATCOUNTER}.goatcounter.com"
+    script = f'<script data-goatcounter="{gc}/count" async src="//gc.zgo.at/count.js"></script>\n'
+    badge = ('\n<img src="https://img.shields.io/badge/dynamic/json?url=' + gc.replace(':', '%3A').replace('/', '%2F')
+             + '%2Fcounter%2FTOTAL.json&amp;query=%24.count&amp;label=website%20visits&amp;color=2563eb" '
+             'alt="Website visits" height="20">')
+    note = ' Visits are counted with <a href="https://www.goatcounter.com">GoatCounter</a>, without cookies.'
+    return script, badge, note
 
 
 def page(name, title, desc, body, extra=""):
     url = SITE + ("" if name == "index.html" else name)
+    gc_script, gc_badge, gc_note = visits()
     html = f"""<!DOCTYPE html>
 <!-- Made by build_site.py. Edit the Markdown files or that script, not this page. -->
 <html lang="en">
@@ -33,7 +51,7 @@ def page(name, title, desc, body, extra=""):
 <meta property="og:image" content="{SITE}images/banner.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="site.css">
-{extra}</head>
+{gc_script}{extra}</head>
 <body>
 <header class="top"><nav class="wrap" aria-label="Main">
 <a class="name" href="./">MDLAB</a>
@@ -47,9 +65,9 @@ def page(name, title, desc, body, extra=""):
 <footer><div class="wrap"><p class="stats">
 <img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmayankaditya%2FMDLAB%2Fstats%2Fviews.json" alt="Repository views" height="20">
 <img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmayankaditya%2FMDLAB%2Fstats%2Fdownloads.json" alt="Downloads" height="20">
-<img src="https://img.shields.io/github/stars/mayankaditya/MDLAB?style=flat&amp;color=e3b341" alt="GitHub stars" height="20"></p>
+<img src="https://img.shields.io/github/stars/mayankaditya/MDLAB?style=flat&amp;color=e3b341" alt="GitHub stars" height="20">{gc_badge}</p>
 MDLAB is written by M. K. Gupta.
-Contact: <a href="mailto:{MAIL}">{MAIL}</a></div></footer>
+Contact: <a href="mailto:{MAIL}">{MAIL}</a>.{gc_note}</div></footer>
 </body>
 </html>
 """

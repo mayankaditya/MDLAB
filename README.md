@@ -15,6 +15,7 @@
   <img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmayankaditya%2FMDLAB%2Fstats%2Fviews.json" alt="Repository views" title="Views of this GitHub page since 15 December 2026">
   <img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmayankaditya%2FMDLAB%2Fstats%2Fdownloads.json" alt="Downloads" title="Git clones plus release downloads since 15 December 2026">
   <a href="https://github.com/mayankaditya/MDLAB/stargazers"><img src="https://img.shields.io/github/stars/mayankaditya/MDLAB?style=flat&color=e3b341" alt="GitHub stars"></a>
+  <a href="https://mayankaditya.github.io/MDLAB/"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fmayankaditya.goatcounter.com%2Fcounter%2FTOTAL.json&query=%24.count&label=website%20visits&color=2563eb" alt="Website visits" title="Visits to the MDLAB website, counted with GoatCounter"></a>
 </p>
 
 <p align="center">
