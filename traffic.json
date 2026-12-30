@@ -1,0 +1,122 @@
+{
+ "views": {
+  "2026-12-15": {
+   "count": 14,
+   "uniques": 1
+  },
+  "2026-12-16": {
+   "count": 18,
+   "uniques": 3
+  },
+  "2026-12-17": {
+   "count": 1,
+   "uniques": 1
+  },
+  "2026-12-18": {
+   "count": 2,
+   "uniques": 2
+  },
+  "2026-12-19": {
+   "count": 91,
+   "uniques": 3
+  },
+  "2026-12-20": {
+   "count": 53,
+   "uniques": 3
+  },
+  "2026-12-21": {
+   "count": 6,
+   "uniques": 1
+  },
+  "2026-12-22": {
+   "count": 7,
+   "uniques": 2
+  },
+  "2026-12-23": {
+   "count": 1,
+   "uniques": 1
+  },
+  "2026-12-24": {
+   "count": 0,
+   "uniques": 0
+  },
+  "2026-12-25": {
+   "count": 6,
+   "uniques": 1
+  },
+  "2026-12-26": {
+   "count": 5,
+   "uniques": 1
+  },
+  "2026-12-27": {
+   "count": 6,
+   "uniques": 2
+  },
+  "2026-12-28": {
+   "count": 5,
+   "uniques": 3
+  }
+ },
+ "clones": {
+  "2026-12-15": {
+   "count": 1,
+   "uniques": 1
+  },
+  "2026-12-16": {
+   "count": 0,
+   "uniques": 0
+  },
+  "2026-12-17": {
+   "count": 2,
+   "uniques": 2
+  },
+  "2026-12-18": {
+   "count": 1,
+   "uniques": 1
+  },
+  "2026-12-19": {
+   "count": 72,
+   "uniques": 24
+  },
+  "2026-12-20": {
+   "count": 529,
+   "uniques": 28
+  },
+  "2026-12-21": {
+   "count": 38,
+   "uniques": 13
+  },
+  "2026-12-22": {
+   "count": 8,
+   "uniques": 4
+  },
+  "2026-12-23": {
+   "count": 1,
+   "uniques": 1
+  },
+  "2026-12-24": {
+   "count": 1,
+   "uniques": 1
+  },
+  "2026-12-25": {
+   "count": 2,
+   "uniques": 2
+  },
+  "2026-12-26": {
+   "count": 2,
+   "uniques": 2
+  },
+  "2026-12-27": {
+   "count": 0,
+   "uniques": 0
+  },
+  "2026-12-28": {
+   "count": 2,
+   "uniques": 2
+  }
+ },
+ "release_downloads": 0,
+ "since": "2026-12-15",
+ "total_views": 215,
+ "total_clones": 659
+}
