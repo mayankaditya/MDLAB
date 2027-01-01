@@ -24,10 +24,10 @@ How to install MDLAB, prepare a calculation, run it and solve problems. The [fea
 MDLAB is distributed as a ready-to-run program for 64-bit Linux, in the [src](../src) folder of this repository. All libraries are built into it, so nothing needs to be installed or compiled:
 
 ```bash
-wget https://github.com/mayankaditya/MDLAB/raw/main/src/MDLAB-2026.12-linux-x86_64.tar.gz
-tar xzf MDLAB-2026.12-linux-x86_64.tar.gz
-chmod +x MDLAB-2026.12-linux-x86_64/MDLAB
-export PATH=$PWD/MDLAB-2026.12-linux-x86_64:$PATH     # add this line to ~/.bashrc to keep it
+mkdir -p ~/bin && cd ~/bin
+wget https://github.com/mayankaditya/MDLAB/raw/main/src/MDLAB
+chmod +x MDLAB
+export PATH=$HOME/bin:$PATH     # add this line to ~/.bashrc to keep it
 ```
 
 It runs on any Linux distribution with kernel 3.2 or newer on an Intel or AMD processor made after about 2009, and on Windows 10 and 11 through WSL2. It does not run on ARM processors (Apple Silicon, Graviton) or on native macOS. The [src README](../src/README.md) has the checksum, the WSL2 steps and the common problems.

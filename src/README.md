@@ -1,6 +1,6 @@
 # MDLAB executable
 
-**[MDLAB-2026.12-linux-x86_64.tar.gz](MDLAB-2026.12-linux-x86_64.tar.gz)** (14 MB) is the December 2026 release of MDLAB for 64-bit Linux.
+**[MDLAB](MDLAB)** (40 MB) is the December 2026 release of MDLAB for 64-bit Linux. `README.txt` is a plain-text copy of these instructions and `THIRD_PARTY_NOTICES.txt` lists the software built into it.
 
 It is a single ready-to-run program. All libraries (Intel MKL, HDF5, the Fortran and OpenMP runtimes) are built in, so nothing needs to be installed or compiled, and it runs on any Linux distribution with kernel 3.2 or newer (CentOS/RHEL 7 and later, Rocky, Ubuntu, Debian, SUSE, and most clusters).
 
@@ -12,21 +12,23 @@ It is a single ready-to-run program. All libraries (Intel MKL, HDF5, the Fortran
 ## Install
 
 ```bash
-wget https://github.com/mayankaditya/MDLAB/raw/main/src/MDLAB-2026.12-linux-x86_64.tar.gz
-tar xzf MDLAB-2026.12-linux-x86_64.tar.gz
-chmod +x MDLAB-2026.12-linux-x86_64/MDLAB
+mkdir -p ~/bin && cd ~/bin
+wget https://github.com/mayankaditya/MDLAB/raw/main/src/MDLAB
+chmod +x MDLAB
 ```
+
+If you clone the repository, the program is already there, as `MDLAB/src/MDLAB`.
 
 Optionally, check the download. This should print `OK`:
 
 ```bash
-echo "fa6b01bf142771673c2cf53bb973d686608b84ed5dfe0591b45375f0c9de414f  MDLAB-2026.12-linux-x86_64.tar.gz" | sha256sum -c
+echo "2de7d3d07b685f735caacd66e984d873c3ade98333aad3995be387b9c3499450  MDLAB" | sha256sum -c
 ```
 
 To call it as `MDLAB` from any folder, add it to your path (for example in `~/.bashrc`):
 
 ```bash
-export PATH=$HOME/MDLAB-2026.12-linux-x86_64:$PATH
+export PATH=$HOME/bin:$PATH
 ```
 
 ## Run the first example
@@ -77,4 +79,4 @@ Tips:
 
 More in [Troubleshooting](../docs/USER_MANUAL.md#9-troubleshooting). Questions: [mayankaditya@gmail.com](mailto:mayankaditya@gmail.com).
 
-The third-party software built into MDLAB and its licences are listed in `THIRD_PARTY_NOTICES.txt` inside the package. The file `MDLAB` in this folder is an earlier build, kept for reference; use the package above.
+The third-party software built into MDLAB and its licences are listed in [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).

@@ -65,9 +65,10 @@ This calculates the phonon density of states of Na<sub>3</sub>PS<sub>4</sub> fro
 **1. Get MDLAB.** Download the ready-to-run Linux program from [src](src) (no installation or compiling needed; details in [src/README](src/README.md)):
 
 ```bash
-wget https://github.com/mayankaditya/MDLAB/raw/main/src/MDLAB-2026.12-linux-x86_64.tar.gz
-tar xzf MDLAB-2026.12-linux-x86_64.tar.gz
-export PATH=$PWD/MDLAB-2026.12-linux-x86_64:$PATH
+mkdir -p ~/bin && cd ~/bin
+wget https://github.com/mayankaditya/MDLAB/raw/main/src/MDLAB
+chmod +x MDLAB
+export PATH=$HOME/bin:$PATH
 ```
 
 It runs on any 64-bit Linux with an Intel or AMD processor, and on Windows 10/11 through [WSL2](src/README.md#windows-through-wsl2).
