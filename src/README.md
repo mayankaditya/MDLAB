@@ -44,7 +44,7 @@ MDLAB | tee mdlab.log
 
 The run is complete when MDLAB prints `End of Code!`. Compare `NWDOS` with the file in the `reference` folder. Every feature has an example in [Examples](../Examples); the [user manual](../docs/USER_MANUAL.md) explains how to prepare your own calculation.
 
-**Parallel runs.** This executable runs in parallel with OpenMP on all cores of one computer or cluster node: set `OMP_NUM_THREADS` to the number of cores. Start it directly, not with `mpirun`: with `mpirun -np 4` it would run four identical copies of the same job.
+> **Running in parallel.** The ready-to-run executable uses OpenMP only. Start it directly as `MDLAB`, with `OMP_NUM_THREADS` set to the number of cores. Do not start it with `mpirun`: `mpirun -np 4` would run four identical copies of the same job. The `mpirun` commands in the feature guide are only for copies compiled from source with MPI.
 
 **Input help.** After reading `INP_MDLAB`, MDLAB lists, for each switch that is on, the input files it needs, marked compulsory or optional, with an example of each. If a compulsory file is missing it stops before reading the trajectory.
 

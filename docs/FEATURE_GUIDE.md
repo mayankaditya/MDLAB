@@ -62,7 +62,7 @@ mpirun -np 4 /path/to/MDLAB > mdlab.log 2>&1
 
 Keep MPI ranks × threads at or below the number of CPU cores. Use the `mpirun` that belongs to the MPI library MDLAB was built with. On one machine, `mpirun -np 1` is enough.
 
-The ready-to-run executable from [src](../src) uses OpenMP only: start it directly (`MDLAB > mdlab.log 2>&1`) with `OMP_NUM_THREADS` set to the number of cores, not with `mpirun`. In the examples below, replace `mpirun -np 1 /path/to/MDLAB` by `MDLAB`.
+> **Ready-to-run executable.** The executable from [src](../src) uses OpenMP only. Start it directly (`MDLAB > mdlab.log 2>&1`), with `OMP_NUM_THREADS` set to the number of cores. Do not start it with `mpirun`: `mpirun -np 4` would run four identical copies of the same job. The `mpirun` commands in this guide are only for copies compiled from source with MPI; with the ready-to-run executable, replace `mpirun -np 1 /path/to/MDLAB` by `MDLAB`.
 
 A successful run ends with `End of Code!`. Every run also writes `DRIFT.dat`, the drift of the whole system, which MDLAB removes before the analysis.
 

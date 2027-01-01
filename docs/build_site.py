@@ -172,6 +172,7 @@ body = f"""<div class="hero"><div class="wrap">
 wget {REPO}/raw/main/src/MDLAB
 chmod +x MDLAB
 export PATH=$HOME/bin:$PATH</code></pre>
+<p><strong>Running in parallel.</strong> The executable uses OpenMP only. Start it directly as <code>MDLAB</code>, with <code>OMP_NUM_THREADS</code> set to the number of cores. Do not start it with <code>mpirun</code>: <code>mpirun -np 4</code> would run four identical copies of the same job. The <code>mpirun</code> commands in the feature guide are only for copies compiled from source with MPI.</p>
 <p><a href="{REPO}/tree/main/src">Download page and instructions</a>. Then follow the <a href="manual.html">user manual</a> and start with the <a href="{REPO}/tree/main/Examples/01_DOS">density of states example</a>. Questions: <a href="mailto:{MAIL}">{MAIL}</a>.</p>
 <h2>Cite MDLAB</h2>
 <p>M. K. Gupta, <cite>A molecular dynamics postprocessing tool for analyzing the structure and dynamics of materials</cite>, Computer Physics Communications <strong>320</strong>, 109982 (2026). <a href="{DOI}">doi:10.1016/j.cpc.2025.109982</a></p>

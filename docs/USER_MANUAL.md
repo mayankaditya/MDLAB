@@ -32,7 +32,7 @@ export PATH=$HOME/bin:$PATH     # add this line to ~/.bashrc to keep it
 
 It runs on any Linux distribution with kernel 3.2 or newer on an Intel or AMD processor made after about 2009, and on Windows 10 and 11 through WSL2. It does not run on ARM processors (Apple Silicon, Graviton) or on native macOS. The [src README](../src/README.md) has the checksum, the WSL2 steps and the common problems.
 
-The program runs in parallel with OpenMP on all the cores of one computer or node: set `OMP_NUM_THREADS`. Start it directly, not with `mpirun`, which would run several identical copies.
+> **Running in parallel.** The ready-to-run executable uses OpenMP only. Start it directly as `MDLAB`, with `OMP_NUM_THREADS` set to the number of cores. Do not start it with `mpirun`: `mpirun -np 4` would run four identical copies of the same job. The `mpirun` commands in the feature guide are only for copies compiled from source with MPI.
 
 If you have a source copy instead, compile it with an MPI Fortran compiler, FFTW3 and LAPACK as described in the [feature guide](FEATURE_GUIDE.md#1-compile-and-run).
 

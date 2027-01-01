@@ -86,6 +86,8 @@ MDLAB | tee mdlab.log
 
 The run is complete when MDLAB prints `End of Code!`.
 
+> **Running in parallel.** The ready-to-run executable uses OpenMP only. Start it directly as `MDLAB`, with `OMP_NUM_THREADS` set to the number of cores. Do not start it with `mpirun`: `mpirun -np 4` would run four identical copies of the same job. The `mpirun` commands in the feature guide are only for copies compiled from source with MPI.
+
 **3. Plot the result:**
 
 ```bash

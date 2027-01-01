@@ -117,8 +117,11 @@ LAMMPS HDF5 trajectories
     - LAMMPS writes HDF5 trajectories only for orthogonal boxes.
 
 Parallel runs
-  This program runs on one computer and uses as many cores as
-  OMP_NUM_THREADS. Run it directly, without mpirun.
+  This program uses OpenMP only: it runs on one computer or node and uses as
+  many cores as OMP_NUM_THREADS. Start it directly as MDLAB. Do not start it
+  with mpirun: "mpirun -np 4" would run four identical copies of the same job.
+  The mpirun commands in the online feature guide are only for copies compiled
+  from source with MPI.
 
 Documentation
   Website:       https://mayankaditya.github.io/MDLAB/

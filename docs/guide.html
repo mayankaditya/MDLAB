@@ -121,7 +121,9 @@ export OMP_STACKSIZE=512M
 ulimit -s unlimited
 mpirun -np 4 /path/to/MDLAB &gt; mdlab.log 2&gt;&amp;1</code></pre>
 <p>Keep MPI ranks × threads at or below the number of CPU cores. Use the <code>mpirun</code> that belongs to the MPI library MDLAB was built with. On one machine, <code>mpirun -np 1</code> is enough.</p>
-<p>The ready-to-run executable from <a href="https://github.com/mayankaditya/MDLAB/tree/main/src">src</a> uses OpenMP only: start it directly (<code>MDLAB &gt; mdlab.log 2&gt;&amp;1</code>) with <code>OMP_NUM_THREADS</code> set to the number of cores, not with <code>mpirun</code>. In the examples below, replace <code>mpirun -np 1 /path/to/MDLAB</code> by <code>MDLAB</code>.</p>
+<blockquote>
+<p><strong>Ready-to-run executable.</strong> The executable from <a href="https://github.com/mayankaditya/MDLAB/tree/main/src">src</a> uses OpenMP only. Start it directly (<code>MDLAB &gt; mdlab.log 2&gt;&amp;1</code>), with <code>OMP_NUM_THREADS</code> set to the number of cores. Do not start it with <code>mpirun</code>: <code>mpirun -np 4</code> would run four identical copies of the same job. The <code>mpirun</code> commands in this guide are only for copies compiled from source with MPI; with the ready-to-run executable, replace <code>mpirun -np 1 /path/to/MDLAB</code> by <code>MDLAB</code>.</p>
+</blockquote>
 <p>A successful run ends with <code>End of Code!</code>. Every run also writes <code>DRIFT.dat</code>, the drift of the whole system, which MDLAB removes before the analysis.</p>
 <h2 id="2-trajectory-formats">2. Trajectory formats</h2>
 <div class="scroll"><table>

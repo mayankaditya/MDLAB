@@ -49,7 +49,9 @@ wget https://github.com/mayankaditya/MDLAB/raw/main/src/MDLAB
 chmod +x MDLAB
 export PATH=$HOME/bin:$PATH     # add this line to ~/.bashrc to keep it</code></pre>
 <p>It runs on any Linux distribution with kernel 3.2 or newer on an Intel or AMD processor made after about 2009, and on Windows 10 and 11 through WSL2. It does not run on ARM processors (Apple Silicon, Graviton) or on native macOS. The <a href="https://github.com/mayankaditya/MDLAB/blob/main/src/README.md">src README</a> has the checksum, the WSL2 steps and the common problems.</p>
-<p>The program runs in parallel with OpenMP on all the cores of one computer or node: set <code>OMP_NUM_THREADS</code>. Start it directly, not with <code>mpirun</code>, which would run several identical copies.</p>
+<blockquote>
+<p><strong>Running in parallel.</strong> The ready-to-run executable uses OpenMP only. Start it directly as <code>MDLAB</code>, with <code>OMP_NUM_THREADS</code> set to the number of cores. Do not start it with <code>mpirun</code>: <code>mpirun -np 4</code> would run four identical copies of the same job. The <code>mpirun</code> commands in the feature guide are only for copies compiled from source with MPI.</p>
+</blockquote>
 <p>If you have a source copy instead, compile it with an MPI Fortran compiler, FFTW3 and LAPACK as described in the <a href="guide.html#1-compile-and-run">feature guide</a>.</p>
 <h2 id="2-first-run">2. First run</h2>
 <p>This calculates the phonon density of states of Na<sub>3</sub>PS<sub>4</sub> from the trajectory in this repository. It takes a few seconds.</p>
