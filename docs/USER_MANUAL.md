@@ -21,21 +21,20 @@ How to install MDLAB, prepare a calculation, run it and solve problems. The [fea
 
 ## 1. Installation
 
-MDLAB runs on 64-bit Linux, in parallel with MPI and OpenMP. To get it, write to [mayankaditya@gmail.com](mailto:mayankaditya@gmail.com).
-
-If you received an executable, allow it to run:
+MDLAB is distributed as a ready-to-run program for 64-bit Linux, in the [src](../src) folder of this repository. All libraries are built into it, so nothing needs to be installed or compiled:
 
 ```bash
-chmod +x MDLAB
+wget https://github.com/mayankaditya/MDLAB/raw/main/src/MDLAB-2026.12-linux-x86_64.tar.gz
+tar xzf MDLAB-2026.12-linux-x86_64.tar.gz
+chmod +x MDLAB-2026.12-linux-x86_64/MDLAB
+export PATH=$PWD/MDLAB-2026.12-linux-x86_64:$PATH     # add this line to ~/.bashrc to keep it
 ```
 
-If you received the source file, compile it with an MPI Fortran compiler, FFTW3 and LAPACK. The commands for the Intel and GNU compilers are in the [feature guide](FEATURE_GUIDE.md#1-compile-and-run).
+It runs on any Linux distribution with kernel 3.2 or newer on an Intel or AMD processor made after about 2009, and on Windows 10 and 11 through WSL2. It does not run on ARM processors (Apple Silicon, Graviton) or on native macOS. The [src README](../src/README.md) has the checksum, the WSL2 steps and the common problems.
 
-Check that every library is found. This command should print nothing:
+The program runs in parallel with OpenMP on all the cores of one computer or node: set `OMP_NUM_THREADS`. Start it directly, not with `mpirun`, which would run several identical copies.
 
-```bash
-ldd MDLAB | grep "not found"
-```
+If you have a source copy instead, compile it with an MPI Fortran compiler, FFTW3 and LAPACK as described in the [feature guide](FEATURE_GUIDE.md#1-compile-and-run).
 
 ## 2. First run
 
@@ -47,7 +46,7 @@ cd MDLAB/Examples/01_DOS
 export OMP_NUM_THREADS=4
 export OMP_STACKSIZE=512M
 ulimit -s unlimited
-mpirun -np 1 /path/to/MDLAB | tee mdlab.log
+MDLAB | tee mdlab.log
 ```
 
 The run is complete when MDLAB prints `End of Code!`. Compare your `NWDOS` with the file in the `reference` folder. There is an [example like this for every feature](../Examples).
@@ -213,6 +212,7 @@ The `.vasp` files open in [VESTA](https://jp-minerals.org/vesta/en/).
 | :--- | :--- |
 | `error while loading shared libraries` | A library is missing. Run `ldd MDLAB` to see which one, then install it or load the matching module. |
 | `Permission denied` | Run `chmod +x MDLAB`. |
+| `cannot execute binary file: Exec format error` | The computer has an ARM processor or is not Linux. The executable needs 64-bit Linux on Intel or AMD (or WSL2 on Windows). |
 | `Cannot open file 'trajectory.lammpstrj'` | The trajectory is missing or has another name. See [section 3](#3-preparing-your-own-trajectory). |
 | `End of file`, naming the trajectory | The last frame on line 6 is higher than the number of frames in the file. |
 | `A few flags are missing in line 1` | Line 1 has fewer than four values. MDLAB continues with default values, so check that they are what you want. |

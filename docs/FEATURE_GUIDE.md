@@ -31,7 +31,7 @@ Ready-to-run inputs for every feature are in [`Examples`](../Examples). For inst
 
 ## 1. Compile and run
 
-MDLAB is one Fortran source file. It needs FFTW3 and LAPACK, and runs in parallel with MPI and OpenMP. If you received a ready-made executable, skip to **Run**.
+MDLAB is one Fortran source file. It needs FFTW3 and LAPACK, and runs in parallel with MPI and OpenMP. The ready-to-run Linux executable in [src](../src) needs no compiling: see its [README](../src/README.md), then skip to **Run**.
 
 **Intel compiler and MKL**
 
@@ -61,6 +61,8 @@ mpirun -np 4 /path/to/MDLAB > mdlab.log 2>&1
 ```
 
 Keep MPI ranks × threads at or below the number of CPU cores. Use the `mpirun` that belongs to the MPI library MDLAB was built with. On one machine, `mpirun -np 1` is enough.
+
+The ready-to-run executable from [src](../src) uses OpenMP only: start it directly (`MDLAB > mdlab.log 2>&1`) with `OMP_NUM_THREADS` set to the number of cores, not with `mpirun`. In the examples below, replace `mpirun -np 1 /path/to/MDLAB` by `MDLAB`.
 
 A successful run ends with `End of Code!`. Every run also writes `DRIFT.dat`, the drift of the whole system, which MDLAB removes before the analysis.
 

@@ -105,7 +105,7 @@
 <p>🧪 = <strong>experimental</strong>. These features are still being developed. Check their results independently before using them in a publication.</p>
 <hr />
 <h2 id="1-compile-and-run">1. Compile and run</h2>
-<p>MDLAB is one Fortran source file. It needs FFTW3 and LAPACK, and runs in parallel with MPI and OpenMP. If you received a ready-made executable, skip to <strong>Run</strong>.</p>
+<p>MDLAB is one Fortran source file. It needs FFTW3 and LAPACK, and runs in parallel with MPI and OpenMP. The ready-to-run Linux executable in <a href="https://github.com/mayankaditya/MDLAB/tree/main/src">src</a> needs no compiling: see its <a href="https://github.com/mayankaditya/MDLAB/blob/main/src/README.md">README</a>, then skip to <strong>Run</strong>.</p>
 <p><strong>Intel compiler and MKL</strong></p>
 <pre class="bash"><code>source /opt/intel/oneapi/setvars.sh
 mpiifx -O3 -qopenmp -I${MKLROOT}/include/fftw MDLAB_Dec2026.F90 -o MDLAB -qmkl</code></pre>
@@ -121,6 +121,7 @@ export OMP_STACKSIZE=512M
 ulimit -s unlimited
 mpirun -np 4 /path/to/MDLAB &gt; mdlab.log 2&gt;&amp;1</code></pre>
 <p>Keep MPI ranks × threads at or below the number of CPU cores. Use the <code>mpirun</code> that belongs to the MPI library MDLAB was built with. On one machine, <code>mpirun -np 1</code> is enough.</p>
+<p>The ready-to-run executable from <a href="https://github.com/mayankaditya/MDLAB/tree/main/src">src</a> uses OpenMP only: start it directly (<code>MDLAB &gt; mdlab.log 2&gt;&amp;1</code>) with <code>OMP_NUM_THREADS</code> set to the number of cores, not with <code>mpirun</code>. In the examples below, replace <code>mpirun -np 1 /path/to/MDLAB</code> by <code>MDLAB</code>.</p>
 <p>A successful run ends with <code>End of Code!</code>. Every run also writes <code>DRIFT.dat</code>, the drift of the whole system, which MDLAB removes before the analysis.</p>
 <h2 id="2-trajectory-formats">2. Trajectory formats</h2>
 <div class="scroll"><table>

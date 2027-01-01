@@ -167,7 +167,11 @@ body = f"""<div class="hero"><div class="wrap">
 </tbody></table></div>
 <p>The <a href="guide.html#2-trajectory-formats">trajectory format guide</a> shows the layout of each file.</p>
 <h2>Get MDLAB</h2>
-<p>Write to <a href="mailto:{MAIL}">{MAIL}</a>. Then follow the <a href="manual.html">user manual</a> and start with the <a href="{REPO}/tree/main/Examples/01_DOS">density of states example</a>.</p>
+<p>Download the ready-to-run program for 64-bit Linux (and Windows 10/11 through WSL2). Nothing needs to be installed or compiled.</p>
+<pre><code>wget {REPO}/raw/main/src/MDLAB-2026.12-linux-x86_64.tar.gz
+tar xzf MDLAB-2026.12-linux-x86_64.tar.gz
+export PATH=$PWD/MDLAB-2026.12-linux-x86_64:$PATH</code></pre>
+<p><a href="{REPO}/tree/main/src">Download page and instructions</a>. Then follow the <a href="manual.html">user manual</a> and start with the <a href="{REPO}/tree/main/Examples/01_DOS">density of states example</a>. Questions: <a href="mailto:{MAIL}">{MAIL}</a>.</p>
 <h2>Cite MDLAB</h2>
 <p>M. K. Gupta, <cite>A molecular dynamics postprocessing tool for analyzing the structure and dynamics of materials</cite>, Computer Physics Communications <strong>320</strong>, 109982 (2026). <a href="{DOI}">doi:10.1016/j.cpc.2025.109982</a></p>
 <pre><code>@article{{Gupta2026MDLAB,

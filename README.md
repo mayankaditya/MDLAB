@@ -62,7 +62,15 @@ MDLAB also calculates diffuse scattering maps, 3D pair distribution functions an
 
 This calculates the phonon density of states of Na<sub>3</sub>PS<sub>4</sub> from a trajectory included in this repository. It takes a few seconds.
 
-**1. Get MDLAB.** Write to [mayankaditya@gmail.com](mailto:mayankaditya@gmail.com), then follow [Installation](docs/USER_MANUAL.md#1-installation).
+**1. Get MDLAB.** Download the ready-to-run Linux program from [src](src) (no installation or compiling needed; details in [src/README](src/README.md)):
+
+```bash
+wget https://github.com/mayankaditya/MDLAB/raw/main/src/MDLAB-2026.12-linux-x86_64.tar.gz
+tar xzf MDLAB-2026.12-linux-x86_64.tar.gz
+export PATH=$PWD/MDLAB-2026.12-linux-x86_64:$PATH
+```
+
+It runs on any 64-bit Linux with an Intel or AMD processor, and on Windows 10/11 through [WSL2](src/README.md#windows-through-wsl2).
 
 **2. Run the example:**
 
@@ -72,7 +80,7 @@ cd MDLAB/Examples/01_DOS
 export OMP_NUM_THREADS=4
 export OMP_STACKSIZE=512M
 ulimit -s unlimited
-mpirun -np 1 /path/to/MDLAB
+MDLAB | tee mdlab.log
 ```
 
 The run is complete when MDLAB prints `End of Code!`.
